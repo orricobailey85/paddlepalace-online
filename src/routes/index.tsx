@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
         content:
           "Shop carbon padel rackets plus grips, bags, balls and court accessories. Fast shipping and secure checkout.",
       },
-      { property: "og:title", content: "The Padel Place — Padels & Accessories" },
+      { property: "og:title", content: "The Padel Place — Padel Rackets & Accessories" },
       {
         property: "og:description",
         content: "Carbon padel rackets, grips, bags and court accessories for every level of play.",
@@ -55,7 +55,7 @@ function Index() {
           className="absolute inset-0 h-full w-full object-cover opacity-70"
         />
         <div className="relative mx-auto grid max-w-6xl gap-6 px-5 py-28 md:py-36">
-          <span className="text-eyebrow text-accent">Padel · Pickleball · Platform tennis</span>
+          <span className="text-eyebrow text-accent">Padel · Rackets · Court gear</span>
           <h1 className="max-w-2xl text-5xl leading-[0.95] md:text-7xl">
             Every padel racket.
             <br />

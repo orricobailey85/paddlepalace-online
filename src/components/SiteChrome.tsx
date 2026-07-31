@@ -15,7 +15,7 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
           <a href="/#padels" className="hover:text-muted-foreground">
-            Padels
+            Padel Rackets
           </a>
           <a href="/#accessories" className="hover:text-muted-foreground">
             Accessories
