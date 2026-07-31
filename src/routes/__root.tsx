@@ -80,12 +80,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Paddle Place" },
-      { name: "description", content: "Paddles and court accessories for every level of play." },
-      { property: "og:title", content: "The Paddle Place" },
+      { title: "The Padel Place" },
+      { name: "description", content: "Padel rackets and court accessories for every level of play." },
+      { property: "og:title", content: "The Padel Place" },
       {
         property: "og:description",
-        content: "Paddles and court accessories for every level of play.",
+        content: "Padel rackets and court accessories for every level of play.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
