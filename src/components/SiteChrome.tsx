@@ -36,7 +36,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-12 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-xl font-extrabold">The Padel Place</p>
-          <p className="text-sm opacity-70">Padels, grips and gear for every court.</p>
+          <p className="text-sm opacity-70">Padel rackets, grips and gear for every court.</p>
         </div>
         <p className="text-sm opacity-60">
           © {new Date().getFullYear()} The Padel Place. Secure checkout by Shopify.

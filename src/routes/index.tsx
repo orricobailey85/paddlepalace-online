@@ -10,16 +10,16 @@ import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Padel Place — Padel & Pickleball Padels and Gear" },
+      { title: "The Padel Place — Padel Rackets & Gear" },
       {
         name: "description",
         content:
-          "Shop carbon padel and pickleball paddles plus grips, bags, balls and court accessories. Fast shipping and secure checkout.",
+          "Shop carbon padel rackets plus grips, bags, balls and court accessories. Fast shipping and secure checkout.",
       },
       { property: "og:title", content: "The Padel Place — Padels & Accessories" },
       {
         property: "og:description",
-        content: "Carbon paddles, grips, bags and court accessories for every level of play.",
+        content: "Carbon padel rackets, grips, bags and court accessories for every level of play.",
       },
     ],
   }),
@@ -49,7 +49,7 @@ function Index() {
       <section className="surface-court relative overflow-hidden">
         <img
           src={heroImage}
-          alt="Carbon padel paddles lit in green studio light"
+          alt="Carbon padel rackets lit in green studio light"
           width={1600}
           height={1008}
           className="absolute inset-0 h-full w-full object-cover opacity-70"
@@ -57,17 +57,17 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl gap-6 px-5 py-28 md:py-36">
           <span className="text-eyebrow text-accent">Padel · Pickleball · Platform tennis</span>
           <h1 className="max-w-2xl text-5xl leading-[0.95] md:text-7xl">
-            Every paddle.
+            Every padel racket.
             <br />
             Every accessory.
           </h1>
           <p className="max-w-md text-base opacity-80">
-            A focused catalogue of carbon paddles, grips, bags and balls — picked for players who
+            A focused catalogue of carbon padel rackets, grips, bags and balls — picked for players who
             care how the ball comes off the face.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button variant="hero" size="lg" asChild>
-              <a href="#paddles">Shop paddles</a>
+              <a href="#padels">Shop padel rackets</a>
             </Button>
             <Button variant="outlineLight" size="lg" asChild>
               <a href="#accessories">Accessories</a>
@@ -109,13 +109,13 @@ function Index() {
           <div className="rounded-xl border border-dashed p-16 text-center">
             <h2 className="text-2xl">No products found</h2>
             <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-              Your store doesn't have any products yet. Tell me in chat what paddle or accessory you
+              Your store doesn't have any products yet. Tell me in chat what padel racket or accessory you
               want to sell and its price, and I'll add it.
             </p>
           </div>
         ) : (
           <div className="space-y-20">
-            <ProductSection id="paddles" title="Padels" items={paddles} />
+            <ProductSection id="padels" title="Padel Rackets" items={paddles} />
             <ProductSection id="accessories" title="Accessories" items={accessories} />
           </div>
         )}
