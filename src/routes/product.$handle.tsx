@@ -11,15 +11,15 @@ import { fetchProductByHandle, formatMoney } from "@/lib/shopify";
 export const Route = createFileRoute("/product/$handle")({
   head: () => ({
     meta: [
-      { title: "Product — The Paddle Place" },
+      { title: "Product — The Padel Place" },
       {
         name: "description",
-        content: "Product details, specs and pricing for paddles and accessories.",
+        content: "Product details, specs and pricing for padels and accessories.",
       },
-      { property: "og:title", content: "Product — The Paddle Place" },
+      { property: "og:title", content: "Product — The Padel Place" },
       {
         property: "og:description",
-        content: "Product details, specs and pricing for paddles and accessories.",
+        content: "Product details, specs and pricing for padels and accessories.",
       },
     ],
   }),

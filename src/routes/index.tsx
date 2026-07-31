@@ -10,13 +10,13 @@ import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Paddle Place — Padel & Pickleball Paddles and Gear" },
+      { title: "The Padel Place — Padel & Pickleball Padels and Gear" },
       {
         name: "description",
         content:
           "Shop carbon padel and pickleball paddles plus grips, bags, balls and court accessories. Fast shipping and secure checkout.",
       },
-      { property: "og:title", content: "The Paddle Place — Paddles & Accessories" },
+      { property: "og:title", content: "The Padel Place — Padels & Accessories" },
       {
         property: "og:description",
         content: "Carbon paddles, grips, bags and court accessories for every level of play.",
@@ -115,7 +115,7 @@ function Index() {
           </div>
         ) : (
           <div className="space-y-20">
-            <ProductSection id="paddles" title="Paddles" items={paddles} />
+            <ProductSection id="paddles" title="Padels" items={paddles} />
             <ProductSection id="accessories" title="Accessories" items={accessories} />
           </div>
         )}
