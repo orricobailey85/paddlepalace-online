@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck, Truck, Repeat } from "lucide-react";
 import heroImage from "@/assets/hero-paddles.jpg";
@@ -150,5 +150,3 @@ function ProductSection({
     </section>
   );
 }
-
-export { Link };
