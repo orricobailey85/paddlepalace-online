@@ -10,13 +10,13 @@ import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Padel Place — Padel Rackets & Gear" },
+      { title: "Rapid Padel — Padel Rackets & Gear" },
       {
         name: "description",
         content:
           "Shop carbon padel rackets plus grips, bags, balls and court accessories. Fast shipping and secure checkout.",
       },
-      { property: "og:title", content: "The Padel Place — Padel Rackets & Accessories" },
+      { property: "og:title", content: "Rapid Padel — Padel Rackets & Accessories" },
       {
         property: "og:description",
         content: "Carbon padel rackets, grips, bags and court accessories for every level of play.",
