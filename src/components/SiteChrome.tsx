@@ -10,7 +10,7 @@ export function SiteHeader() {
             P
           </span>
           <span className="font-display text-lg font-extrabold tracking-tight">
-            The Padel Place
+            Rapid Padel
           </span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
@@ -35,11 +35,11 @@ export function SiteFooter() {
     <footer className="surface-court mt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-12 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-display text-xl font-extrabold">The Padel Place</p>
+          <p className="font-display text-xl font-extrabold">Rapid Padel</p>
           <p className="text-sm opacity-70">Padel rackets, grips and gear for every court.</p>
         </div>
         <p className="text-sm opacity-60">
-          © {new Date().getFullYear()} The Padel Place. Secure checkout by Shopify.
+          © {new Date().getFullYear()} Rapid Padel. Secure checkout by Shopify.
         </p>
       </div>
     </footer>
