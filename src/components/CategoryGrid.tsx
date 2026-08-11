@@ -1,13 +1,13 @@
-import racketsImg from "@/assets/cat-rackets.jpg";
-import courtGearImg from "@/assets/cat-court-gear.jpg";
-import accessoriesImg from "@/assets/cat-accessories.jpg";
-import apparelImg from "@/assets/cat-apparel.jpg";
+from "@/assets/cat-rackets.jpg";
+courtGearImg from "@/assets/cat-court-gear.jpg";
+accessoriesImg from "@/assets/cat-accessories.jpg";
+apparelImg from "@/assets/cat-apparel.jpg";
 
 const CATEGORIES = [
-  { title: "Rackets", href: "#rackets", image: racketsImg },
-  { title: "Court Gear", href: "#court-gear", image: courtGearImg },
-  { title: "Accessories", href: "#accessories", image: accessoriesImg },
-  { title: "Apparel", href: "#apparel", image: apparelImg },
+  { title: "Rackets", href: "#rackets", image: "/img/cat-rackets.jpg" },
+  { title: "Court Gear", href: "#court-gear", image: "/img/cat-court-gear.jpg" },
+  { title: "Accessories", href: "#accessories", image: "/img/cat-accessories.jpg" },
+  { title: "Apparel", href: "#apparel", image: "/img/cat-apparel.jpg" },
 ];
 
 export function CategoryGrid() {

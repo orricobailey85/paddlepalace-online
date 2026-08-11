@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck, Truck, Repeat } from "lucide-react";
-import heroImage from "@/assets/hero-paddles.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CategoryGrid } from "@/components/CategoryGrid";
@@ -54,7 +53,7 @@ function Index() {
 
       <section className="surface-court relative overflow-hidden">
         <img
-          src={heroImage}
+          src="/img/hero-paddles.jpg"
           alt="Carbon padel rackets lit in green studio light"
           width={1600}
           height={1008}
