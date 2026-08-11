@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lift">
+    <article className="group flex flex-col overflow-hidden border border-border bg-card transition-shadow hover:shadow-lift">
       <Link
         to="/product/$handle"
         params={{ handle: node.handle }}
@@ -45,12 +45,12 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
           </div>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+      <div className="flex flex-1 flex-col gap-2 p-6">
         {node.productType ? (
           <span className="text-eyebrow text-muted-foreground">{node.productType}</span>
         ) : null}
         <Link to="/product/$handle" params={{ handle: node.handle }}>
-          <h3 className="text-lg leading-tight hover:text-accent-foreground">{node.title}</h3>
+          <h3 className="font-display text-lg leading-tight font-extrabold uppercase">{node.title}</h3>
         </Link>
         <p className="line-clamp-2 text-sm text-muted-foreground">{node.description}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
@@ -63,6 +63,7 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
           <Button
             variant="hero"
             size="sm"
+            className="rounded-none"
             onClick={handleAddToCart}
             disabled={isLoading || !selectedVariant || !selectedVariant.availableForSale}
           >
