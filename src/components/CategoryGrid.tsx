@@ -1,7 +1,3 @@
-from "@/assets/cat-rackets.jpg";
-courtGearImg from "@/assets/cat-court-gear.jpg";
-accessoriesImg from "@/assets/cat-accessories.jpg";
-apparelImg from "@/assets/cat-apparel.jpg";
 
 const CATEGORIES = [
   { title: "Rackets", href: "#rackets", image: "/img/cat-rackets.jpg" },
