@@ -74,7 +74,7 @@ function Index() {
             <Button variant="hero" size="lg" className="rounded-none" asChild>
               <a href="#all">Shop everything</a>
             </Button>
-            <Button variant="outlineLight" size="lg" className="rounded-none" asChild>
+            <Button variant="outlineLight" size="lg" className="rounded-none font-display font-extrabold tracking-widest uppercase" asChild>
               <a href="#new">Explore new gear</a>
             </Button>
           </div>
