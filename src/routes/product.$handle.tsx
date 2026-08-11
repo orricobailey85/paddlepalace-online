@@ -57,7 +57,7 @@ function ProductPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-5 py-12">
+      <main className="mx-auto max-w-7xl px-5 py-12">
         <Link
           to="/"
           className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
@@ -67,17 +67,17 @@ function ProductPage() {
 
         {isPending ? (
           <div className="grid gap-10 md:grid-cols-2">
-            <div className="aspect-square animate-pulse rounded-xl bg-muted" />
-            <div className="h-64 animate-pulse rounded-xl bg-muted" />
+            <div className="aspect-square animate-pulse bg-muted" />
+            <div className="h-64 animate-pulse bg-muted" />
           </div>
         ) : !node ? (
-          <div className="rounded-xl border border-dashed p-16 text-center">
+          <div className="border border-dashed p-16 text-center">
             <h1 className="text-2xl">Product not found</h1>
             <p className="mt-2 text-muted-foreground">This item is no longer available.</p>
           </div>
         ) : (
           <div className="grid gap-10 md:grid-cols-2">
-            <div className="aspect-square overflow-hidden rounded-xl bg-secondary">
+            <div className="aspect-square overflow-hidden bg-secondary">
               {image ? (
                 <img
                   src={image.url}
@@ -94,7 +94,7 @@ function ProductPage() {
               {node.productType ? (
                 <span className="text-eyebrow text-muted-foreground">{node.productType}</span>
               ) : null}
-              <h1 className="mt-2 text-4xl md:text-5xl">{node.title}</h1>
+              <h1 className="mt-2 text-4xl uppercase md:text-5xl">{node.title}</h1>
               <p className="mt-4 font-display text-2xl font-extrabold">
                 {variant
                   ? formatMoney(variant.price.amount, variant.price.currencyCode)
@@ -127,7 +127,7 @@ function ProductPage() {
               <Button
                 variant="hero"
                 size="lg"
-                className="mt-8 w-full sm:w-auto"
+                className="mt-8 w-full rounded-none sm:w-auto"
                 onClick={handleAdd}
                 disabled={isLoading || !variant?.availableForSale}
               >

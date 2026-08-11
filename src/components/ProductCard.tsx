@@ -63,6 +63,7 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
           <Button
             variant="hero"
             size="sm"
+            className="rounded-none"
             onClick={handleAddToCart}
             disabled={isLoading || !selectedVariant || !selectedVariant.availableForSale}
           >
