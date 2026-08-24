@@ -13,13 +13,13 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rapid Padel — Everything Padel. Nothing Ordinary." },
+      { title: "Rapid Padel — Rackets, Court Gear & Accessories" },
       {
         name: "description",
         content:
           "Rackets, court gear and clever essentials for padel players who want more from their game. Fast shipping, secure checkout.",
       },
-      { property: "og:title", content: "Rapid Padel — Everything Padel. Nothing Ordinary." },
+      { property: "og:title", content: "Rapid Padel — Rackets, Court Gear & Accessories" },
       {
         property: "og:description",
         content:
@@ -54,9 +54,7 @@ function Index() {
         <div className="relative mx-auto grid max-w-7xl gap-6 px-5 py-28 md:py-40">
           <span className="text-eyebrow text-accent">Rackets · Court gear · Accessories</span>
           <h1 className="max-w-3xl text-5xl leading-[0.92] uppercase text-white md:text-8xl">
-            Everything padel.
-            <br />
-            <span className="text-accent">Nothing ordinary.</span>
+            Rapid <span className="text-accent">Padel</span>
           </h1>
           <p className="max-w-lg text-base text-white/85 md:text-lg">
             Rackets, gear, accessories and clever essentials for players who want more from their game.
