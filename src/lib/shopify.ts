@@ -12,6 +12,7 @@ export interface ShopifyProduct {
     description: string;
     handle: string;
     productType?: string | null;
+    vendor?: string | null;
     priceRange: {
       minVariantPrice: { amount: string; currencyCode: string };
     };
@@ -43,6 +44,7 @@ export const STOREFRONT_QUERY = `
           description
           handle
           productType
+          vendor
           priceRange { minVariantPrice { amount currencyCode } }
           images(first: 5) { edges { node { url altText } } }
           variants(first: 10) {
@@ -71,6 +73,7 @@ export const PRODUCT_BY_HANDLE_QUERY = `
       description
       handle
       productType
+      vendor
       priceRange { minVariantPrice { amount currencyCode } }
       images(first: 5) { edges { node { url altText } } }
       variants(first: 10) {
