@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { formatMoney, type ShopifyProduct } from "@/lib/shopify";
 
-export function ProductCard({ product }: { product: ShopifyProduct }) {
+export function ProductCard({
+  product,
+  showVendor = false,
+}: {
+  product: ShopifyProduct;
+  showVendor?: boolean;
+}) {
   const addItem = useCartStore((state) => state.addItem);
   const isLoading = useCartStore((state) => state.isLoading);
   const node = product.node;
@@ -46,13 +52,23 @@ export function ProductCard({ product }: { product: ShopifyProduct }) {
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-6">
-        {node.productType ? (
-          <span className="text-eyebrow text-muted-foreground">{node.productType}</span>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {node.productType ? (
+            <span className="text-eyebrow text-muted-foreground">{node.productType}</span>
+          ) : null}
+          {showVendor && node.vendor ? (
+            <span className="text-eyebrow text-muted-foreground/70">{node.vendor}</span>
+          ) : null}
+        </div>
         <Link to="/product/$handle" params={{ handle: node.handle }}>
           <h3 className="font-display text-lg leading-tight font-extrabold uppercase">{node.title}</h3>
         </Link>
         <p className="line-clamp-2 text-sm text-muted-foreground">{node.description}</p>
+        <p className="text-xs text-muted-foreground">
+          {selectedVariant?.availableForSale
+            ? "In stock · dispatched within 1 business day"
+            : "Currently unavailable"}
+        </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <span className="font-display text-xl font-extrabold">
             {formatMoney(
