@@ -101,9 +101,8 @@ export async function storefrontApiRequest(query: string, variables: any = {}): 
   });
 
   if (response.status === 402) {
-    toast.error("Shopify: Payment required", {
-      description:
-        "Shopify API access requires an active Shopify billing plan. Visit https://admin.shopify.com to upgrade.",
+    toast.error("Store temporarily unavailable", {
+      description: "Products can't be loaded right now. Please try again later.",
     });
     return null;
   }
@@ -116,7 +115,7 @@ export async function storefrontApiRequest(query: string, variables: any = {}): 
 
   if (data.errors) {
     throw new Error(
-      `Error calling Shopify: ${data.errors.map((e: { message: string }) => e.message).join(", ")}`,
+      `Store request failed: ${data.errors.map((e: { message: string }) => e.message).join(", ")}`,
     );
   }
 

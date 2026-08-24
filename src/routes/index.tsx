@@ -87,7 +87,7 @@ function Index() {
             {
               icon: ShieldCheck,
               title: "Secure checkout",
-              copy: "Payments handled safely by Shopify.",
+              copy: "Payments handled safely and encrypted.",
             },
             { icon: Repeat, title: "Easy returns", copy: "14 days to swap unused gear." },
           ].map(({ icon: Icon, title, copy }) => (

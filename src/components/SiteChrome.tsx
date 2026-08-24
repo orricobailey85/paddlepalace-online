@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, User, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
-import { SHOPIFY_STORE_PERMANENT_DOMAIN } from "@/lib/shopify";
 
 export const NAV_LINKS = [
   { label: "Shop", href: "/#all" },
@@ -41,15 +40,6 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 justify-self-end">
           <SearchDialog />
-          <a
-            href={`https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/account`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Account"
-            className="hidden h-9 w-9 place-items-center rounded-none border border-transparent transition-colors hover:border-border hover:bg-secondary sm:grid"
-          >
-            <User className="h-5 w-5" />
-          </a>
           <CartDrawer />
           <button
             aria-label="Menu"
@@ -107,7 +97,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-5 py-6 text-sm opacity-60">
-          © {new Date().getFullYear()} Rapid Padel. Secure checkout by Shopify.
+          © {new Date().getFullYear()} Rapid Padel. Secure checkout.
         </div>
       </div>
     </footer>
