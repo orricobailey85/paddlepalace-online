@@ -5,7 +5,10 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { ProductCard } from "@/components/ProductCard";
+import { BrandSplit } from "@/components/BrandSplit";
 import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
+import { splitCatalog } from "@/lib/catalog";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,22 +30,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Category = "rackets" | "court-gear" | "accessories";
-
-function categorize(p: ShopifyProduct): Category {
-  const text = `${p.node.productType ?? ""} ${p.node.title}`.toLowerCase();
-  if (/(racket|racquet|paddle|padel bat)/.test(text)) return "rackets";
-  if (/(ball|net|court|floodlight|machine)/.test(text)) return "court-gear";
-  return "accessories";
-}
-
 function Index() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["shopify-products"],
     queryFn: () => fetchProducts(50),
   });
 
-  const byCategory = (c: Category) => products.filter((p) => categorize(p) === c);
+  const { own, curated } = splitCatalog(products);
 
   return (
     <div className="min-h-screen bg-background">
@@ -77,6 +71,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <BrandSplit />
 
       <CategoryGrid />
 
@@ -119,9 +115,25 @@ function Index() {
           </div>
         ) : (
           <div className="space-y-24 md:space-y-32">
-            <ProductSection id="rackets" title="Rackets" items={byCategory("rackets")} />
-            <ProductSection id="court-gear" title="Court Gear" items={byCategory("court-gear")} />
-            <ProductSection id="accessories" title="Accessories" items={byCategory("accessories")} />
+            <ProductSection
+              id="rapidpadel-products"
+              eyebrow="Official brand"
+              title="RapidPadel Products"
+              subtitle="RapidPadel to you, for you"
+              to="/rapidpadel-products"
+              cta="Shop RapidPadel Products"
+              items={own}
+            />
+            <ProductSection
+              id="rapid-dropped"
+              eyebrow="Curated selection"
+              title="Rapid Dropped"
+              subtitle="More gear. More choice."
+              to="/rapid-dropped"
+              cta="Shop Rapid Dropped"
+              items={curated}
+              showVendor
+            />
           </div>
         )}
       </main>
@@ -133,23 +145,44 @@ function Index() {
 
 function ProductSection({
   id,
+  eyebrow,
   title,
+  subtitle,
+  to,
+  cta,
   items,
+  showVendor = false,
 }: {
   id: string;
+  eyebrow: string;
   title: string;
+  subtitle: string;
+  to: "/rapidpadel-products" | "/rapid-dropped";
+  cta: string;
   items: ShopifyProduct[];
+  showVendor?: boolean;
 }) {
   if (items.length === 0) return null;
   return (
     <section id={id} className="scroll-mt-24">
-      <div className="mb-10 flex items-end justify-between gap-4 border-b border-border pb-4">
-        <h2 className="text-3xl uppercase md:text-4xl">{title}</h2>
-        <span className="text-eyebrow shrink-0 text-muted-foreground">{items.length} items</span>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <span className="text-eyebrow text-muted-foreground">{eyebrow}</span>
+          <h2 className="mt-2 text-3xl uppercase md:text-4xl">{title}</h2>
+          <p className="mt-1 font-display text-sm font-extrabold uppercase tracking-widest text-muted-foreground">
+            {subtitle}
+          </p>
+        </div>
+        <Link
+          to={to}
+          className="text-eyebrow shrink-0 border-b border-foreground pb-1 transition-colors hover:text-accent"
+        >
+          {cta}
+        </Link>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((product) => (
-          <ProductCard key={product.node.id} product={product} />
+        {items.slice(0, 6).map((product) => (
+          <ProductCard key={product.node.id} product={product} showVendor={showVendor} />
         ))}
       </div>
     </section>
