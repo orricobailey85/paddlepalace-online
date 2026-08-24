@@ -5,11 +5,12 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
 
 export const NAV_LINKS = [
-  { label: "Shop", href: "/#all" },
-  { label: "Rackets", href: "/#rackets" },
-  { label: "Accessories", href: "/#accessories" },
-  { label: "Court Gear", href: "/#court-gear" },
-];
+  { label: "Home", to: "/" },
+  { label: "RapidPadel Products", to: "/rapidpadel-products" },
+  { label: "Rapid Dropped", to: "/rapid-dropped" },
+  { label: "About Us", to: "/about" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,15 +27,15 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center justify-center gap-8 lg:flex">
+        <nav className="hidden items-center justify-center gap-6 lg:flex">
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.label}
-              href={item.href}
+              to={item.to}
               className="text-eyebrow relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -55,14 +56,14 @@ export function SiteHeader() {
         <nav className="border-t border-border bg-background lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col px-5 py-2">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className="text-eyebrow border-b border-border py-4 last:border-b-0"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
@@ -83,13 +84,13 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <p className="text-eyebrow opacity-60">Shop</p>
+          <p className="text-eyebrow opacity-60">Explore</p>
           <ul className="mt-4 space-y-2 text-sm">
             {NAV_LINKS.map((item) => (
               <li key={item.label}>
-                <a href={item.href} className="opacity-80 transition-opacity hover:opacity-100">
+                <Link to={item.to} className="opacity-80 transition-opacity hover:opacity-100">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
