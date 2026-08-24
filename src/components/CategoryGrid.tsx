@@ -3,7 +3,6 @@ const CATEGORIES = [
   { title: "Rackets", href: "#rackets", image: "/img/cat-rackets.jpg" },
   { title: "Court Gear", href: "#court-gear", image: "/img/cat-court-gear.jpg" },
   { title: "Accessories", href: "#accessories", image: "/img/cat-accessories.jpg" },
-  { title: "Apparel", href: "#apparel", image: "/img/cat-apparel.jpg" },
 ];
 
 export function CategoryGrid() {
@@ -12,10 +11,10 @@ export function CategoryGrid() {
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-4xl uppercase md:text-5xl">Shop the game</h2>
         <p className="max-w-sm text-sm text-muted-foreground">
-          Four ways in. Built for players who care how the ball comes off the face.
+          Three ways in. Built for players who care how the ball comes off the face.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((cat) => (
           <a
             key={cat.title}

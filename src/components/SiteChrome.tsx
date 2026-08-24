@@ -9,8 +9,7 @@ export const NAV_LINKS = [
   { label: "Shop", href: "/#all" },
   { label: "Rackets", href: "/#rackets" },
   { label: "Accessories", href: "/#accessories" },
-  { label: "Apparel", href: "/#apparel" },
-  { label: "New Gear", href: "/#new" },
+  { label: "Court Gear", href: "/#court-gear" },
 ];
 
 export function SiteHeader() {
