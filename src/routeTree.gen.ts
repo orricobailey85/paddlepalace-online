@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RapidDroppedRouteImport } from './routes/rapid-dropped'
 import { Route as RapidpadelProductsRouteImport } from './routes/rapidpadel-products'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RapidDroppedRoute = RapidDroppedRouteImport.update({
+  id: '/rapid-dropped',
+  path: '/rapid-dropped',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RapidpadelProductsRoute = RapidpadelProductsRouteImport.update({
@@ -31,30 +37,40 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/rapidpadel-products' | '/product/$handle'
+  fullPaths:
+    '/' | '/rapid-dropped' | '/rapidpadel-products' | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/rapidpadel-products' | '/product/$handle'
-  id: '__root__' | '/' | '/rapidpadel-products' | '/product/$handle'
+  to: '/' | '/rapid-dropped' | '/rapidpadel-products' | '/product/$handle'
+  id:
+    | '__root__'
+    | '/'
+    | '/rapid-dropped'
+    | '/rapidpadel-products'
+    | '/product/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RapidDroppedRoute: typeof RapidDroppedRoute
   RapidpadelProductsRoute: typeof RapidpadelProductsRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -66,6 +82,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rapid-dropped': {
+      id: '/rapid-dropped'
+      path: '/rapid-dropped'
+      fullPath: '/rapid-dropped'
+      preLoaderRoute: typeof RapidDroppedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rapidpadel-products': {
@@ -87,6 +110,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RapidDroppedRoute: RapidDroppedRoute,
   RapidpadelProductsRoute: RapidpadelProductsRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
