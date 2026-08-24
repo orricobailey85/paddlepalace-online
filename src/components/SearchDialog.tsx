@@ -43,7 +43,7 @@ export function SearchDialog() {
           autoFocus
           value={term}
           onChange={(e) => setTerm(e.target.value)}
-          placeholder="Rackets, grips, balls, apparel…"
+          placeholder="Rackets, grips, balls, court gear…"
           className="rounded-none"
         />
         <div className="max-h-80 space-y-1 overflow-y-auto">

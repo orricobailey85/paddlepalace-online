@@ -14,27 +14,25 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Rackets, court gear, apparel and clever essentials for padel players who want more from their game. Fast shipping, secure checkout.",
+          "Rackets, court gear and clever essentials for padel players who want more from their game. Fast shipping, secure checkout.",
       },
       { property: "og:title", content: "Rapid Padel — Everything Padel. Nothing Ordinary." },
       {
         property: "og:description",
         content:
-          "Rackets, court gear, apparel and clever essentials for padel players who want more from their game.",
+          "Rackets, court gear and clever essentials for padel players who want more from their game.",
       },
     ],
   }),
   component: Index,
 });
 
-type Category = "rackets" | "court-gear" | "apparel" | "accessories";
+type Category = "rackets" | "court-gear" | "accessories";
 
 function categorize(p: ShopifyProduct): Category {
   const text = `${p.node.productType ?? ""} ${p.node.title}`.toLowerCase();
   if (/(racket|racquet|paddle|padel bat)/.test(text)) return "rackets";
   if (/(ball|net|court|floodlight|machine)/.test(text)) return "court-gear";
-  if (/(shirt|tee|short|apparel|cap|hat|sock|jacket|hoodie|skirt|dress|clothing)/.test(text))
-    return "apparel";
   return "accessories";
 }
 
@@ -45,7 +43,6 @@ function Index() {
   });
 
   const byCategory = (c: Category) => products.filter((p) => categorize(p) === c);
-  const newGear = products.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background">
@@ -61,7 +58,7 @@ function Index() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
         <div className="relative mx-auto grid max-w-7xl gap-6 px-5 py-28 md:py-40">
-          <span className="text-eyebrow text-accent">Rackets · Court gear · Apparel</span>
+          <span className="text-eyebrow text-accent">Rackets · Court gear · Accessories</span>
           <h1 className="max-w-3xl text-5xl leading-[0.92] uppercase text-white md:text-8xl">
             Everything padel.
             <br />
@@ -75,7 +72,7 @@ function Index() {
               <a href="#all">Shop everything</a>
             </Button>
             <Button variant="outlineLight" size="lg" className="rounded-none font-display font-extrabold tracking-widest uppercase" asChild>
-              <a href="#new">Explore new gear</a>
+              <a href="#court-gear">Explore court gear</a>
             </Button>
           </div>
         </div>
@@ -122,11 +119,9 @@ function Index() {
           </div>
         ) : (
           <div className="space-y-24 md:space-y-32">
-            <ProductSection id="new" title="New Gear" items={newGear} />
             <ProductSection id="rackets" title="Rackets" items={byCategory("rackets")} />
             <ProductSection id="court-gear" title="Court Gear" items={byCategory("court-gear")} />
             <ProductSection id="accessories" title="Accessories" items={byCategory("accessories")} />
-            <ProductSection id="apparel" title="Apparel" items={byCategory("apparel")} />
           </div>
         )}
       </main>
