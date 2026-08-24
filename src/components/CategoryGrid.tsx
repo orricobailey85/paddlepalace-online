@@ -1,8 +1,8 @@
 
 const CATEGORIES = [
-  { title: "Rackets", href: "#rackets", image: "/img/cat-rackets.jpg" },
-  { title: "Court Gear", href: "#court-gear", image: "/img/cat-court-gear.jpg" },
-  { title: "Accessories", href: "#accessories", image: "/img/cat-accessories.jpg" },
+  { title: "Rackets", href: "/rapid-dropped#rackets", image: "/img/cat-rackets.jpg" },
+  { title: "Court Gear", href: "/rapid-dropped#court-gear", image: "/img/cat-court-gear.jpg" },
+  { title: "Accessories", href: "/rapid-dropped#accessories", image: "/img/cat-accessories.jpg" },
 ];
 
 export function CategoryGrid() {
@@ -11,7 +11,7 @@ export function CategoryGrid() {
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-4xl uppercase md:text-5xl">Shop the game</h2>
         <p className="max-w-sm text-sm text-muted-foreground">
-          Three ways in. Built for players who care how the ball comes off the face.
+          Three ways in, across our own line and our curated shelf.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
