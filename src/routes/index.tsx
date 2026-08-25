@@ -5,7 +5,6 @@ import heroRacket from "@/assets/hero-racket-blue.jpg";
 import aboutCourt from "@/assets/about-court-dark.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { CategoryGrid } from "@/components/CategoryGrid";
 import { ProductCard } from "@/components/ProductCard";
 import { BrandSplit } from "@/components/BrandSplit";
 import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
@@ -136,8 +135,6 @@ function Index() {
           </Button>
         </div>
       </section>
-
-      <CategoryGrid />
 
       <main id="all" className="mx-auto max-w-7xl px-5 py-20 md:py-28">
         {isLoading ? (
