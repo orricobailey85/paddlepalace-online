@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ShieldCheck, Truck, Repeat } from "lucide-react";
+import { ShieldCheck, Award, Globe, Headphones } from "lucide-react";
+import heroRacket from "@/assets/hero-racket-blue.jpg";
+import aboutCourt from "@/assets/about-court-dark.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { CategoryGrid } from "@/components/CategoryGrid";
@@ -43,50 +45,59 @@ function Index() {
       <SiteHeader />
 
       <section className="surface-court relative overflow-hidden">
-        <img
-          src="/img/hero-paddles.jpg"
-          alt="Carbon padel rackets lit in green studio light"
-          width={1600}
-          height={1008}
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
-        <div className="relative mx-auto grid max-w-7xl gap-6 px-5 py-28 md:py-40">
-          <span className="text-eyebrow text-accent">Rackets · Court gear · Accessories</span>
-          <h1 className="max-w-3xl text-5xl leading-[0.92] uppercase text-white md:text-8xl">
-            Rapid <span className="text-accent">Padel</span>
-          </h1>
-          <p className="max-w-lg text-base text-white/85 md:text-lg">
-            Rackets, gear, accessories and clever essentials for players who want more from their game.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button variant="hero" size="lg" className="rounded-none" asChild>
-              <a href="#all">Shop everything</a>
-            </Button>
-            <Button variant="outlineLight" size="lg" className="rounded-none font-display font-extrabold tracking-widest uppercase" asChild>
-              <a href="#rapid-dropped">Explore new gear</a>
-            </Button>
+        <div className="pointer-events-none absolute -right-32 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full bg-accent/20 blur-[140px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
+          <div className="grid gap-6">
+            <span className="text-eyebrow text-accent">Rackets · Court gear · Accessories</span>
+            <h1 className="text-5xl leading-[0.9] uppercase md:text-7xl xl:text-8xl">
+              Our gear.
+              <br />
+              <span className="text-accent">Your game.</span>
+              <br />
+              Anywhere.
+            </h1>
+            <p className="max-w-lg text-base opacity-80 md:text-lg">
+              Rackets, gear, accessories and clever essentials for players who want more from their
+              game.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button variant="hero" size="lg" className="rounded-none" asChild>
+                <a href="#all">Shop everything</a>
+              </Button>
+              <Button
+                variant="outlineLight"
+                size="lg"
+                className="rounded-none font-display font-extrabold tracking-widest uppercase"
+                asChild
+              >
+                <a href="#rapid-dropped">Explore new gear</a>
+              </Button>
+            </div>
+          </div>
+          <div className="relative">
+            <img
+              src={heroRacket}
+              alt="Rapid Padel carbon fibre rackets lit with electric blue rim light"
+              width={1200}
+              height={1200}
+              className="relative mx-auto w-full max-w-xl object-contain drop-shadow-[0_30px_80px_rgba(40,110,255,0.35)]"
+            />
           </div>
         </div>
       </section>
 
-      <BrandSplit />
-
-      <CategoryGrid />
-
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Truck, title: "Fast dispatch", copy: "Orders packed within one business day." },
-            {
-              icon: ShieldCheck,
-              title: "Secure checkout",
-              copy: "Payments handled safely and encrypted.",
-            },
-            { icon: Repeat, title: "Easy returns", copy: "14 days to swap unused gear." },
+            { icon: Award, title: "Premium quality", copy: "Gear tested by players, built to last." },
+            { icon: Globe, title: "Global dropshipping", copy: "Shipped worldwide from our network." },
+            { icon: ShieldCheck, title: "Secure payments", copy: "Encrypted, protected checkout." },
+            { icon: Headphones, title: "Player support", copy: "Real advice from padel players." },
           ].map(({ icon: Icon, title, copy }) => (
             <div key={title} className="flex items-start gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
+              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
+                <Icon className="h-5 w-5" />
+              </span>
               <div className="min-w-0">
                 <p className="text-eyebrow">{title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{copy}</p>
@@ -95,6 +106,38 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <BrandSplit />
+
+      <section className="relative overflow-hidden border-y border-border">
+        <img
+          src={aboutCourt}
+          alt="Padel players competing on a floodlit indoor court"
+          loading="lazy"
+          width={1600}
+          height={912}
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
+        <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32">
+          <span className="text-eyebrow text-accent">About us</span>
+          <h2 className="mt-3 max-w-2xl text-4xl uppercase leading-[0.95] md:text-6xl">
+            Built for players.
+            <br />
+            <span className="text-accent">Driven by passion.</span>
+          </h2>
+          <p className="mt-5 max-w-xl text-muted-foreground">
+            Rapid Padel is a modern padel brand for players who care how the ball comes off the face.
+            We design our own gear and curate the rest — so you never have to shop across five sites
+            to kit yourself out.
+          </p>
+          <Button variant="outline" size="lg" className="mt-8 rounded-none" asChild>
+            <Link to="/about">Our story</Link>
+          </Button>
+        </div>
+      </section>
+
+      <CategoryGrid />
 
       <main id="all" className="mx-auto max-w-7xl px-5 py-20 md:py-28">
         {isLoading ? (

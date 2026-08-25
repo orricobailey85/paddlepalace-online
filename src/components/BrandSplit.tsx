@@ -8,7 +8,7 @@ export function BrandSplit() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Link
           to="/rapidpadel-products"
-          className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden border border-border bg-foreground p-8 text-background"
+          className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden border border-accent/40 bg-court p-8 text-court-foreground transition-[box-shadow,border-color] duration-500 hover:border-accent hover:shadow-glow"
         >
           <img
             src={brandImage.url}
@@ -39,7 +39,7 @@ export function BrandSplit() {
 
         <Link
           to="/rapid-dropped"
-          className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden border border-border bg-card p-8"
+          className="group relative flex min-h-[26rem] flex-col justify-end overflow-hidden border border-accent/25 bg-card p-8 transition-[box-shadow,border-color] duration-500 hover:border-accent hover:shadow-glow"
         >
           <img
             src="/img/cat-court-gear.jpg"
@@ -49,7 +49,7 @@ export function BrandSplit() {
             height={1280}
             className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/85 to-card/30" />
           <div className="relative">
             <span className="text-eyebrow text-muted-foreground">Curated selection</span>
             <h3 className="mt-3 font-display text-3xl leading-none font-extrabold uppercase md:text-4xl">
@@ -61,7 +61,7 @@ export function BrandSplit() {
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">
               A curated collection of quality padel products from selected brands and suppliers.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 border-b border-foreground pb-1 font-display text-sm font-extrabold uppercase tracking-widest">
+            <span className="mt-6 inline-flex items-center gap-2 border-b border-accent pb-1 text-accent font-display text-sm font-extrabold uppercase tracking-widest">
               Shop Rapid Dropped
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
