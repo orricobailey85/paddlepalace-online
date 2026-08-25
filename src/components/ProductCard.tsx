@@ -32,7 +32,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden border border-border bg-card transition-shadow hover:shadow-lift">
+    <article className="group flex flex-col overflow-hidden border border-border bg-card transition-[box-shadow,border-color] duration-500 hover:border-accent/70 hover:shadow-glow">
       <Link
         to="/product/$handle"
         params={{ handle: node.handle }}
