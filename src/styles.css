@@ -23,8 +23,10 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-court: var(--court);
   --color-court-foreground: var(--court-foreground);
-  --shadow-lift: 0 24px 60px -24px oklch(0.66 0.2 255 / 0.35);
+  --color-dropped: var(--dropped);
+  --shadow-lift: 0 24px 60px -24px oklch(0.82 0.22 132 / 0.35);
   --shadow-glow: 0 0 0 1px var(--color-accent), 0 12px 40px -12px var(--color-accent);
+
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
