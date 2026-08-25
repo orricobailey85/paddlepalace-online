@@ -136,8 +136,6 @@ function Index() {
         </div>
       </section>
 
-      <CategoryGrid />
-
       <main id="all" className="mx-auto max-w-7xl px-5 py-20 md:py-28">
         {isLoading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
