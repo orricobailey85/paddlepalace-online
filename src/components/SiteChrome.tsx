@@ -5,12 +5,13 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
 
 export const NAV_LINKS = [
-  { label: "Home", to: "/" },
-  { label: "RapidPadel Products", to: "/rapidpadel-products" },
+  { label: "Shop", to: "/" },
+  { label: "Rapid Padel Products", to: "/rapidpadel-products" },
   { label: "Rapid Dropped", to: "/rapid-dropped" },
   { label: "About Us", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;
+
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
