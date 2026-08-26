@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ShieldCheck, Award, Globe, Headphones } from "lucide-react";
-import heroRacket from "@/assets/hero-racket-blue.jpg";
-import aboutCourt from "@/assets/about-court-dark.jpg";
+import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
+import heroRackets from "@/assets/hero-rackets-green.jpg";
+import aboutCourt from "@/assets/about-court-green.jpg";
+
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ProductCard } from "@/components/ProductCard";
