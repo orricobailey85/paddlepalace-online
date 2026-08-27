@@ -83,7 +83,8 @@ export function RapidPlayHero() {
   useEffect(() => () => { if (resumeRef.current) clearTimeout(resumeRef.current); }, []);
 
   const go = useCallback((next: number) => {
-    setIndex((i) => (next + SCENES.length * 2) % SCENES.length || (next + SCENES.length * 2) % SCENES.length);
+    setIndex(((next % SCENES.length) + SCENES.length) % SCENES.length);
+
     setPaused(true);
     if (resumeRef.current) clearTimeout(resumeRef.current);
     resumeRef.current = setTimeout(() => setPaused(false), 15000);

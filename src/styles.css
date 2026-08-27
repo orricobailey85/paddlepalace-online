@@ -246,6 +246,16 @@
   }
 }
 
+@keyframes rp-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+
 @utility rp-kenburns {
   animation: rp-kenburns 22s ease-out forwards;
 }
