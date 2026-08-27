@@ -38,7 +38,7 @@ function Index() {
     queryFn: () => fetchProducts(50),
   });
 
-  const { own, curated } = splitCatalog(products);
+  const { curated } = splitCatalog(products);
 
   return (
     <div className="min-h-screen bg-background">
@@ -186,15 +186,6 @@ function Index() {
           </div>
         ) : (
           <div className="space-y-24 md:space-y-32">
-            <ProductSection
-              id="rapidpadel-products"
-              eyebrow="Official brand"
-              title="RapidPadel Products"
-              subtitle="RapidPadel to you, for you"
-              to="/rapidpadel-products"
-              cta="Shop RapidPadel Products"
-              items={own}
-            />
             <ProductSection
               id="rapid-dropped"
               eyebrow="Curated selection"
