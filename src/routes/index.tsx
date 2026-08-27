@@ -81,7 +81,7 @@ function Index() {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button variant="hero" size="lg" className="rounded-none" asChild>
-                <Link to="/rapidpadel-products">Rapid Padel Products</Link>
+                <Link to="/rapidpadel-products">Shop RapidPadel Products</Link>
               </Button>
               <Button
                 variant="outlineLight"
@@ -89,7 +89,7 @@ function Index() {
                 className="rounded-none font-display font-extrabold tracking-widest uppercase"
                 asChild
               >
-                <Link to="/rapid-dropped">Rapid Dropped</Link>
+                <Link to="/rapid-play">Enter Rapid Play</Link>
               </Button>
             </div>
 
@@ -115,6 +115,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <BrandSplit />
 
       <section className="relative overflow-hidden border-y border-border">
         <img
@@ -144,8 +146,6 @@ function Index() {
           </Button>
         </div>
       </section>
-
-      <BrandSplit />
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">

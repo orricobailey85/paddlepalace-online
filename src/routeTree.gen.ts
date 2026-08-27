@@ -13,8 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as RapidDroppedRouteImport } from './routes/rapid-dropped'
+import { Route as RapidPlayRouteImport } from './routes/rapid-play'
 import { Route as RapidpadelProductsRouteImport } from './routes/rapidpadel-products'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
+import { Route as RapidPlayIndexRouteImport } from './routes/rapid-play.index'
+import { Route as RapidPlayCourtsRouteImport } from './routes/rapid-play.courts'
+import { Route as RapidPlayCreateGameRouteImport } from './routes/rapid-play.create-game'
+import { Route as RapidPlayEarnRouteImport } from './routes/rapid-play.earn'
+import { Route as RapidPlayPlayRouteImport } from './routes/rapid-play.play'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +42,11 @@ const RapidDroppedRoute = RapidDroppedRouteImport.update({
   path: '/rapid-dropped',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RapidPlayRoute = RapidPlayRouteImport.update({
+  id: '/rapid-play',
+  path: '/rapid-play',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RapidpadelProductsRoute = RapidpadelProductsRouteImport.update({
   id: '/rapidpadel-products',
   path: '/rapidpadel-products',
@@ -46,14 +57,45 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
   path: '/product/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RapidPlayIndexRoute = RapidPlayIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
+const RapidPlayCourtsRoute = RapidPlayCourtsRouteImport.update({
+  id: '/courts',
+  path: '/courts',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
+const RapidPlayCreateGameRoute = RapidPlayCreateGameRouteImport.update({
+  id: '/create-game',
+  path: '/create-game',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
+const RapidPlayEarnRoute = RapidPlayEarnRouteImport.update({
+  id: '/earn',
+  path: '/earn',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
+const RapidPlayPlayRoute = RapidPlayPlayRouteImport.update({
+  id: '/play',
+  path: '/play',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/rapid-dropped': typeof RapidDroppedRoute
+  '/rapid-play': typeof RapidPlayRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-play/courts': typeof RapidPlayCourtsRoute
+  '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/earn': typeof RapidPlayEarnRoute
+  '/rapid-play/play': typeof RapidPlayPlayRoute
+  '/rapid-play/': typeof RapidPlayIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +104,11 @@ export interface FileRoutesByTo {
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-play/courts': typeof RapidPlayCourtsRoute
+  '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/earn': typeof RapidPlayEarnRoute
+  '/rapid-play/play': typeof RapidPlayPlayRoute
+  '/rapid-play': typeof RapidPlayIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +116,14 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/rapid-dropped': typeof RapidDroppedRoute
+  '/rapid-play': typeof RapidPlayRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-play/courts': typeof RapidPlayCourtsRoute
+  '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/earn': typeof RapidPlayEarnRoute
+  '/rapid-play/play': typeof RapidPlayPlayRoute
+  '/rapid-play/': typeof RapidPlayIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,8 +132,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/rapid-dropped'
+    | '/rapid-play'
     | '/rapidpadel-products'
     | '/product/$handle'
+    | '/rapid-play/courts'
+    | '/rapid-play/create-game'
+    | '/rapid-play/earn'
+    | '/rapid-play/play'
+    | '/rapid-play/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,14 +148,25 @@ export interface FileRouteTypes {
     | '/rapid-dropped'
     | '/rapidpadel-products'
     | '/product/$handle'
+    | '/rapid-play/courts'
+    | '/rapid-play/create-game'
+    | '/rapid-play/earn'
+    | '/rapid-play/play'
+    | '/rapid-play'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/rapid-dropped'
+    | '/rapid-play'
     | '/rapidpadel-products'
     | '/product/$handle'
+    | '/rapid-play/courts'
+    | '/rapid-play/create-game'
+    | '/rapid-play/earn'
+    | '/rapid-play/play'
+    | '/rapid-play/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,6 +174,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   RapidDroppedRoute: typeof RapidDroppedRoute
+  RapidPlayRoute: typeof RapidPlayRouteWithChildren
   RapidpadelProductsRoute: typeof RapidpadelProductsRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -138,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapidDroppedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rapid-play': {
+      id: '/rapid-play'
+      path: '/rapid-play'
+      fullPath: '/rapid-play'
+      preLoaderRoute: typeof RapidPlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rapidpadel-products': {
       id: '/rapidpadel-products'
       path: '/rapidpadel-products'
@@ -152,14 +230,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rapid-play/': {
+      id: '/rapid-play/'
+      path: '/'
+      fullPath: '/rapid-play/'
+      preLoaderRoute: typeof RapidPlayIndexRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
+    '/rapid-play/courts': {
+      id: '/rapid-play/courts'
+      path: '/courts'
+      fullPath: '/rapid-play/courts'
+      preLoaderRoute: typeof RapidPlayCourtsRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
+    '/rapid-play/create-game': {
+      id: '/rapid-play/create-game'
+      path: '/create-game'
+      fullPath: '/rapid-play/create-game'
+      preLoaderRoute: typeof RapidPlayCreateGameRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
+    '/rapid-play/earn': {
+      id: '/rapid-play/earn'
+      path: '/earn'
+      fullPath: '/rapid-play/earn'
+      preLoaderRoute: typeof RapidPlayEarnRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
+    '/rapid-play/play': {
+      id: '/rapid-play/play'
+      path: '/play'
+      fullPath: '/rapid-play/play'
+      preLoaderRoute: typeof RapidPlayPlayRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
   }
 }
+
+interface RapidPlayRouteChildren {
+  RapidPlayCourtsRoute: typeof RapidPlayCourtsRoute
+  RapidPlayCreateGameRoute: typeof RapidPlayCreateGameRoute
+  RapidPlayEarnRoute: typeof RapidPlayEarnRoute
+  RapidPlayPlayRoute: typeof RapidPlayPlayRoute
+  RapidPlayIndexRoute: typeof RapidPlayIndexRoute
+}
+
+const RapidPlayRouteChildren: RapidPlayRouteChildren = {
+  RapidPlayCourtsRoute: RapidPlayCourtsRoute,
+  RapidPlayCreateGameRoute: RapidPlayCreateGameRoute,
+  RapidPlayEarnRoute: RapidPlayEarnRoute,
+  RapidPlayPlayRoute: RapidPlayPlayRoute,
+  RapidPlayIndexRoute: RapidPlayIndexRoute,
+}
+
+const RapidPlayRouteWithChildren = RapidPlayRoute._addFileChildren(
+  RapidPlayRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   RapidDroppedRoute: RapidDroppedRoute,
+  RapidPlayRoute: RapidPlayRouteWithChildren,
   RapidpadelProductsRoute: RapidpadelProductsRoute,
   ProductHandleRoute: ProductHandleRoute,
 }

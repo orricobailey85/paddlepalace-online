@@ -1,23 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { CategorySections, EmptyState, ProductGridSkeleton } from "@/components/ProductGrid";
+import { ShopBrowser, ProductRail } from "@/components/ShopBrowser";
 import { fetchProducts } from "@/lib/shopify";
-import { splitCatalog } from "@/lib/catalog";
+import { splitCatalog, DROPPED_CATEGORIES, categorizeDropped, isNewDrop } from "@/lib/catalog";
+import droppedCard from "@/assets/card-rapid-dropped.jpg";
 
 export const Route = createFileRoute("/rapid-dropped")({
   head: () => ({
     meta: [
-      { title: "Rapid Dropped — Curated Padel Gear" },
+      { title: "Rapid Dropped — You Saw It. We Dropped It." },
       {
         name: "description",
         content:
-          "More gear. More choice. A curated collection of quality padel balls, rackets, grips, bags, shoes and training kit from selected brands.",
+          "Carefully selected padel gear, performance kit, court essentials, tech and gifts from brands and suppliers across the market.",
       },
-      { property: "og:title", content: "Rapid Dropped — Curated Padel Gear" },
+      { property: "og:title", content: "Rapid Dropped — You Saw It. We Dropped It." },
       {
         property: "og:description",
-        content: "A curated collection of quality padel products from selected brands and suppliers.",
+        content: "Curated products from other brands and suppliers, dropped by RapidPadel.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,32 +38,53 @@ function DroppedPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-4 px-5 py-20 md:py-24">
-          <span className="text-eyebrow text-muted-foreground">Curated selection</span>
-          <h1 className="max-w-3xl text-5xl leading-[0.92] uppercase md:text-7xl">Rapid Dropped</h1>
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-muted-foreground">
-            More gear. More choice.
-          </p>
-          <p className="max-w-xl text-base text-muted-foreground">
-            Quality padel products from selected brands and suppliers — balls, rackets, overgrips,
-            training equipment, bags, shoes and apparel. These are curated third-party products, not
-            official Rapid Padel gear.
+      <section className="relative overflow-hidden border-b border-border">
+        <img
+          src={droppedCard}
+          alt="Curated padel gear selected by Rapid Padel"
+          width={1600}
+          height={800}
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30" />
+        <div className="relative mx-auto grid max-w-7xl gap-4 px-5 py-24 md:py-32">
+          <span className="text-eyebrow text-accent">Curated discovery</span>
+          <h1 className="max-w-3xl text-5xl leading-[0.9] uppercase text-white md:text-7xl">
+            You saw it.
+            <br />
+            <span className="text-accent">We dropped it.</span>
+          </h1>
+          <p className="max-w-xl text-base text-white/85">
+            Rapid Dropped is where we sell carefully selected products from other brands, suppliers
+            and manufacturers. Great gear — just not official RapidPadel product.
           </p>
         </div>
       </section>
 
       <main className="mx-auto max-w-7xl px-5 py-20 md:py-28">
-        {isLoading ? (
-          <ProductGridSkeleton />
-        ) : curated.length === 0 ? (
-          <EmptyState
-            title="Nothing dropped yet"
-            copy="Curated third-party padel gear lands here. Tell me in chat what to stock and I'll list it."
+        <ProductRail
+          title="Featured drops"
+          eyebrow="This week"
+          items={curated.slice(0, 3)}
+          showVendor
+        />
+
+        <section id="collection" className="scroll-mt-24">
+          <div className="mb-8 border-b border-border pb-4">
+            <span className="text-eyebrow text-accent">All drops</span>
+            <h2 className="mt-2 text-3xl uppercase md:text-4xl">Browse the drops</h2>
+          </div>
+          <ShopBrowser
+            products={curated}
+            isLoading={isLoading}
+            categories={DROPPED_CATEGORIES}
+            categorize={categorizeDropped}
+            showVendor
+            badgeFor={(p) => (isNewDrop(p, curated) ? "New drop" : null)}
+            emptyTitle="Nothing dropped yet"
+            emptyCopy="Curated products land here. Tell us what to stock and it will be listed."
           />
-        ) : (
-          <CategorySections products={curated} showVendor />
-        )}
+        </section>
       </main>
 
       <SiteFooter />
