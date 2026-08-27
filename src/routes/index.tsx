@@ -38,7 +38,7 @@ function Index() {
     queryFn: () => fetchProducts(50),
   });
 
-  const { curated } = splitCatalog(products);
+  
 
   return (
     <div className="min-h-screen bg-background">
@@ -167,38 +167,6 @@ function Index() {
           ))}
         </div>
       </section>
-
-
-      <main id="all" className="mx-auto max-w-7xl px-5 py-20 md:py-28">
-        {isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-96 animate-pulse bg-muted" />
-            ))}
-          </div>
-        ) : products.length === 0 ? (
-          <div className="border border-dashed p-16 text-center">
-            <h2 className="text-2xl uppercase">No products yet</h2>
-            <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-              Your store doesn't have any products yet. Tell me in chat what padel racket or accessory
-              you want to sell and its price, and I'll add it.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-24 md:space-y-32">
-            <ProductSection
-              id="rapid-dropped"
-              eyebrow="Curated selection"
-              title="Rapid Dropped"
-              subtitle="More gear. More choice."
-              to="/rapid-dropped"
-              cta="Shop Rapid Dropped"
-              items={curated}
-              showVendor
-            />
-          </div>
-        )}
-      </main>
 
       <SiteFooter />
     </div>
