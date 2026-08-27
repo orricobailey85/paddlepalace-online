@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bell, LayoutDashboard, UserRound } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ComingSoonNote } from "@/components/PlayUI";
+import { RapidPlayHero } from "@/components/RapidPlayHero";
+
 
 export const Route = createFileRoute("/rapid-play/")({
   head: () => ({
@@ -60,27 +62,8 @@ function RapidPlayLanding() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="surface-court relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-accent/15 blur-[120px]" />
-        <div className="relative mx-auto grid max-w-7xl gap-5 px-5 py-20 md:py-28">
-          <span className="text-eyebrow text-accent">The RapidPadel platform</span>
-          <h1 className="max-w-4xl text-5xl leading-[0.9] uppercase md:text-7xl">
-            Play. Find. <span className="text-accent">Earn.</span> Connect.
-          </h1>
-          <p className="max-w-xl text-sm opacity-80 md:text-base">
-            Rapid Play connects the entire padel community — players, games, courts, hosts and
-            RapidPadel — in one place.
-          </p>
-          <div className="text-eyebrow mt-2 flex flex-wrap items-center gap-3 opacity-70">
-            {["Players", "Games", "Courts", "Hosts", "RapidPadel"].map((s, i) => (
-              <span key={s} className="flex items-center gap-3">
-                {s}
-                {i < 4 ? <ArrowRight className="h-3.5 w-3.5 text-accent" /> : null}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <RapidPlayHero />
+
 
       <main className="mx-auto max-w-7xl px-5 py-20 md:py-24">
         <div className="grid gap-6 md:grid-cols-2">
