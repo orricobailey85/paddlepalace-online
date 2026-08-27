@@ -5,12 +5,14 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
 
 export const NAV_LINKS = [
-  { label: "Shop", to: "/" },
-  { label: "Rapid Padel Products", to: "/rapidpadel-products" },
+  { label: "Home", to: "/" },
+  { label: "RapidPadel Products", to: "/rapidpadel-products" },
   { label: "Rapid Dropped", to: "/rapid-dropped" },
+  { label: "Rapid Play", to: "/rapid-play" },
   { label: "About Us", to: "/about" },
-  { label: "Contact", to: "/contact" },
 ] as const;
+
+export const FOOTER_LINKS = [...NAV_LINKS, { label: "Contact", to: "/contact" }] as const;
 
 
 export function SiteHeader() {
@@ -28,7 +30,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center justify-center gap-6 lg:flex">
+        <nav className="hidden items-center justify-center gap-5 lg:flex">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.label}
@@ -87,7 +89,7 @@ export function SiteFooter() {
         <div>
           <p className="text-eyebrow opacity-60">Explore</p>
           <ul className="mt-4 space-y-2 text-sm">
-            {NAV_LINKS.map((item) => (
+            {FOOTER_LINKS.map((item) => (
               <li key={item.label}>
                 <Link to={item.to} className="opacity-80 transition-opacity hover:opacity-100">
                   {item.label}
