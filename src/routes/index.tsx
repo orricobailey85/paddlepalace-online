@@ -6,6 +6,8 @@ import aboutCourt from "@/assets/about-court-green.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { BrandSplit } from "@/components/BrandSplit";
+import { HeroDropScene } from "@/components/HeroDropScene";
+
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
