@@ -114,9 +114,10 @@ function Index() {
               alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
               width={1400}
               height={1100}
-              className="relative mx-auto w-full object-contain"
+              className="rp-hero-float relative mx-auto w-full object-contain drop-shadow-[0_30px_60px_oklch(0.85_0.24_130_/_0.25)]"
             />
           </div>
+
         </div>
       </section>
 
