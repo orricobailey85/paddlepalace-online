@@ -6,6 +6,8 @@ import aboutCourt from "@/assets/about-court-green.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { BrandSplit } from "@/components/BrandSplit";
+import { HeroDropScene } from "@/components/HeroDropScene";
+
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -33,9 +35,24 @@ function Index() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="surface-court relative overflow-hidden">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
+      <section className="surface-court relative isolate overflow-hidden">
+        {/* Background racket / world-map layer — sits behind the typography */}
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <img
+            src={heroRackets}
+            alt=""
+            aria-hidden="true"
+            className="rp-hero-drift absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-[3px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
+        </div>
+
+        <HeroDropScene />
+
+        <div className="rp-par-text relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
           <div className="grid gap-6">
+
             <h1 className="text-5xl leading-[0.88] uppercase md:text-7xl">
               Our game.
               <br />
@@ -99,9 +116,10 @@ function Index() {
               alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
               width={1400}
               height={1100}
-              className="relative mx-auto w-full object-contain"
+              className="rp-hero-float relative mx-auto w-full object-contain drop-shadow-[0_30px_60px_oklch(0.85_0.24_130_/_0.25)]"
             />
           </div>
+
         </div>
       </section>
 
