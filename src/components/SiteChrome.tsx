@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
-import brandLogo from "@/assets/rapid-padel-brand.png";
+import brandLogoAsset from "@/assets/rapid-padel-brand.png.asset.json";
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
