@@ -33,9 +33,24 @@ function Index() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="surface-court relative overflow-hidden">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
+      <section className="surface-court relative isolate overflow-hidden">
+        {/* Background racket / world-map layer — sits behind the typography */}
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <img
+            src={heroRackets}
+            alt=""
+            aria-hidden="true"
+            className="rp-hero-drift absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-[3px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
+        </div>
+
+        <HeroDropScene />
+
+        <div className="rp-par-text relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
           <div className="grid gap-6">
+
             <h1 className="text-5xl leading-[0.88] uppercase md:text-7xl">
               Our game.
               <br />
