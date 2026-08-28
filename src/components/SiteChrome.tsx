@@ -24,7 +24,7 @@ export function SiteHeader() {
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5">
         <Link to="/" className="flex min-w-0 items-center gap-2">
           <img
-            src={brandLogo}
+            src={brandLogoAsset.url}
             alt="Rapid Padel"
             className="h-8 w-auto shrink-0 object-contain md:h-10"
           />
