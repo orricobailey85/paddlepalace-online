@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
+import brandLogo from "@/assets/rapid-padel-brand.png";
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -22,9 +23,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5">
         <Link to="/" className="flex min-w-0 items-center gap-2">
-          <span className="grid h-8 w-8 shrink-0 place-items-center bg-foreground font-display text-sm font-extrabold text-background">
-            R
-          </span>
+          <img
+            src={brandLogo}
+            alt="Rapid Padel"
+            className="h-8 w-auto shrink-0 object-contain md:h-10"
+          />
           <span className="truncate font-display text-lg font-extrabold tracking-tight uppercase">
             Rapid Padel
           </span>
