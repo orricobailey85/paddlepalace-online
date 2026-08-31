@@ -44,10 +44,18 @@ const OPTIONS = [
   {
     emoji: "💰",
     title: "I want to earn",
-    copy: "Become a RapidPadel game host, ambassador, representative or team member.",
-    cta: "Join RapidPadel",
+    copy: "Create your Rapid Player Profile, set your availability and rate, and get booked by players near you.",
+    cta: "Play & earn",
     to: "/rapid-play/earn",
   },
+  {
+    emoji: "🤝",
+    title: "I need a player",
+    copy: "Browse verified Rapid Players by location, level, availability and price — then book your game.",
+    cta: "Find a player",
+    to: "/rapid-play/players",
+  },
+
   {
     emoji: "🏟️",
     title: "I need a court",
