@@ -67,7 +67,7 @@ const TRUST = [
   { icon: Lock, label: "Secure payments", copy: "Payments are held securely and released after the game." },
 ];
 
-const featured = PLAYERS[0];
+const featured = PLAYERS[0]!;
 
 function Section({
   eyebrow,
