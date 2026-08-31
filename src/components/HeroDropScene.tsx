@@ -16,35 +16,35 @@ type Pkg = {
   rot: number;
   vrot: number;
   depth: number; // 0 = far, 1 = near
-  restY: number;
-  settled: boolean;
-  bounces: number;
-  life: number;
-  ttl: number;
+  endY: number;
+  sway: number;
+  swaySpeed: number;
+  phase: number;
 };
-
-const GRAVITY = 1500; // px/s^2
 
 function rand(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
 
-function makeBox(depth: number) {
+function makeDrop(depth: number) {
   const el = document.createElement("div");
-  el.className = "rp-pkg";
-  const size = Math.round(38 + depth * 62);
+  el.className = "rp-drop";
+  const size = Math.round(34 + depth * 58);
   el.style.width = `${size}px`;
-  el.style.height = `${size}px`;
-  el.style.opacity = String(0.28 + depth * 0.45);
-  el.style.filter = `blur(${((1 - depth) * 2.6).toFixed(2)}px)`;
+  el.style.opacity = String(0.35 + depth * 0.5);
+  el.style.filter = `blur(${((1 - depth) * 2.2).toFixed(2)}px)`;
   el.style.zIndex = String(Math.round(depth * 10));
   el.innerHTML = `
-    <div class="rp-pkg-inner">
-      <span class="rp-pkg-face rp-pkg-front"></span>
-      <span class="rp-pkg-face rp-pkg-side"></span>
-      <span class="rp-pkg-face rp-pkg-top"></span>
+    <div class="rp-chute">
+      <span class="rp-chute-canopy"></span>
+      <span class="rp-chute-line rp-chute-line-l"></span>
+      <span class="rp-chute-line rp-chute-line-r"></span>
     </div>
-    <span class="rp-pkg-shadow"></span>`;
+    <div class="rp-crate">
+      <span class="rp-crate-face rp-crate-front"><i class="rp-crate-mark">R</i></span>
+      <span class="rp-crate-face rp-crate-side"></span>
+      <span class="rp-crate-face rp-crate-top"></span>
+    </div>`;
   return el;
 }
 
@@ -82,22 +82,21 @@ export function HeroDropScene() {
       const depth = Math.random() ** 1.6; // bias to far
       const zone = zones[Math.floor(Math.random() * zones.length)]!;
       const x = rand(zone[0], zone[1]);
-      const el = makeBox(depth);
+      const el = makeDrop(depth);
       layer.appendChild(el);
       const h = root.clientHeight || 600;
       pkgs.push({
         el,
         x,
-        y: -140 - Math.random() * 200,
-        vy: rand(30, 120),
-        rot: rand(-30, 30),
-        vrot: rand(-40, 40),
+        y: -260 - Math.random() * 320,
+        vy: rand(40, 70) * (0.6 + depth * 0.9),
+        rot: rand(-6, 6),
+        vrot: rand(-4, 4),
         depth,
-        restY: h * rand(0.42, 0.92),
-        settled: false,
-        bounces: 0,
-        life: 0,
-        ttl: rand(9, 18),
+        endY: h + 220,
+        sway: rand(10, 34),
+        swaySpeed: rand(0.35, 0.75),
+        phase: Math.random() * Math.PI * 2,
       });
     };
 
@@ -126,41 +125,27 @@ export function HeroDropScene() {
       nextSpawn -= dt * 1000;
       if (nextSpawn <= 0) {
         spawn();
-        nextSpawn = rand(600, 3200);
+        nextSpawn = rand(700, 2200);
       }
 
       for (let i = pkgs.length - 1; i >= 0; i--) {
         const b = pkgs[i]!;
-        b.life += dt;
 
-        if (!b.settled) {
-          b.vy += GRAVITY * dt * (0.55 + b.depth * 0.55);
-          b.y += b.vy * dt;
-          b.rot += b.vrot * dt;
-          if (b.y >= b.restY) {
-            b.y = b.restY;
-            b.bounces += 1;
-            b.vy = -b.vy * 0.26;
-            b.vrot *= 0.4;
-            if (b.bounces >= 3 || Math.abs(b.vy) < 40) {
-              b.settled = true;
-              b.vy = 0;
-            }
-          }
-        }
+        // parachute descent: gentle gravity toward a terminal velocity
+        const terminal = 55 + b.depth * 85;
+        b.vy += (terminal - b.vy) * Math.min(1, dt * 1.2);
+        b.y += b.vy * dt;
+        b.rot += Math.sin(t * b.swaySpeed + b.phase) * b.vrot * dt * 6;
 
-        // float + fade out at end of life
-        const floatY = b.settled ? Math.sin((t + i) * 0.7) * (3 + b.depth * 5) : 0;
-        const drift = b.settled ? Math.sin((t + i) * 0.35) * (2 + b.depth * 4) : 0;
-        const fade = b.life > b.ttl ? Math.max(0, 1 - (b.life - b.ttl) / 2.5) : 1;
+        const drift = Math.sin(t * b.swaySpeed + b.phase) * b.sway;
+        const tilt = Math.cos(t * b.swaySpeed + b.phase) * 5;
         const px = (0.4 + b.depth * 1.6) * -18;
 
-        b.el.style.opacity = String((0.28 + b.depth * 0.45) * fade);
         b.el.style.transform =
           `translate3d(calc(${b.x}vw + ${drift.toFixed(1)}px + (var(--px, 0) * ${px.toFixed(1)}px)),` +
-          ` ${(b.y + floatY).toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg)`;
+          ` ${b.y.toFixed(1)}px, 0) rotate(${(b.rot + tilt).toFixed(1)}deg)`;
 
-        if (fade <= 0) {
+        if (b.y > b.endY) {
           b.el.remove();
           pkgs.splice(i, 1);
         }
