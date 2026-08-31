@@ -43,11 +43,11 @@ const SECTIONS = [
   },
   {
     title: "RapidPadel Products",
-    body: "Our official ecosystem: rackets, bags, grips and overgrips, protection, performance gear, accessories and apparel. Designed, tested and backed by us. Our gear. Your game.",
+    body: "Our official ecosystem: rackets, bags, grips and overgrips, protection, performance gear, accessories and apparel. Designed, tested and backed by us. Our gear, always developing.",
   },
   {
     title: "Rapid Dropped",
-    body: "Our curated discovery section, where we sell carefully selected products from other brands, suppliers and manufacturers. Clearly separated from our own range so you always know exactly what you're buying. You saw it. We dropped it.",
+    body: "Our curated discovery section, where we sell carefully selected products from other brands, suppliers and manufacturers. Clearly separated from our own range so you always know exactly what you're buying. You saw it. We drop it.",
   },
   {
     title: "Rapid Play",
@@ -59,7 +59,7 @@ const SECTIONS = [
   },
   {
     title: "The future",
-    body: "More gear, more drops and a full Rapid Play network — player profiles, bookable courts, hosted games and opportunities for people who want to build padel in their community with us.",
+    body: "More gear, more drops and a full Rapid Play network — player profiles, bookable courts, hosted games and opportunities for people who want to build padel in their community with us. Rapid Padel for all players.",
   },
 ];
 
