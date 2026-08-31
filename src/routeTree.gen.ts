@@ -19,6 +19,7 @@ import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as RapidPlayIndexRouteImport } from './routes/rapid-play.index'
 import { Route as RapidPlayCourtsRouteImport } from './routes/rapid-play.courts'
 import { Route as RapidPlayCreateGameRouteImport } from './routes/rapid-play.create-game'
+import { Route as RapidPlayCreateProfileRouteImport } from './routes/rapid-play.create-profile'
 import { Route as RapidPlayEarnRouteImport } from './routes/rapid-play.earn'
 import { Route as RapidPlayPlayRouteImport } from './routes/rapid-play.play'
 import { Route as RapidPlayPlayersIndexRouteImport } from './routes/rapid-play.players.index'
@@ -74,6 +75,11 @@ const RapidPlayCreateGameRoute = RapidPlayCreateGameRouteImport.update({
   path: '/create-game',
   getParentRoute: () => RapidPlayRoute,
 } as any)
+const RapidPlayCreateProfileRoute = RapidPlayCreateProfileRouteImport.update({
+  id: '/create-profile',
+  path: '/create-profile',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
 const RapidPlayEarnRoute = RapidPlayEarnRouteImport.update({
   id: '/earn',
   path: '/earn',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-play/courts': typeof RapidPlayCourtsRoute
   '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/create-profile': typeof RapidPlayCreateProfileRoute
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play/': typeof RapidPlayIndexRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-play/courts': typeof RapidPlayCourtsRoute
   '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/create-profile': typeof RapidPlayCreateProfileRoute
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play': typeof RapidPlayIndexRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-play/courts': typeof RapidPlayCourtsRoute
   '/rapid-play/create-game': typeof RapidPlayCreateGameRoute
+  '/rapid-play/create-profile': typeof RapidPlayCreateProfileRoute
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play/': typeof RapidPlayIndexRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/rapid-play/courts'
     | '/rapid-play/create-game'
+    | '/rapid-play/create-profile'
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play/'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/rapid-play/courts'
     | '/rapid-play/create-game'
+    | '/rapid-play/create-profile'
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/product/$handle'
     | '/rapid-play/courts'
     | '/rapid-play/create-game'
+    | '/rapid-play/create-profile'
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play/'
@@ -276,6 +288,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapidPlayCreateGameRouteImport
       parentRoute: typeof RapidPlayRoute
     }
+    '/rapid-play/create-profile': {
+      id: '/rapid-play/create-profile'
+      path: '/create-profile'
+      fullPath: '/rapid-play/create-profile'
+      preLoaderRoute: typeof RapidPlayCreateProfileRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
     '/rapid-play/earn': {
       id: '/rapid-play/earn'
       path: '/earn'
@@ -310,6 +329,7 @@ declare module '@tanstack/react-router' {
 interface RapidPlayRouteChildren {
   RapidPlayCourtsRoute: typeof RapidPlayCourtsRoute
   RapidPlayCreateGameRoute: typeof RapidPlayCreateGameRoute
+  RapidPlayCreateProfileRoute: typeof RapidPlayCreateProfileRoute
   RapidPlayEarnRoute: typeof RapidPlayEarnRoute
   RapidPlayPlayRoute: typeof RapidPlayPlayRoute
   RapidPlayIndexRoute: typeof RapidPlayIndexRoute
@@ -320,6 +340,7 @@ interface RapidPlayRouteChildren {
 const RapidPlayRouteChildren: RapidPlayRouteChildren = {
   RapidPlayCourtsRoute: RapidPlayCourtsRoute,
   RapidPlayCreateGameRoute: RapidPlayCreateGameRoute,
+  RapidPlayCreateProfileRoute: RapidPlayCreateProfileRoute,
   RapidPlayEarnRoute: RapidPlayEarnRoute,
   RapidPlayPlayRoute: RapidPlayPlayRoute,
   RapidPlayIndexRoute: RapidPlayIndexRoute,
