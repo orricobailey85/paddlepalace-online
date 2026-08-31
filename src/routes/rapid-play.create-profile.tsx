@@ -1,0 +1,146 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Camera } from "lucide-react";
+import { PlayPageShell, Panel, Field, inputClass, ComingSoonNote, ActionButton } from "@/components/PlayUI";
+
+export const Route = createFileRoute("/rapid-play/create-profile")({
+  head: () => ({
+    meta: [
+      { title: "Create Your Rapid Player Profile — RapidPadel" },
+      {
+        name: "description",
+        content:
+          "Join the RapidPadel Player Network: set your level, location, availability, playing style and booking rate, then get discovered and booked by players near you.",
+      },
+      { property: "og:title", content: "Create Your Rapid Player Profile — RapidPadel" },
+      {
+        property: "og:description",
+        content: "Build your player profile, set your rate and start earning from your padel games.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: CreateProfilePage,
+});
+
+function CreateProfilePage() {
+  return (
+    <PlayPageShell
+      eyebrow="Join the Rapid Player Network"
+      title={<>Create your player profile</>}
+      intro="Set up your Rapid Player Profile in minutes. You choose your availability and your booking rate — RapidPadel handles discovery, bookings and secure payments."
+    >
+      <div className="grid gap-8">
+        <Panel title="Your details">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Full name">
+              <input className={inputClass} placeholder="Your name" />
+            </Field>
+            <Field label="Email">
+              <input className={inputClass} type="email" placeholder="you@email.com" />
+            </Field>
+            <Field label="Phone">
+              <input className={inputClass} type="tel" placeholder="+27 ..." />
+            </Field>
+            <Field label="Location">
+              <input className={inputClass} placeholder="City or suburb" />
+            </Field>
+          </div>
+          <div className="mt-4 flex items-center gap-4 rounded-2xl border border-dashed border-border p-5">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/10 text-accent">
+              <Camera className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-display text-sm font-extrabold uppercase">Profile photo</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                A clear, friendly photo gets you booked more often.
+              </p>
+            </div>
+          </div>
+        </Panel>
+
+        <Panel title="Your game">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Playing level">
+              <select className={inputClass} defaultValue="Unrated">
+                {["Unrated", "Beginner", "Developing", "Intermediate", "Advanced", "Elite"].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Playing style">
+              <select className={inputClass} defaultValue="Social / Fun">
+                {[
+                  "Social / Fun",
+                  "Consistent / Defensive",
+                  "Tactical / Controlled",
+                  "Aggressive / Competitive",
+                  "Power / Attacking",
+                ].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Years playing">
+              <select className={inputClass} defaultValue="1–3 years">
+                {["Less than 1 year", "1–3 years", "3–5 years", "5+ years"].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Home club / court">
+              <input className={inputClass} placeholder="Where you usually play" />
+            </Field>
+          </div>
+        </Panel>
+
+        <Panel title="Availability & rate">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Available days">
+              <select className={inputClass} defaultValue="Weekends">
+                {["Weekdays", "Evenings", "Weekends", "Flexible"].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Available times">
+              <input className={inputClass} placeholder="e.g. Fri 18:00–21:00, Sat 09:00–15:00" />
+            </Field>
+            <Field label="Booking price per game (ZAR)">
+              <input className={inputClass} type="number" min={0} placeholder="150" />
+            </Field>
+            <Field label="Travel distance">
+              <select className={inputClass} defaultValue="Within 25 km">
+                {["Within 5 km", "Within 10 km", "Within 25 km", "Within 50 km"].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <div className="mt-4">
+            <Field label="About me">
+              <textarea
+                className={inputClass}
+                rows={4}
+                placeholder="Tell players about your game, your style and what a session with you looks like."
+              />
+            </Field>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <ActionButton>Create my player profile</ActionButton>
+            <Link
+              to="/rapid-play/players"
+              className="text-eyebrow inline-flex items-center gap-2 text-accent"
+            >
+              Browse players <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ComingSoonNote>
+            Profiles, verification, bookings and payouts activate when the Rapid Play backend goes
+            live. RapidPadel deducts a platform service fee from each successful booking.
+          </ComingSoonNote>
+        </Panel>
+      </div>
+    </PlayPageShell>
+  );
+}
