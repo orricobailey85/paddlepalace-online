@@ -80,9 +80,9 @@ function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32">
           <span className="text-eyebrow text-accent">About us</span>
           <h1 className="mt-3 max-w-3xl text-5xl uppercase leading-[0.9] text-white md:text-7xl">
-            Built for players.
+            BUILT FOR ALL PLAYERS.
             <br />
-            Driven by <span className="text-accent">passion.</span>
+            DRIVEN BY <span className="text-accent">PASSION.</span>
           </h1>
         </div>
       </section>
