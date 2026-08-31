@@ -35,22 +35,22 @@ function Index() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      <section className="surface-court relative isolate overflow-hidden">
-        {/* Background racket / world-map layer — sits behind the typography */}
+      <section className="surface-court relative isolate min-h-[86vh] overflow-hidden">
+        {/* Full-bleed racket / world-map imagery on the right half */}
         <div className="pointer-events-none absolute inset-0 -z-10">
           <img
             src={heroRackets}
-            alt=""
-            aria-hidden="true"
-            className="rp-hero-drift absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-[3px]"
+            alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
+            className="rp-hero-drift absolute inset-y-0 right-0 h-full w-full object-contain object-right lg:w-[62%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
+          <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-background via-background to-transparent lg:w-[46%]" />
+          <div className="absolute inset-0 bg-background/45 lg:hidden" />
         </div>
 
         <HeroDropScene />
 
-        <div className="rp-par-text relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
+        <div className="rp-par-text relative z-10 mx-auto grid min-h-[86vh] max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
+
           <div className="grid gap-6">
 
             <h1 className="text-5xl leading-[0.88] uppercase md:text-7xl">
@@ -110,15 +110,8 @@ function Index() {
             </div>
           </div>
 
-          <div className="relative">
-            <img
-              src={heroRackets}
-              alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
-              width={1400}
-              height={1100}
-              className="rp-hero-float relative mx-auto w-full object-contain drop-shadow-[0_30px_60px_oklch(0.85_0.24_130_/_0.25)]"
-            />
-          </div>
+          <div className="hidden lg:block" aria-hidden="true" />
+
 
         </div>
       </section>
