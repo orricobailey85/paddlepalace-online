@@ -21,6 +21,7 @@ import { Route as RapidPlayCourtsRouteImport } from './routes/rapid-play.courts'
 import { Route as RapidPlayCreateGameRouteImport } from './routes/rapid-play.create-game'
 import { Route as RapidPlayEarnRouteImport } from './routes/rapid-play.earn'
 import { Route as RapidPlayPlayRouteImport } from './routes/rapid-play.play'
+import { Route as RapidPlayPlayersIndexRouteImport } from './routes/rapid-play.players.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,11 @@ const RapidPlayPlayRoute = RapidPlayPlayRouteImport.update({
   path: '/play',
   getParentRoute: () => RapidPlayRoute,
 } as any)
+const RapidPlayPlayersIndexRoute = RapidPlayPlayersIndexRouteImport.update({
+  id: '/players/',
+  path: '/players/',
+  getParentRoute: () => RapidPlayRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play/': typeof RapidPlayIndexRoute
+  '/rapid-play/players/': typeof RapidPlayPlayersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play': typeof RapidPlayIndexRoute
+  '/rapid-play/players': typeof RapidPlayPlayersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/rapid-play/earn': typeof RapidPlayEarnRoute
   '/rapid-play/play': typeof RapidPlayPlayRoute
   '/rapid-play/': typeof RapidPlayIndexRoute
+  '/rapid-play/players/': typeof RapidPlayPlayersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play/'
+    | '/rapid-play/players/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play'
+    | '/rapid-play/players'
   id:
     | '__root__'
     | '/'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/rapid-play/earn'
     | '/rapid-play/play'
     | '/rapid-play/'
+    | '/rapid-play/players/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -265,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapidPlayPlayRouteImport
       parentRoute: typeof RapidPlayRoute
     }
+    '/rapid-play/players/': {
+      id: '/rapid-play/players/'
+      path: '/players'
+      fullPath: '/rapid-play/players/'
+      preLoaderRoute: typeof RapidPlayPlayersIndexRouteImport
+      parentRoute: typeof RapidPlayRoute
+    }
   }
 }
 
@@ -274,6 +293,7 @@ interface RapidPlayRouteChildren {
   RapidPlayEarnRoute: typeof RapidPlayEarnRoute
   RapidPlayPlayRoute: typeof RapidPlayPlayRoute
   RapidPlayIndexRoute: typeof RapidPlayIndexRoute
+  RapidPlayPlayersIndexRoute: typeof RapidPlayPlayersIndexRoute
 }
 
 const RapidPlayRouteChildren: RapidPlayRouteChildren = {
@@ -282,6 +302,7 @@ const RapidPlayRouteChildren: RapidPlayRouteChildren = {
   RapidPlayEarnRoute: RapidPlayEarnRoute,
   RapidPlayPlayRoute: RapidPlayPlayRoute,
   RapidPlayIndexRoute: RapidPlayIndexRoute,
+  RapidPlayPlayersIndexRoute: RapidPlayPlayersIndexRoute,
 }
 
 const RapidPlayRouteWithChildren = RapidPlayRoute._addFileChildren(
