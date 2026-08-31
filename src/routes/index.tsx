@@ -41,11 +41,10 @@ function Index() {
           <img
             src={heroRackets}
             alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
-            className="rp-hero-drift absolute inset-y-0 right-0 h-full w-full object-cover object-center lg:w-[62%]"
+            className="rp-hero-drift absolute inset-y-0 right-0 h-full w-full object-contain object-right lg:w-[62%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent lg:via-background/70 lg:to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-[46%] bg-background lg:w-[38%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/40" />
+          <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-background via-background to-transparent lg:w-[46%]" />
+          <div className="absolute inset-0 bg-background/45 lg:hidden" />
         </div>
 
         <HeroDropScene />
