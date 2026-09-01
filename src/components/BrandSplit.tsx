@@ -43,12 +43,12 @@ const PILLARS = [
       <>
         Rapid
         <br />
-        <span className="text-accent">Play</span>
+        <span className="text-accent">Earn</span>
       </>
     ),
-    tagline: "Play. Find. Earn. Connect.",
-    copy: "Find players, discover games, find courts and become part of the RapidPadel network.",
-    cta: "Enter Rapid Earn",
+    tagline: "Get booked. Get paid.",
+    copy: "Create your RapidPadel Player Profile, set your availability and let other players book you to play. Turn your game into an opportunity to earn.",
+    cta: "Become a Rapid Player",
   },
 ] as const;
 
