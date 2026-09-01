@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
-import brandLogoAsset from "@/assets/rapid-padel-brand.png.asset.json";
+import brandMarkAsset from "@/assets/rapid-padel-mark.png.asset.json";
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -21,33 +21,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5">
-        <Link to="/" className="flex min-w-0 items-center gap-2">
-          <img
-            src={brandLogoAsset.url}
-            alt="Rapid Padel"
-            className="h-8 w-auto shrink-0 object-contain md:h-10"
-          />
-          <span className="truncate font-display text-lg font-extrabold tracking-tight uppercase">
-            Rapid Padel
-          </span>
-        </Link>
-
-        <nav className="hidden items-center justify-center gap-5 lg:flex">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              className="text-eyebrow relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1 justify-self-end">
-          <SearchDialog />
-          <CartDrawer />
+      <div className="relative mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-5 py-2 md:min-h-28">
+        <div className="flex items-center">
           <button
             aria-label="Menu"
             onClick={() => setMobileOpen((v) => !v)}
@@ -55,8 +30,40 @@ export function SiteHeader() {
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          <nav className="hidden items-center gap-5 lg:flex">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="text-eyebrow relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <Link
+          to="/"
+          aria-label="Rapid Padel home"
+          className="pointer-events-auto absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
+        >
+          <img
+            src={brandMarkAsset.url}
+            alt="Rapid Padel"
+            className="h-9 w-auto object-contain drop-shadow-[0_0_14px_oklch(0.85_0.24_130/0.55)] md:h-14"
+          />
+          <span className="font-display text-[0.62rem] font-extrabold uppercase leading-none tracking-[0.32em] text-accent drop-shadow-[0_0_10px_oklch(0.85_0.24_130/0.45)] md:text-sm">
+            Rapid Padel
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-1">
+          <SearchDialog />
+          <CartDrawer />
         </div>
       </div>
+
 
       {mobileOpen && (
         <nav className="border-t border-border bg-background lg:hidden">
