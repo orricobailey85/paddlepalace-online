@@ -36,7 +36,7 @@ const PILLARS = [
     cta: "Explore Rapid Dropped",
   },
   {
-    to: "/rapid-play",
+    to: "/rapid-earn",
     image: courtImage,
     alt: "Padel players on a floodlit court",
     title: (
@@ -48,7 +48,7 @@ const PILLARS = [
     ),
     tagline: "Play. Find. Earn. Connect.",
     copy: "Find players, discover games, find courts and become part of the RapidPadel network.",
-    cta: "Enter Rapid Play",
+    cta: "Enter Rapid Earn",
   },
 ] as const;
 

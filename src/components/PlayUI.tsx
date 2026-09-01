@@ -19,8 +19,8 @@ export function PlayPageShell({
       <SiteHeader />
       <section className="surface-court border-b border-white/10">
         <div className="mx-auto grid max-w-7xl gap-4 px-5 py-16 md:py-20">
-          <Link to="/rapid-play" className="text-eyebrow w-fit text-accent">
-            ← Rapid Play
+          <Link to="/rapid-earn" className="text-eyebrow w-fit text-accent">
+            ← Rapid Earn
           </Link>
           <h1 className="max-w-3xl text-4xl leading-[0.92] uppercase md:text-6xl">{title}</h1>
           <p className="text-eyebrow text-accent">{eyebrow}</p>

@@ -95,7 +95,7 @@ function Index() {
                 className="rounded-none font-display font-extrabold tracking-widest uppercase"
                 asChild
               >
-                <Link to="/rapid-play">Enter Rapid Play</Link>
+                <Link to="/rapid-earn">Enter Rapid Earn</Link>
               </Button>
             </div>
 
