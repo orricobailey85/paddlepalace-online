@@ -105,9 +105,6 @@ function EarnPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-accent/15 blur-[130px]" />
         <div className="relative mx-auto max-w-7xl px-5 py-20 md:py-28">
-          <Link to="/rapid-earn" className="text-eyebrow w-fit text-accent">
-            ← Rapid Earn
-          </Link>
           <p className="text-eyebrow mt-6 text-accent">The RapidPadel Player Network</p>
           <h1 className="mt-3 max-w-4xl text-4xl uppercase leading-[0.9] md:text-7xl">
             Play padel.
