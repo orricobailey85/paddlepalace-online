@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/rapid-play")({
+export const Route = createFileRoute("/rapid-earn")({
   component: () => <Outlet />,
 });

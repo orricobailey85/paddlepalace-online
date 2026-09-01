@@ -5,7 +5,7 @@ import { PlayPageShell, Field, inputClass, ComingSoonNote } from "@/components/P
 import { Avatar, RatingBadge, VerifiedBadge } from "@/components/PlayerUI";
 import { getPlayer } from "@/lib/players";
 
-export const Route = createFileRoute("/rapid-play/players/$playerId")({
+export const Route = createFileRoute("/rapid-earn/players/$playerId")({
   loader: ({ params }) => {
     const player = getPlayer(params.playerId);
     if (!player) throw notFound();
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/rapid-play/players/$playerId")({
 
 function PlayerNotFound() {
   return (
-    <PlayPageShell eyebrow="Player" title={<>Player not found</>} intro="This Rapid Player profile is unavailable.">
-      <Link to="/rapid-play/players" className="text-eyebrow inline-flex items-center gap-2 text-accent">
+    <PlayPageShell eyebrow="Player" title={<>Player not found</>} intro="This Rapid Earner profile is unavailable.">
+      <Link to="/rapid-earn/players" className="text-eyebrow inline-flex items-center gap-2 text-accent">
         <ArrowLeft className="h-4 w-4" /> Back to all players
       </Link>
     </PlayPageShell>
@@ -265,7 +265,7 @@ function PlayerProfilePage() {
                 </button>
               ) : (
                 <Link
-                  to="/rapid-play/players"
+                  to="/rapid-earn/players"
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
                 >
                   Browse more players
@@ -275,7 +275,7 @@ function PlayerProfilePage() {
             </div>
 
             <ComingSoonNote>
-              Bookings and payments are a preview — they go live with the Rapid Play backend.
+              Bookings and payments are a preview — they go live with the Rapid Earn backend.
             </ComingSoonNote>
           </section>
         </aside>

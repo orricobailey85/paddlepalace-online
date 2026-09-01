@@ -17,7 +17,7 @@ import { Avatar, RatingBadge, VerifiedBadge } from "@/components/PlayerUI";
 import { PLAYERS, RATING_LEVELS } from "@/lib/players";
 import courtImage from "@/assets/play-scene-earn.jpg";
 
-export const Route = createFileRoute("/rapid-play/earn")({
+export const Route = createFileRoute("/rapid-earn/")({
   head: () => ({
     meta: [
       { title: "Play Padel. Get Booked. Earn. — RapidPadel Player Network" },
@@ -105,8 +105,8 @@ function EarnPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-accent/15 blur-[130px]" />
         <div className="relative mx-auto max-w-7xl px-5 py-20 md:py-28">
-          <Link to="/rapid-play" className="text-eyebrow w-fit text-accent">
-            ← Rapid Play
+          <Link to="/rapid-earn" className="text-eyebrow w-fit text-accent">
+            ← Rapid Earn
           </Link>
           <p className="text-eyebrow mt-6 text-accent">The RapidPadel Player Network</p>
           <h1 className="mt-3 max-w-4xl text-4xl uppercase leading-[0.9] md:text-7xl">
@@ -120,14 +120,14 @@ function EarnPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/rapid-play/create-profile"
+              to="/rapid-earn/create-profile"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground transition-transform hover:translate-x-0.5"
             >
               Create your player profile
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/rapid-play/players"
+              to="/rapid-earn/players"
               className="inline-flex items-center gap-2 rounded-full border border-foreground/40 px-7 py-4 font-display text-xs font-extrabold uppercase tracking-widest transition-colors hover:border-accent hover:text-accent"
             >
               Browse players
@@ -168,7 +168,7 @@ function EarnPage() {
               to choose you with confidence.
             </p>
             <Link
-              to="/rapid-play/create-profile"
+              to="/rapid-earn/create-profile"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
             >
               Create your player profile
@@ -177,7 +177,7 @@ function EarnPage() {
           </div>
 
           <article className="rounded-3xl border border-accent/30 bg-background p-7 shadow-glow">
-            <p className="text-eyebrow text-accent">Rapid Player Profile</p>
+            <p className="text-eyebrow text-accent">Rapid Earner Profile</p>
             <div className="mt-5 flex items-start gap-5">
               <Avatar initials={featured.initials} size="lg" />
               <div className="min-w-0">
@@ -215,7 +215,7 @@ function EarnPage() {
                 R{featured.price} <span className="text-sm font-normal text-muted-foreground">/ game</span>
               </p>
               <Link
-                to="/rapid-play/players/$playerId"
+                to="/rapid-earn/players/$playerId"
                 params={{ playerId: featured.id }}
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
               >
@@ -276,7 +276,7 @@ function EarnPage() {
             </button>
           </div>
           <ComingSoonNote>
-            Rapid Wallet balances and withdrawals activate when the Rapid Play backend and payments go
+            Rapid Wallet balances and withdrawals activate when the Rapid Earn backend and payments go
             live.
           </ComingSoonNote>
         </div>
@@ -347,10 +347,10 @@ function EarnPage() {
             Ready to turn your game into an <span className="text-accent">opportunity?</span>
           </h2>
           <Link
-            to="/rapid-play/create-profile"
+            to="/rapid-earn/create-profile"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground transition-transform hover:translate-x-0.5"
           >
-            Create your Rapid Player Profile
+            Create your Rapid Earner Profile
             <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="text-eyebrow mt-6 opacity-60">Shop → Play → Connect → Get booked → Earn</p>
