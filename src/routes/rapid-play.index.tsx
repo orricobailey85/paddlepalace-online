@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bell, LayoutDashboard, UserRound } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { ComingSoonNote } from "@/components/PlayUI";
 import { RapidPlayHero } from "@/components/RapidPlayHero";
 
 
