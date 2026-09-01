@@ -28,40 +28,11 @@ export const Route = createFileRoute("/rapid-play/")({
 
 const OPTIONS = [
   {
-    emoji: "🏓",
-    title: "I want to play",
-    copy: "Create a player profile, find players and games near you, and join social or competitive matches.",
-    cta: "Find a game",
-    to: "/rapid-play/play",
-  },
-  {
-    emoji: "👥",
-    title: "I need players",
-    copy: "Already have a court booked? Post your game, set the level and fill your empty spaces.",
-    cta: "Create a game",
-    to: "/rapid-play/create-game",
-  },
-  {
     emoji: "💰",
     title: "I want to earn",
     copy: "Create your Rapid Player Profile, set your availability and rate, and get booked by players near you.",
     cta: "Play & earn",
     to: "/rapid-play/earn",
-  },
-  {
-    emoji: "🤝",
-    title: "I need a player",
-    copy: "Browse verified Rapid Players by location, level, availability and price — then book your game.",
-    cta: "Find a player",
-    to: "/rapid-play/players",
-  },
-
-  {
-    emoji: "🏟️",
-    title: "I need a court",
-    copy: "Search courts by location, view facilities, pricing and availability — or list your own club.",
-    cta: "Find a court",
-    to: "/rapid-play/courts",
   },
 ] as const;
 
