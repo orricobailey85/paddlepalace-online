@@ -66,44 +66,6 @@ function RapidPlayLanding() {
             </Link>
           ))}
         </div>
-
-        <section className="mt-20">
-          <div className="mb-8 border-b border-border pb-4">
-            <span className="text-eyebrow text-accent">Your Rapid Play</span>
-            <h2 className="mt-2 text-3xl uppercase md:text-4xl">Dashboard preview</h2>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {[
-              {
-                icon: UserRound,
-                title: "Player profile",
-                copy: "Skill level, preferred position, home courts and match history.",
-              },
-              {
-                icon: LayoutDashboard,
-                title: "My games & courts",
-                copy: "Games you created, games you joined and your saved courts.",
-              },
-              {
-                icon: Bell,
-                title: "Notifications",
-                copy: "Game invites, spaces filled, court confirmations and RapidPadel news.",
-              },
-            ].map(({ icon: Icon, title, copy }) => (
-              <div key={title} className="border border-border bg-card p-6">
-                <span className="grid h-10 w-10 place-items-center border border-accent/40 bg-accent/10 text-accent">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <p className="text-eyebrow mt-4">{title}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{copy}</p>
-              </div>
-            ))}
-          </div>
-          <ComingSoonNote>
-            Accounts, bookings and payments are not live yet. These screens show the structure Rapid
-            Play will run on once the platform is connected.
-          </ComingSoonNote>
-        </section>
       </main>
 
       <SiteFooter />
