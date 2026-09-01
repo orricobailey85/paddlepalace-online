@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "RapidPadel Products", to: "/rapidpadel-products" },
   { label: "Rapid Dropped", to: "/rapid-dropped" },
-  { label: "Rapid Play", to: "/rapid-play" },
+  { label: "Rapid Earn", to: "/rapid-earn" },
   { label: "About Us", to: "/about" },
 ] as const;
 

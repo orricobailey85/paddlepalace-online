@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "The RapidPadel story: our official gear, our curated Rapid Dropped selection and Rapid Play — the platform connecting players, games and courts.",
+          "The RapidPadel story: our official gear, our curated Rapid Dropped selection and Rapid Earn — the platform connecting players, games and courts.",
       },
       { property: "og:title", content: "About Us — RapidPadel" },
       {
@@ -50,7 +50,7 @@ const SECTIONS = [
     body: "Our curated discovery section, where we sell carefully selected products from other brands, suppliers and manufacturers. Clearly separated from our own range so you always know exactly what you're buying. You saw it. We drop it.",
   },
   {
-    title: "Rapid Play",
+    title: "Rapid Earn",
     body: "The platform we're building to connect players, games, courts, hosts and RapidPadel. Find a game, create a game, find a court, list your club or join our team and earn with us.",
   },
   {
@@ -59,7 +59,7 @@ const SECTIONS = [
   },
   {
     title: "The future",
-    body: "More gear, more drops and a full Rapid Play network — player profiles, bookable courts, hosted games and opportunities for people who want to build padel in their community with us. Rapid Padel for all players.",
+    body: "More gear, more drops and a full Rapid Earn network — player profiles, bookable courts, hosted games and opportunities for people who want to build padel in their community with us. Rapid Padel for all players.",
   },
 ];
 
@@ -108,7 +108,7 @@ function AboutPage() {
             <Link to="/rapid-dropped">Explore Rapid Dropped</Link>
           </Button>
           <Button variant="outline" size="lg" className="rounded-none" asChild>
-            <Link to="/rapid-play">Enter Rapid Play</Link>
+            <Link to="/rapid-earn">Enter Rapid Earn</Link>
           </Button>
         </div>
       </main>

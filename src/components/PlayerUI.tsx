@@ -84,7 +84,7 @@ export function PlayerCard({ player }: { player: RapidPlayer }) {
           </p>
         </div>
         <Link
-          to="/rapid-play/players/$playerId"
+          to="/rapid-earn/players/$playerId"
           params={{ playerId: player.id }}
           className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground transition-transform group-hover:translate-x-0.5"
         >

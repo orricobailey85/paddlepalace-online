@@ -2,16 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Camera } from "lucide-react";
 import { PlayPageShell, Panel, Field, inputClass, ComingSoonNote, ActionButton } from "@/components/PlayUI";
 
-export const Route = createFileRoute("/rapid-play/create-profile")({
+export const Route = createFileRoute("/rapid-earn/create-profile")({
   head: () => ({
     meta: [
-      { title: "Create Your Rapid Player Profile — RapidPadel" },
+      { title: "Create Your Rapid Earner Profile — RapidPadel" },
       {
         name: "description",
         content:
           "Join the RapidPadel Player Network: set your level, location, availability, playing style and booking rate, then get discovered and booked by players near you.",
       },
-      { property: "og:title", content: "Create Your Rapid Player Profile — RapidPadel" },
+      { property: "og:title", content: "Create Your Rapid Earner Profile — RapidPadel" },
       {
         property: "og:description",
         content: "Build your player profile, set your rate and start earning from your padel games.",
@@ -26,9 +26,9 @@ export const Route = createFileRoute("/rapid-play/create-profile")({
 function CreateProfilePage() {
   return (
     <PlayPageShell
-      eyebrow="Join the Rapid Player Network"
+      eyebrow="Join the Rapid Earner Network"
       title={<>Create your player profile</>}
-      intro="Set up your Rapid Player Profile in minutes. You choose your availability and your booking rate — RapidPadel handles discovery, bookings and secure payments."
+      intro="Set up your Rapid Earner Profile in minutes. You choose your availability and your booking rate — RapidPadel handles discovery, bookings and secure payments."
     >
       <div className="grid gap-8">
         <Panel title="Your details">
@@ -129,14 +129,14 @@ function CreateProfilePage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <ActionButton>Create my player profile</ActionButton>
             <Link
-              to="/rapid-play/players"
+              to="/rapid-earn/players"
               className="text-eyebrow inline-flex items-center gap-2 text-accent"
             >
               Browse players <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <ComingSoonNote>
-            Profiles, verification, bookings and payouts activate when the Rapid Play backend goes
+            Profiles, verification, bookings and payouts activate when the Rapid Earn backend goes
             live. RapidPadel deducts a platform service fee from each successful booking.
           </ComingSoonNote>
         </Panel>

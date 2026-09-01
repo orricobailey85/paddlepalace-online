@@ -5,7 +5,7 @@ import { PlayPageShell, Field, inputClass, ComingSoonNote } from "@/components/P
 import { PlayerCard } from "@/components/PlayerUI";
 import { PLAYERS } from "@/lib/players";
 
-export const Route = createFileRoute("/rapid-play/players/")({
+export const Route = createFileRoute("/rapid-earn/players/")({
   head: () => ({
     meta: [
       { title: "Find a Player — RapidPadel Player Network" },
@@ -130,7 +130,7 @@ function PlayersPage() {
             Find your player
           </button>
           <ComingSoonNote>
-            Results are sample profiles. Live player search and bookings connect when the Rapid Play
+            Results are sample profiles. Live player search and bookings connect when the Rapid Earn
             backend is switched on.
           </ComingSoonNote>
         </section>
@@ -140,7 +140,7 @@ function PlayersPage() {
             <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">
               {results.length} player{results.length === 1 ? "" : "s"} available
             </h2>
-            <Link to="/rapid-play/create-profile" className="text-eyebrow inline-flex items-center gap-2 text-accent">
+            <Link to="/rapid-earn/create-profile" className="text-eyebrow inline-flex items-center gap-2 text-accent">
               List yourself <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
