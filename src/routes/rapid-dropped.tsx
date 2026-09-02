@@ -55,8 +55,12 @@ function DroppedPage() {
             <span className="text-accent">We dropped it.</span>
           </h1>
           <p className="max-w-xl text-base text-white/85">
-            Rapid Dropped is where we sell carefully selected products from other brands, suppliers
-            and manufacturers. Great gear — just not official RapidPadel product.
+            RAPID DROPPED brings you carefully selected products from trusted brands and suppliers — products you never knew you needed until now.
+
+            NEW DROPS EVERY WEEK.
+
+
+            Fresh finds. Smart solutions. Always something new..
           </p>
         </div>
       </section>
