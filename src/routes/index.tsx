@@ -105,7 +105,7 @@ function Index() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-5 w-5 fill-current" />
                 ))}
-                <span className="ml-1 font-display text-sm font-extrabold text-foreground">4.9/5</span>
+                <span className="ml-1 font-display text-sm font-extrabold text-foreground">{"\n"}</span>
               </div>
             </div>
           </div>
