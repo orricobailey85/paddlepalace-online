@@ -51,7 +51,7 @@ function PlayersPage() {
   return (
     <PlayPageShell
       eyebrow="Find a player"
-      title={<>Book your next game</>}
+      title={<>MEET THE RAPID PLAYERS. MATCH UP. GET PLAYING.</>}
       intro="Search the RapidPadel Player Network for available players near you — filter by location, level, availability, price and rating."
     >
       <div className="grid gap-10">
