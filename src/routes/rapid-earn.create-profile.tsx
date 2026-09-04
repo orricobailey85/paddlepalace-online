@@ -88,15 +88,56 @@ function CreateProfilePage() {
               <input className={inputClass} placeholder="City or suburb" />
             </Field>
           </div>
-          <div className="mt-4 flex items-center gap-4 rounded-2xl border border-dashed border-border p-5">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/10 text-accent">
-              <Camera className="h-5 w-5" />
-            </span>
-            <div>
+          <div
+            className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-border p-5"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              handleFile(e.dataTransfer.files?.[0]);
+            }}
+          >
+            <input
+              ref={fileInputRef}
+              id="profile-photo"
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              onChange={(e) => handleFile(e.target.files?.[0])}
+            />
+            {photoUrl ? (
+              <img
+                src={photoUrl}
+                alt="Profile photo preview"
+                className="h-16 w-16 rounded-full border border-accent/40 object-cover"
+              />
+            ) : (
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/10 text-accent">
+                <Camera className="h-5 w-5" />
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
               <p className="font-display text-sm font-extrabold uppercase">Profile photo</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                A clear, friendly photo gets you booked more often.
+              <p className="mt-1 truncate text-xs text-muted-foreground">
+                {photoError ?? photoName ?? "A clear, friendly photo gets you booked more often. JPG, PNG or WebP, max 5 MB."}
               </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="profile-photo"
+                className="cursor-pointer rounded-full border border-accent/50 px-4 py-2 font-display text-xs font-extrabold uppercase tracking-widest text-accent"
+              >
+                {photoUrl ? "Change" : "Upload photo"}
+              </label>
+              {photoUrl && (
+                <button
+                  type="button"
+                  onClick={clearPhoto}
+                  aria-label="Remove photo"
+                  className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:text-accent"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
         </Panel>
