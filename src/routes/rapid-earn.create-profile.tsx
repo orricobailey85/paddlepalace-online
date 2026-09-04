@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Camera } from "lucide-react";
+import { ArrowRight, Camera, X } from "lucide-react";
 import { PlayPageShell, Panel, Field, inputClass, ComingSoonNote, ActionButton } from "@/components/PlayUI";
 
 export const Route = createFileRoute("/rapid-earn/create-profile")({
@@ -23,7 +24,48 @@ export const Route = createFileRoute("/rapid-earn/create-profile")({
   component: CreateProfilePage,
 });
 
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
 function CreateProfilePage() {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [photoName, setPhotoName] = useState<string | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+    };
+  }, [photoUrl]);
+
+  function handleFile(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Please choose an image file (JPG, PNG or WebP).");
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setPhotoError("That image is larger than 5 MB. Please choose a smaller one.");
+      return;
+    }
+    setPhotoError(null);
+    setPhotoUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return URL.createObjectURL(file);
+    });
+    setPhotoName(file.name);
+  }
+
+  function clearPhoto() {
+    setPhotoUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setPhotoName(null);
+    setPhotoError(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
   return (
     <PlayPageShell
       eyebrow="Join the Rapid Earner Network"
