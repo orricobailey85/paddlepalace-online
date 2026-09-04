@@ -24,3 +24,70 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Hosting on cPanel
+
+The site is deployed to cPanel shared hosting as a **static SPA**. That host runs
+Apache and PHP 8.4 with no Node.js, so it cannot execute the TanStack Start SSR
+handler — the build prerenders the app shell to `index.html` and the router takes
+over in the browser. Nothing here needs a server: every route reads from the
+Shopify Storefront API client-side and there are no server functions.
+
+`vite.config.ts` keeps both targets alive. Inside Lovable's sandbox the build is
+untouched (nitro + Cloudflare worker, as before); everywhere else — locally and in
+CI — nitro is skipped and SPA prerendering is switched on.
+
+```sh
+npm run build     # -> dist/client: index.html, hashed assets, .htaccess
+```
+
+`public/.htaccess` ships with that output and is what makes deep links work: it
+rewrites any path that is not a real file to `index.html`, forces HTTPS on public
+hosts, and sets cache headers.
+
+### Running it the way cPanel will
+
+`containers/cpanel/` builds a podman image that deliberately mirrors the host —
+Apache 2.4 + PHP 8.4, no Node.js (the build asserts this), `DocumentRoot` at
+`/home/rapidpadel/public_html`, Apache running as the account user, and
+`AllowOverride All` so the real `.htaccess` does the routing.
+
+```sh
+npm run cpanel        # build the site, then start the container
+npm run cpanel:logs   # follow Apache's access/error log
+npm run cpanel:down   # stop it
+```
+
+`dist/client` is bind-mounted read-only, so after the first start a plain
+`npm run build` is enough to see changes — no rebuild or restart.
+
+The site is then at <http://localhost:8080>. If that connection is refused, WSL2's
+localhost forwarding has dropped (a known podman-on-Windows quirk, unrelated to
+this config). Either run `wsl --shutdown` and start the machine again — note this
+stops _all_ your WSL containers — or reach it directly on the VM's address:
+
+```sh
+podman machine ssh "ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'"
+```
+
+The `.htaccess` HTTPS redirect deliberately exempts loopback and RFC1918 hosts, so
+browsing by that private IP works without being bounced to HTTPS.
+
+### Deployment
+
+`.github/workflows/deploy-cpanel.yml` builds on every push to `main` and uploads
+`dist/client` into the account's `public_html` over FTPS. It can also be run
+manually from the Actions tab, with an optional clean-slate upload to recover from
+a corrupted deploy. Uploads are incremental — the action keeps a manifest on the
+server and transfers only changed files.
+
+The job needs four repository secrets:
+
+| Secret                  | Purpose                            |
+| ----------------------- | ---------------------------------- |
+| `CPANEL_FTP_SERVER`     | FTP hostname of the cPanel account |
+| `CPANEL_FTP_USERNAME`   | FTP user                           |
+| `CPANEL_FTP_PASSWORD`   | FTP password                       |
+| `CPANEL_FTP_SERVER_DIR` | Remote target, e.g. `public_html/` |
+
+`dev` is the working branch; merge into `main` to release.

@@ -1,0 +1,110 @@
+name: Deploy to cPanel
+
+# The site is a static SPA: GitHub builds it, then FTPs the output into the
+# cPanel account's public_html. The host itself has no Node.js, so nothing is
+# built server-side — whatever this job uploads is exactly what visitors get.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      clean_slate:
+        description: "Wipe the remote directory before uploading (slow, use only to recover from a corrupted deploy)"
+        type: boolean
+        default: false
+
+# One deploy at a time. Two concurrent FTP sessions writing the same
+# public_html leaves the site in a half-updated state.
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and upload to public_html
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      DIST_DIR: dist/client
+
+    steps:
+      - name: Check out ${{ github.ref_name }}
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build static site
+        run: bun run build
+
+      - name: Verify the build is deployable
+        run: |
+          set -euo pipefail
+          if [ ! -d "$DIST_DIR" ]; then
+            echo "::error::Build output '$DIST_DIR' does not exist."
+            exit 1
+          fi
+          if [ ! -f "$DIST_DIR/index.html" ]; then
+            echo "::error::No index.html in '$DIST_DIR' — the SPA shell was not emitted, so every deep link would 404."
+            exit 1
+          fi
+          if [ ! -f "$DIST_DIR/.htaccess" ]; then
+            echo "::error::No .htaccess in '$DIST_DIR' — without it Apache cannot do SPA fallback routing."
+            exit 1
+          fi
+          echo "Deploying $(find "$DIST_DIR" -type f | wc -l) files, $(du -sh "$DIST_DIR" | cut -f1) total."
+
+      - name: Normalise the remote directory path
+        id: remote
+        env:
+          SERVER_DIR: ${{ secrets.CPANEL_FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SERVER_DIR}" ]; then
+            echo "::error::CPANEL_FTP_SERVER_DIR is empty. An empty server-dir uploads to the FTP root and can clobber the whole account."
+            exit 1
+          fi
+          # The FTP action requires a trailing slash and treats a missing one as
+          # a path prefix, which silently uploads to the wrong place.
+          echo "dir=${SERVER_DIR%/}/" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to cPanel over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        timeout-minutes: 45
+        with:
+          server: ${{ secrets.CPANEL_FTP_SERVER }}
+          username: ${{ secrets.CPANEL_FTP_USERNAME }}
+          password: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          server-dir: ${{ steps.remote.outputs.dir }}
+          local-dir: ${{ env.DIST_DIR }}/
+          # cPanel supports explicit FTPS on the standard FTP port; plain `ftp`
+          # would send the account password in the clear.
+          protocol: ftps
+          security: loose
+          # Incremental by default: the action keeps a manifest on the server and
+          # only transfers changed files, which keeps redeploys to a few seconds.
+          dangerous-clean-slate: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_slate || false }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/*.map
+
+      - name: Summary
+        if: success()
+        run: |
+          {
+            echo "### Deployed to cPanel"
+            echo
+            echo "- **Commit:** \`${GITHUB_SHA::7}\` on \`${GITHUB_REF_NAME}\`"
+            echo "- **Remote directory:** \`${{ steps.remote.outputs.dir }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

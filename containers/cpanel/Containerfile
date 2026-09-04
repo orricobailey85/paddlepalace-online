@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# A local stand-in for the cPanel shared-hosting account this site deploys to.
+#
+# It deliberately mirrors the constraints of that host rather than being a
+# convenient dev box:
+#   * Apache 2.4 + PHP 8.4 (EA4-style), and nothing else
+#   * NO Node.js, no bun, no build tooling — the host cannot build the site,
+#     it only serves what FTP drops into public_html
+#   * DocumentRoot is /home/<user>/public_html, Apache runs as that user
+#   * AllowOverride All, so the deployed .htaccess is what actually routes
+#
+# Build the site on your machine (or in CI), then bind-mount the output here.
+# ---------------------------------------------------------------------------
+FROM docker.io/library/php:8.4-apache
+
+ARG CPANEL_USER=rapidpadel
+ARG CPANEL_UID=1000
+ARG CPANEL_GID=1000
+
+ENV CPANEL_USER=${CPANEL_USER}
+ENV CPANEL_HOME=/home/${CPANEL_USER}
+
+# Only the modules a cPanel EA4 account actually exposes to .htaccess.
+RUN set -eux; \
+    a2enmod rewrite headers deflate expires mime; \
+    a2dismod -f autoindex; \
+    rm -f /etc/apache2/sites-enabled/000-default.conf; \
+    rm -rf /var/www/html
+
+# cPanel gives each account its own system user and serves its files as that
+# user (suexec/mod_ruid2). Reproducing that catches permission bugs locally
+# instead of after an FTP upload.
+RUN set -eux; \
+    groupadd -g "${CPANEL_GID}" "${CPANEL_USER}"; \
+    useradd -u "${CPANEL_UID}" -g "${CPANEL_GID}" -d "${CPANEL_HOME}" -m -s /bin/bash "${CPANEL_USER}"; \
+    mkdir -p "${CPANEL_HOME}/public_html" "${CPANEL_HOME}/logs"; \
+    chown -R "${CPANEL_USER}:${CPANEL_USER}" "${CPANEL_HOME}"; \
+    chmod 711 "${CPANEL_HOME}"
+
+# cPanel home directories are 0711: Apache can traverse into public_html but
+# nobody can list the rest of the account. /etc/apache2/envvars resolves these
+# with `: ${VAR:=www-data}`, so exporting them here is enough to take over -
+# no patching of the base image's startup scripts required.
+ENV APACHE_RUN_USER=${CPANEL_USER}
+ENV APACHE_RUN_GROUP=${CPANEL_USER}
+
+COPY vhost.conf /etc/apache2/sites-available/cpanel-account.conf
+COPY php.ini    /usr/local/etc/php/conf.d/zz-cpanel.ini
+
+RUN set -eux; \
+    sed -i "s|@CPANEL_HOME@|${CPANEL_HOME}|g; s|@CPANEL_USER@|${CPANEL_USER}|g" \
+        /etc/apache2/sites-available/cpanel-account.conf; \
+    a2ensite cpanel-account; \
+    apache2ctl configtest
+
+# The whole point of this image is that the host has no JS runtime. Assert it,
+# so a future base-image bump can never quietly make the replica more capable
+# than production.
+RUN set -eux; \
+    for bin in node nodejs npm npx bun deno; do \
+      if command -v "$bin" >/dev/null 2>&1; then \
+        echo "FATAL: $bin present — this image must mirror a PHP-only host" >&2; \
+        exit 1; \
+      fi; \
+    done; \
+    php -v
+
+EXPOSE 80
+
+WORKDIR ${CPANEL_HOME}/public_html

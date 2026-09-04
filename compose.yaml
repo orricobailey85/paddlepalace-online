@@ -1,0 +1,30 @@
+# Runs the built site the way cPanel will: Apache + PHP 8.4, no Node.js.
+#
+#   npm run build          # produces dist/client (static SPA + .htaccess)
+#   podman compose up -d   # serves it at http://localhost:8080
+#
+# dist/client is bind-mounted read-only, so rebuilding the site is enough to see
+# changes — the container does not need to be rebuilt or restarted.
+services:
+  cpanel:
+    build:
+      context: ./containers/cpanel
+      dockerfile: Containerfile
+    image: rapidpadel/cpanel-replica:php8.4
+    container_name: rapidpadel-cpanel
+    ports:
+      - "8080:80"
+    volumes:
+      # Mirrors the FTP deploy: build output lands in the account's public_html.
+      # Read-only because the real host is written to by FTP, never by Apache.
+      - ./dist/client:/home/rapidpadel/public_html:ro
+    restart: unless-stopped
+    # Declared here rather than in the Containerfile: podman builds OCI images by
+    # default and silently drops a HEALTHCHECK instruction. Probed with PHP
+    # because that is the only runtime this host is allowed to have.
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/') === false ? 1 : 0);"]
+      interval: 15s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
