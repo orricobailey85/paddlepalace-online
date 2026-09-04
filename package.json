@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "cpanel": "npm run build && podman compose up -d --build",
+    "cpanel:open": "node scripts/cpanel-forward.mjs",
     "cpanel:down": "podman compose down",
     "cpanel:logs": "podman compose logs -f cpanel",
     "lint": "eslint .",

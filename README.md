@@ -54,24 +54,35 @@ Apache 2.4 + PHP 8.4, no Node.js (the build asserts this), `DocumentRoot` at
 
 ```sh
 npm run cpanel        # build the site, then start the container
+npm run cpanel:open   # forward localhost:8080 to it (keep running)
 npm run cpanel:logs   # follow Apache's access/error log
 npm run cpanel:down   # stop it
 ```
 
 `dist/client` is bind-mounted read-only, so after the first start a plain
-`npm run build` is enough to see changes — no rebuild or restart.
+`npm run build` is enough to see changes - no rebuild or restart.
 
-The site is then at <http://localhost:8080>. If that connection is refused, WSL2's
-localhost forwarding has dropped (a known podman-on-Windows quirk, unrelated to
-this config). Either run `wsl --shutdown` and start the machine again — note this
-stops _all_ your WSL containers — or reach it directly on the VM's address:
+#### Why `cpanel:open` is needed
+
+Podman publishes the container's port inside the WSL VM, but WSL2's localhost
+relay does not forward it to Windows on this setup - not with netavark's nftables
+DNAT (rootful, which opens no listening socket at all) and not with pasta's real
+socket (rootless). Switching WSL to `networkingMode=mirrored` does not help
+either: it activates the Hyper-V firewall, which then blocks podman's own SSH
+control channel and breaks podman entirely.
+
+The one port WSL does forward is the machine's SSH port, which podman itself
+depends on. `npm run cpanel:open` tunnels `localhost:8080` over that channel. It
+reads the SSH port from `podman system connection list` rather than hardcoding it,
+because the port changes when the machine restarts. Leave it running while you
+work; without it, reach the site on the VM's address instead:
 
 ```sh
 podman machine ssh "ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}'"
 ```
 
 The `.htaccess` HTTPS redirect deliberately exempts loopback and RFC1918 hosts, so
-browsing by that private IP works without being bounced to HTTPS.
+both `localhost` and that private IP work over plain HTTP.
 
 ### Deployment
 
