@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
-import brandMarkAsset from "@/assets/rapid-padel-mark.png.asset.json";
+import brandMark from "@/assets/rapid-padel-mark.png";
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -49,7 +49,7 @@ export function SiteHeader() {
           className="pointer-events-auto absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
         >
           <img
-            src={brandMarkAsset.url}
+            src={brandMark}
             alt="Rapid Padel"
             className="h-9 w-auto object-contain drop-shadow-[0_0_14px_oklch(0.85_0.24_130/0.55)] md:h-14"
           />

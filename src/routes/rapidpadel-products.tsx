@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ShopBrowser, ProductRail } from "@/components/ShopBrowser";
 import { fetchProducts } from "@/lib/shopify";
 import { splitCatalog, OWN_CATEGORIES, categorizeOwn } from "@/lib/catalog";
-import brandImage from "@/assets/rapid-padel-brand.png.asset.json";
+import brandImage from "@/assets/rapid-padel-brand.png";
 
 export const Route = createFileRoute("/rapidpadel-products")({
   head: () => ({
@@ -49,10 +49,10 @@ function OwnBrandPage() {
 
       <section className="surface-court relative overflow-hidden">
         <img
-          src={brandImage.url}
+          src={brandImage}
           alt="Rapid Padel branded rackets on court"
-          width={1280}
-          height={1225}
+          width={1254}
+          height={1254}
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />

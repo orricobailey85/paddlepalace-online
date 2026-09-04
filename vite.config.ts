@@ -16,13 +16,14 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // own sandbox check, so Lovable's build keeps its existing behaviour byte for
 // byte and only local/CI builds switch to the static target.
 const isLovableSandbox =
-  process.env.LOVABLE_SANDBOX === "1" || !!process.env.DEV_SERVER__PROJECT_PATH;
+  process.env["LOVABLE_SANDBOX"] === "1" || !!process.env["DEV_SERVER__PROJECT_PATH"];
 
 export default defineConfig({
   // Nitro only exists to emit a server bundle. cPanel has nothing to run it, so
   // skip it and let Vite write the plain dist/client + dist/server layout that
-  // the prerender step expects.
-  nitro: isLovableSandbox ? undefined : false,
+  // the prerender step expects. Spread rather than `nitro: undefined`, which
+  // `exactOptionalPropertyTypes` rejects — the key has to be absent, not unset.
+  ...(isLovableSandbox ? {} : { nitro: false as const }),
 
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
