@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
+import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star, Users, Swords, Wallet, ShoppingBag, Timer, ArrowRight } from "lucide-react";
 import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
 

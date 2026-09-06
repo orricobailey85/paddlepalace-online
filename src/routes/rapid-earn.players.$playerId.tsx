@@ -120,7 +120,10 @@ function PlayerProfilePage() {
       navigate({ to: "/auth", search: { redirect: `/rapid-earn/players/${player.id}` } });
       return;
     }
-    if (!date || !hour) return toast.error("Choose a date and an available time slot.");
+    if (!date || !hour) {
+      toast.error("Choose a date and an available time slot.");
+      return;
+    }
     setBusy(true);
     try {
       const { error } = await supabase.from("bookings").insert({
