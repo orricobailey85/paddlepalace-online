@@ -50,10 +50,10 @@ export const CartDrawer = () => {
       </SheetTrigger>
       <SheetContent className="flex h-full w-full flex-col sm:max-w-lg">
         <SheetHeader className="flex-shrink-0">
-          <SheetTitle>Your bag</SheetTitle>
+          <SheetTitle>Your cart</SheetTitle>
           <SheetDescription>
             {totalItems === 0
-              ? "Your bag is empty"
+              ? "Your cart is empty"
               : `${totalItems} item${totalItems !== 1 ? "s" : ""} ready to play`}
           </SheetDescription>
         </SheetHeader>
@@ -62,7 +62,7 @@ export const CartDrawer = () => {
             <div className="flex flex-1 items-center justify-center">
               <div className="text-center">
                 <ShoppingCart className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
-                <p className="text-muted-foreground">Your bag is empty</p>
+                <p className="text-muted-foreground">Your cart is empty</p>
               </div>
             </div>
           ) : (
