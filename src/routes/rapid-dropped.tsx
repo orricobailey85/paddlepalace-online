@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { ShopBrowser, ProductRail } from "@/components/ShopBrowser";
-import { fetchProducts } from "@/lib/shopify";
-import { splitCatalog, DROPPED_CATEGORIES, categorizeDropped, isNewDrop } from "@/lib/catalog";
+import { WeeklyDrops } from "@/components/WeeklyDrops";
+
 import droppedCard from "@/assets/card-rapid-dropped.jpg";
 
 export const Route = createFileRoute("/rapid-dropped")({
