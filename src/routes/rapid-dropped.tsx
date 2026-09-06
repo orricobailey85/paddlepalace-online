@@ -26,11 +26,7 @@ export const Route = createFileRoute("/rapid-dropped")({
 });
 
 function DroppedPage() {
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ["shopify-products"],
-    queryFn: () => fetchProducts(50),
-  });
-  const curated = splitCatalog(products).curated;
+
 
   return (
     <div className="min-h-screen bg-background">
