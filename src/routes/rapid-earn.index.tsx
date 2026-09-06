@@ -69,6 +69,26 @@ const TRUST = [
   { icon: Lock, label: "Secure payments", copy: "Payments are held securely and released after the game." },
 ];
 
+function Section({
+  eyebrow,
+  title,
+  children,
+  className = "",
+}: {
+  eyebrow: string;
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`mx-auto max-w-7xl px-5 py-16 md:py-20 ${className}`}>
+      <span className="text-eyebrow text-accent">{eyebrow}</span>
+      <h2 className="mt-3 max-w-3xl text-3xl uppercase leading-[0.95] md:text-5xl">{title}</h2>
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
 function EarnPage() {
   const { data: approved = [] } = useQuery({
     queryKey: ["approved-players"],
