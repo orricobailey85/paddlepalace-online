@@ -60,30 +60,9 @@ function DroppedPage() {
       </section>
 
       <main className="mx-auto max-w-7xl px-5 py-20 md:py-28">
-        <ProductRail
-          title="Featured drops"
-          eyebrow="This week"
-          items={curated.slice(0, 3)}
-          showVendor
-        />
-
-        <section id="collection" className="scroll-mt-24">
-          <div className="mb-8 border-b border-border pb-4">
-            <span className="text-eyebrow text-accent">All drops</span>
-            <h2 className="mt-2 text-3xl uppercase md:text-4xl">Browse the drops</h2>
-          </div>
-          <ShopBrowser
-            products={curated}
-            isLoading={isLoading}
-            categories={DROPPED_CATEGORIES}
-            categorize={categorizeDropped}
-            showVendor
-            badgeFor={(p) => (isNewDrop(p, curated) ? "New drop" : null)}
-            emptyTitle="Nothing dropped yet"
-            emptyCopy="Curated products land here. Tell us what to stock and it will be listed."
-          />
-        </section>
+        <WeeklyDrops />
       </main>
+
 
       <SiteFooter />
     </div>
