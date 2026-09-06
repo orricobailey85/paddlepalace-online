@@ -71,6 +71,7 @@ function PlayerProfilePage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const [reviewBookingId, setReviewBookingId] = useState<string | null>(null);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
 
@@ -83,10 +84,10 @@ function PlayerProfilePage() {
       .sort((a, b) => a - b);
   }, [player, date]);
 
-  const completed = myBookings.find((b) => b.status === "completed");
-  const alreadyReviewed = completed
-    ? reviews.some((r) => r.booking_id === completed.id)
-    : false;
+  const completedBookings = myBookings.filter((b) => b.status === "completed");
+  const unreviewedBookings = completedBookings.filter(
+    (b) => !reviews.some((r) => r.booking_id === b.id),
+  );
 
   if (isLoading) {
     return (
