@@ -128,6 +128,7 @@ export async function fetchMyPlayer(userId: string): Promise<PlayerRecord | null
 
 export type ReviewRecord = {
   id: string;
+  booking_id: string | null;
   rating: number;
   comment: string | null;
   author_name: string | null;
@@ -137,7 +138,7 @@ export type ReviewRecord = {
 export async function fetchPlayerReviews(playerId: string): Promise<ReviewRecord[]> {
   const { data, error } = await supabase
     .from("reviews")
-    .select("id, rating, comment, author_name, created_at")
+    .select("id, booking_id, rating, comment, author_name, created_at")
     .eq("player_id", playerId)
     .order("created_at", { ascending: false });
   if (error) throw error;

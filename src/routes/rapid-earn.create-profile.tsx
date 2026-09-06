@@ -160,10 +160,22 @@ function CreateProfilePage() {
 
   async function save(submit: boolean) {
     if (!user) return;
-    if (!fullName.trim()) return toast.error("Please add your full name.");
-    if (!provinceId) return toast.error("Please choose your province.");
-    if (submit && areaIds.length === 0) return toast.error("Choose at least one area or court.");
-    if (submit && slots.size === 0) return toast.error("Choose at least one available time slot.");
+    if (!fullName.trim()) {
+      toast.error("Please add your full name.");
+      return;
+    }
+    if (!provinceId) {
+      toast.error("Please choose your province.");
+      return;
+    }
+    if (submit && areaIds.length === 0) {
+      toast.error("Choose at least one area or court.");
+      return;
+    }
+    if (submit && slots.size === 0) {
+      toast.error("Choose at least one available time slot.");
+      return;
+    }
 
     setBusy(true);
     try {

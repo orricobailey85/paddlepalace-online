@@ -84,7 +84,9 @@ function PlayerProfilePage() {
   }, [player, date]);
 
   const completed = myBookings.find((b) => b.status === "completed");
-  const alreadyReviewed = reviews.some(() => false);
+  const alreadyReviewed = completed
+    ? reviews.some((r) => r.booking_id === completed.id)
+    : false;
 
   if (isLoading) {
     return (
@@ -120,7 +122,10 @@ function PlayerProfilePage() {
       navigate({ to: "/auth", search: { redirect: `/rapid-earn/players/${player.id}` } });
       return;
     }
-    if (!date || !hour) return toast.error("Choose a date and an available time slot.");
+    if (!date || !hour) {
+      toast.error("Choose a date and an available time slot.");
+      return;
+    }
     setBusy(true);
     try {
       const { error } = await supabase.from("bookings").insert({

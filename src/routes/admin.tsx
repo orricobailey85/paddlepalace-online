@@ -117,8 +117,11 @@ function AdminConsole() {
   });
 
   async function updatePlayer(id: string, patch: Record<string, unknown>) {
-    const { error } = await supabase.from("players").update(patch).eq("id", id);
-    if (error) return toast.error(error.message);
+    const { error } = await supabase.from("players").update(patch as never).eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Player updated.");
     await queryClient.invalidateQueries({ queryKey: ["admin-players"] });
     await queryClient.invalidateQueries({ queryKey: ["approved-players"] });
@@ -126,7 +129,10 @@ function AdminConsole() {
 
   async function updateBooking(id: string, status: string) {
     const { error } = await supabase.from("bookings").update({ status: status as never }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Booking updated.");
     await queryClient.invalidateQueries({ queryKey: ["admin-bookings"] });
     await queryClient.invalidateQueries({ queryKey: ["admin-players"] });
@@ -318,15 +324,21 @@ function DropAdmin({ drop }: { drop: Awaited<ReturnType<typeof fetchActiveDrop>>
 
   async function saveDrop(patch: Record<string, unknown>) {
     if (!drop) return;
-    const { error } = await supabase.from("drops").update(patch).eq("id", drop.id);
-    if (error) return toast.error(error.message);
+    const { error } = await supabase.from("drops").update(patch as never).eq("id", drop.id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Drop updated.");
     await queryClient.invalidateQueries({ queryKey: ["active-drop"] });
   }
 
   async function addProduct() {
     if (!drop) return;
-    if (!name.trim()) return toast.error("Add a product name.");
+    if (!name.trim()) {
+      toast.error("Add a product name.");
+      return;
+    }
     const { error } = await supabase.from("drop_products").insert({
       drop_id: drop.id,
       name: name.trim(),
@@ -335,7 +347,10 @@ function DropAdmin({ drop }: { drop: Awaited<ReturnType<typeof fetchActiveDrop>>
       image_url: image.trim() || null,
       sort_order: drop.drop_products.length,
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setName("");
     setPrice("");
     setImage("");
@@ -346,7 +361,10 @@ function DropAdmin({ drop }: { drop: Awaited<ReturnType<typeof fetchActiveDrop>>
 
   async function removeProduct(id: string) {
     const { error } = await supabase.from("drop_products").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     await queryClient.invalidateQueries({ queryKey: ["active-drop"] });
   }
 
