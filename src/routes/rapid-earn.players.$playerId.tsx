@@ -71,6 +71,7 @@ function PlayerProfilePage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const [reviewBookingId, setReviewBookingId] = useState<string | null>(null);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
 
@@ -83,10 +84,10 @@ function PlayerProfilePage() {
       .sort((a, b) => a - b);
   }, [player, date]);
 
-  const completed = myBookings.find((b) => b.status === "completed");
-  const alreadyReviewed = completed
-    ? reviews.some((r) => r.booking_id === completed.id)
-    : false;
+  const completedBookings = myBookings.filter((b) => b.status === "completed");
+  const unreviewedBookings = completedBookings.filter(
+    (b) => !reviews.some((r) => r.booking_id === b.id),
+  );
 
   if (isLoading) {
     return (
@@ -149,11 +150,11 @@ function PlayerProfilePage() {
   }
 
   async function submitReview() {
-    if (!user || !completed || !player) return;
+    if (!user || !reviewBookingId || !player) return;
     setBusy(true);
     try {
       const { error } = await supabase.from("reviews").insert({
-        booking_id: completed.id,
+        booking_id: reviewBookingId,
         player_id: player.id,
         author_id: user.id,
         author_name: (user.user_metadata?.["full_name"] as string) ?? "Rapid player",
@@ -162,6 +163,7 @@ function PlayerProfilePage() {
       });
       if (error) throw error;
       setReviewComment("");
+      setReviewBookingId(null);
       toast.success("Thanks — your review is live on this player's profile.");
       await queryClient.invalidateQueries({ queryKey: ["player-reviews", player.id] });
       await queryClient.invalidateQueries({ queryKey: ["player", player.id] });
@@ -259,37 +261,60 @@ function PlayerProfilePage() {
               </ul>
             )}
 
-            {completed && !alreadyReviewed ? (
+            {unreviewedBookings.length > 0 ? (
               <div className="mt-6 border-t border-border pt-5">
                 <p className="font-display text-sm font-extrabold uppercase">Rate your game</p>
-                <div className="mt-3 flex items-center gap-2">
-                  {[1, 2, 3, 4, 5].map((n) => (
+                <Field label="Which game?">
+                  <select
+                    className={inputClass}
+                    value={reviewBookingId ?? ""}
+                    onChange={(e) => {
+                      setReviewBookingId(e.target.value || null);
+                      setReviewRating(5);
+                      setReviewComment("");
+                    }}
+                  >
+                    <option value="">Choose a completed game</option>
+                    {unreviewedBookings.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.play_date} · {slotLabel(b.hour)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                {reviewBookingId ? (
+                  <>
+                    <div className="mt-3 flex items-center gap-2">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          aria-label={`${n} star${n === 1 ? "" : "s"}`}
+                          onClick={() => setReviewRating(n)}
+                          className="text-accent"
+                        >
+                          <Star className={`h-6 w-6 ${n <= reviewRating ? "fill-current" : "opacity-30"}`} />
+                        </button>
+                      ))}
+                    </div>
+                    <textarea
+                      className={`${inputClass} mt-3`}
+                      rows={3}
+                      maxLength={600}
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      placeholder="How was the game?"
+                    />
                     <button
-                      key={n}
-                      type="button"
-                      aria-label={`${n} star${n === 1 ? "" : "s"}`}
-                      onClick={() => setReviewRating(n)}
-                      className="text-accent"
+                      onClick={submitReview}
+                      disabled={busy}
+                      className="mt-3 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground disabled:opacity-60"
                     >
-                      <Star className={`h-6 w-6 ${n <= reviewRating ? "fill-current" : "opacity-30"}`} />
+                      Post review
                     </button>
-                  ))}
-                </div>
-                <textarea
-                  className={`${inputClass} mt-3`}
-                  rows={3}
-                  maxLength={600}
-                  value={reviewComment}
-                  onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="How was the game?"
-                />
-                <button
-                  onClick={submitReview}
-                  disabled={busy}
-                  className="mt-3 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground disabled:opacity-60"
-                >
-                  Post review
-                </button>
+                  </>
+                ) : null}
               </div>
             ) : null}
           </Panel>
