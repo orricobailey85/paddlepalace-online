@@ -69,19 +69,12 @@ const TRUST = [
   { icon: Lock, label: "Secure payments", copy: "Payments are held securely and released after the game." },
 ];
 
-const featured = PLAYERS[0]!;
-
-function Section({
-  eyebrow,
-  title,
-  children,
-  className = "",
-}: {
-  eyebrow: string;
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
+function EarnPage() {
+  const { data: approved = [] } = useQuery({
+    queryKey: ["approved-players"],
+    queryFn: fetchApprovedPlayers,
+  });
+  const featured = approved[0] ?? null;
   return (
     <section className={`mx-auto max-w-7xl px-5 py-16 md:py-20 ${className}`}>
       <span className="text-eyebrow text-accent">{eyebrow}</span>
