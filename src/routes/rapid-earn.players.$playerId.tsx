@@ -84,7 +84,9 @@ function PlayerProfilePage() {
   }, [player, date]);
 
   const completed = myBookings.find((b) => b.status === "completed");
-  const alreadyReviewed = reviews.some(() => false);
+  const alreadyReviewed = completed
+    ? reviews.some((r) => r.booking_id === completed.id)
+    : false;
 
   if (isLoading) {
     return (
