@@ -179,54 +179,73 @@ function EarnPage() {
             </Link>
           </div>
 
-          <article className="rounded-3xl border border-accent/30 bg-background p-7 shadow-glow">
-            <p className="text-eyebrow text-accent">Rapid Earner Profile</p>
-            <div className="mt-5 flex items-start gap-5">
-              <Avatar initials={featured.initials} size="lg" />
-              <div className="min-w-0">
-                <p className="font-display text-3xl font-extrabold uppercase leading-none">
-                  {featured.name}
-                </p>
-                <p className="mt-2 text-xs text-muted-foreground">Rapid ID: {featured.rapidId}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <RatingBadge rating={featured.rating} />
-                  <VerifiedBadge verified={featured.verified} />
+          {featured ? (
+            <article className="rounded-3xl border border-accent/30 bg-background p-7 shadow-glow">
+              <p className="text-eyebrow text-accent">Rapid Earner Profile</p>
+              <div className="mt-5 flex items-start gap-5">
+                <PlayerPhoto path={featured.photo_url} name={featured.full_name} size="lg" />
+                <div className="min-w-0">
+                  <p className="font-display text-3xl font-extrabold uppercase leading-none">
+                    {featured.full_name}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <RatingBadge rating={averageRating(featured)} count={featured.reviews?.length} />
+                    <ApprovedBadge />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-              <Row label="Playing level" value={featured.level} />
-              <Row label="Location" value={`📍 ${featured.location}`} />
-              <Row label="Playing style" value={`🎾 ${featured.style}`} />
-              <Row label="Games played" value={`${featured.games} · ${featured.wins} wins`} />
-              <Row label="Reviews" value={`${featured.reviews} player reviews`} />
-              <Row label="Verification" value="Verified player" />
-            </div>
+              <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+                <Row label="Skill level" value={featured.skill_level} />
+                <Row label="Location" value={featured.provinces?.name ?? "South Africa"} />
+                <Row label="Playing style" value={featured.playing_style} />
+                <Row label="Games played" value={`${featured.games_completed} completed`} />
+                <Row label="Reviews" value={`${featured.reviews?.length ?? 0} player reviews`} />
+                <Row label="Verification" value="Approved player" />
+              </div>
 
-            <div className="mt-5 rounded-2xl border border-border p-4">
-              <p className="text-eyebrow text-muted-foreground">🗓 Available</p>
-              <ul className="mt-2 grid gap-1 text-sm">
-                {featured.availability.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            </div>
+              <div className="mt-5 rounded-2xl border border-border p-4">
+                <p className="text-eyebrow text-muted-foreground">🗓 Available</p>
+                <ul className="mt-2 grid gap-1 text-sm">
+                  {availabilitySummary(featured).map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <p className="font-display text-3xl font-extrabold leading-none">
-                R{featured.price} <span className="text-sm font-normal text-muted-foreground">/ game</span>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="font-display text-3xl font-extrabold leading-none">
+                  {formatRand(featured.rate)}{" "}
+                  <span className="text-sm font-normal text-muted-foreground">/ game</span>
+                </p>
+                <Link
+                  to="/rapid-earn/players/$playerId"
+                  params={{ playerId: featured.id }}
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
+                >
+                  Book player
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+          ) : (
+            <article className="rounded-3xl border border-dashed border-accent/30 bg-background p-7">
+              <p className="text-eyebrow text-accent">Rapid Earner Profile</p>
+              <p className="mt-5 font-display text-2xl font-extrabold uppercase leading-tight">
+                Be the first approved Rapid Player.
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Create your profile, submit it for review and your card could be featured here.
               </p>
               <Link
-                to="/rapid-earn/players/$playerId"
-                params={{ playerId: featured.id }}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
+                to="/rapid-earn/create-profile"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
               >
-                Book player
+                Start your profile
                 <ArrowRight className="h-4 w-4" />
               </Link>
-            </div>
-          </article>
+            </article>
+          )}
         </div>
       </section>
 
