@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { ShopBrowser, ProductRail } from "@/components/ShopBrowser";
-import { fetchProducts } from "@/lib/shopify";
-import { splitCatalog, DROPPED_CATEGORIES, categorizeDropped, isNewDrop } from "@/lib/catalog";
+import { WeeklyDrops } from "@/components/WeeklyDrops";
+
 import droppedCard from "@/assets/card-rapid-dropped.jpg";
 
 export const Route = createFileRoute("/rapid-dropped")({
@@ -28,11 +26,7 @@ export const Route = createFileRoute("/rapid-dropped")({
 });
 
 function DroppedPage() {
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ["shopify-products"],
-    queryFn: () => fetchProducts(50),
-  });
-  const curated = splitCatalog(products).curated;
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -66,30 +60,9 @@ function DroppedPage() {
       </section>
 
       <main className="mx-auto max-w-7xl px-5 py-20 md:py-28">
-        <ProductRail
-          title="Featured drops"
-          eyebrow="This week"
-          items={curated.slice(0, 3)}
-          showVendor
-        />
-
-        <section id="collection" className="scroll-mt-24">
-          <div className="mb-8 border-b border-border pb-4">
-            <span className="text-eyebrow text-accent">All drops</span>
-            <h2 className="mt-2 text-3xl uppercase md:text-4xl">Browse the drops</h2>
-          </div>
-          <ShopBrowser
-            products={curated}
-            isLoading={isLoading}
-            categories={DROPPED_CATEGORIES}
-            categorize={categorizeDropped}
-            showVendor
-            badgeFor={(p) => (isNewDrop(p, curated) ? "New drop" : null)}
-            emptyTitle="Nothing dropped yet"
-            emptyCopy="Curated products land here. Tell us what to stock and it will be listed."
-          />
-        </section>
+        <WeeklyDrops />
       </main>
+
 
       <SiteFooter />
     </div>

@@ -1,86 +1,140 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { BadgeCheck, MapPin, Star, CalendarDays, ArrowRight } from "lucide-react";
-import type { RapidPlayer } from "@/lib/players";
+import {
+  averageRating,
+  initialsOf,
+  photoSignedUrl,
+  slotLabel,
+  DAYS,
+  type PlayerRecord,
+} from "@/lib/marketplace";
 
-export function Avatar({
-  initials,
+export function PlayerPhoto({
+  path,
+  name,
   size = "md",
 }: {
-  initials: string;
+  path: string | null;
+  name: string;
   size?: "md" | "lg";
 }) {
-  const dim = size === "lg" ? "h-24 w-24 text-2xl" : "h-14 w-14 text-base";
+  const dim = size === "lg" ? "h-28 w-28 text-3xl" : "h-14 w-14 text-base";
+  const { data: url } = useQuery({
+    queryKey: ["player-photo", path],
+    enabled: Boolean(path),
+    staleTime: 30 * 60 * 1000,
+    queryFn: () => photoSignedUrl(path),
+  });
+
+  if (url) {
+    return (
+      <img
+        src={url}
+        alt={name}
+        className={`${dim} shrink-0 rounded-full border border-accent/50 object-cover`}
+      />
+    );
+  }
   return (
     <span
       aria-hidden="true"
       className={`grid ${dim} shrink-0 place-items-center rounded-full border border-accent/50 bg-accent/10 font-display font-extrabold uppercase tracking-wide text-accent`}
     >
-      {initials}
+      {initialsOf(name)}
     </span>
   );
 }
 
-export function RatingBadge({ rating }: { rating: number | null }) {
+export function RatingBadge({ rating, count }: { rating: number | null; count?: number }) {
   if (rating === null) {
     return (
       <span className="text-eyebrow rounded-full border border-border px-3 py-1 text-muted-foreground">
-        Unrated
+        New player
       </span>
     );
   }
   return (
     <span className="text-eyebrow inline-flex items-center gap-1 rounded-full border border-accent/50 bg-accent/10 px-3 py-1 text-accent">
       <Star className="h-3.5 w-3.5 fill-current" />
-      {rating.toFixed(1)} Rapid Rating
+      {rating.toFixed(1)}
+      {count ? ` (${count})` : ""}
     </span>
   );
 }
 
-export function VerifiedBadge({ verified }: { verified: boolean }) {
-  return verified ? (
+export function ApprovedBadge() {
+  return (
     <span className="text-eyebrow inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-accent-foreground">
-      <BadgeCheck className="h-3.5 w-3.5" /> Verified
-    </span>
-  ) : (
-    <span className="text-eyebrow inline-flex items-center gap-1 rounded-full border border-dashed border-border px-3 py-1 text-muted-foreground">
-      Pending verification
+      <BadgeCheck className="h-3.5 w-3.5" /> Approved
     </span>
   );
 }
 
-export function PlayerCard({ player }: { player: RapidPlayer }) {
+export function StarRow({ rating }: { rating: number }) {
+  return (
+    <span className="inline-flex items-center gap-0.5 text-accent">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className={`h-4 w-4 ${i < Math.round(rating) ? "fill-current" : "opacity-30"}`} />
+      ))}
+    </span>
+  );
+}
+
+export function availabilitySummary(player: PlayerRecord) {
+  const byDay = new Map<number, number[]>();
+  for (const slot of player.player_availability ?? []) {
+    byDay.set(slot.weekday, [...(byDay.get(slot.weekday) ?? []), slot.hour]);
+  }
+  return DAYS.filter((d) => byDay.has(d.weekday)).map((d) => {
+    const hours = (byDay.get(d.weekday) ?? []).sort((a, b) => a - b);
+    return `${d.short} ${slotLabel(hours[0]!).split("–")[0]}–${slotLabel(hours[hours.length - 1]!).split("–")[1]}`;
+  });
+}
+
+export function PlayerCard({ player }: { player: PlayerRecord }) {
+  const rating = averageRating(player);
+  const areas = player.player_areas.map((a) => a.areas?.name).filter(Boolean) as string[];
+  const availability = availabilitySummary(player);
+
   return (
     <article className="group flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow">
       <div className="flex items-start gap-4">
-        <Avatar initials={player.initials} />
+        <PlayerPhoto path={player.photo_url} name={player.full_name} />
         <div className="min-w-0">
-          <p className="font-display text-xl font-extrabold uppercase leading-none">{player.name}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Rapid ID: {player.rapidId}</p>
+          <p className="font-display text-xl font-extrabold uppercase leading-none">
+            {player.full_name}
+          </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <RatingBadge rating={player.rating} />
-            <VerifiedBadge verified={player.verified} />
+            <RatingBadge rating={rating} count={player.reviews?.length} />
+            <ApprovedBadge />
           </div>
         </div>
       </div>
 
       <dl className="grid gap-2 text-sm">
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <MapPin className="h-4 w-4 text-accent" /> {player.location} · {player.distanceKm} km
+        <div className="flex items-start gap-2 text-muted-foreground">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+          <span>
+            {player.provinces?.name ?? "South Africa"}
+            {areas.length ? ` · ${areas.slice(0, 3).join(", ")}` : ""}
+          </span>
         </div>
         <div className="flex items-center gap-2 text-muted-foreground">
-          <Star className="h-4 w-4 text-accent" /> {player.level} · {player.style}
+          <Star className="h-4 w-4 text-accent" /> {player.skill_level} · {player.playing_style}
         </div>
         <div className="flex items-start gap-2 text-muted-foreground">
           <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-          <span>{player.availability.join(" · ")}</span>
+          <span>{availability.length ? availability.slice(0, 3).join(" · ") : "Availability coming soon"}</span>
         </div>
       </dl>
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <div>
-          <p className="font-display text-2xl font-extrabold leading-none">R{player.price}</p>
+          <p className="font-display text-2xl font-extrabold leading-none">R{player.rate}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            per game · {player.reviews} review{player.reviews === 1 ? "" : "s"}
+            per game · {player.reviews?.length ?? 0} review
+            {player.reviews?.length === 1 ? "" : "s"}
           </p>
         </div>
         <Link

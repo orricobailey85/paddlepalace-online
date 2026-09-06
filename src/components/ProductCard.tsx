@@ -28,7 +28,7 @@ export function ProductCard({
       quantity: 1,
       selectedOptions: selectedVariant.selectedOptions || [],
     });
-    toast.success(`${node.title} added to your bag`, { position: "top-center" });
+    toast.success(`${node.title} added to your cart`, { position: "top-center" });
   };
 
   return (
@@ -86,7 +86,7 @@ export function ProductCard({
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : selectedVariant?.availableForSale ? (
-              "Add to bag"
+              "Add to cart"
             ) : (
               "Sold out"
             )}
