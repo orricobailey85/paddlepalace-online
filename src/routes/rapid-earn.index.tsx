@@ -13,8 +13,10 @@ import {
 } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ComingSoonNote } from "@/components/PlayUI";
-import { Avatar, RatingBadge, VerifiedBadge } from "@/components/PlayerUI";
-import { PLAYERS, RATING_LEVELS } from "@/lib/players";
+import { useQuery } from "@tanstack/react-query";
+import { PlayerPhoto, RatingBadge, ApprovedBadge, availabilitySummary } from "@/components/PlayerUI";
+import { RATING_LEVELS } from "@/lib/players";
+import { averageRating, fetchApprovedPlayers, formatRand } from "@/lib/marketplace";
 import courtImage from "@/assets/play-scene-earn.jpg";
 
 export const Route = createFileRoute("/rapid-earn/")({
