@@ -150,11 +150,11 @@ function PlayerProfilePage() {
   }
 
   async function submitReview() {
-    if (!user || !completed || !player) return;
+    if (!user || !reviewBookingId || !player) return;
     setBusy(true);
     try {
       const { error } = await supabase.from("reviews").insert({
-        booking_id: completed.id,
+        booking_id: reviewBookingId,
         player_id: player.id,
         author_id: user.id,
         author_name: (user.user_metadata?.["full_name"] as string) ?? "Rapid player",
@@ -163,6 +163,7 @@ function PlayerProfilePage() {
       });
       if (error) throw error;
       setReviewComment("");
+      setReviewBookingId(null);
       toast.success("Thanks — your review is live on this player's profile.");
       await queryClient.invalidateQueries({ queryKey: ["player-reviews", player.id] });
       await queryClient.invalidateQueries({ queryKey: ["player", player.id] });
