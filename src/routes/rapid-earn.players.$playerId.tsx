@@ -1,294 +1,388 @@
-import { useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { MapPin, Star, Trophy, CheckCircle2, ArrowRight, ArrowLeft, Flag } from "lucide-react";
-import { PlayPageShell, Field, inputClass, ComingSoonNote } from "@/components/PlayUI";
-import { Avatar, RatingBadge, VerifiedBadge } from "@/components/PlayerUI";
-import { getPlayer } from "@/lib/players";
+import { useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CalendarDays, MapPin, Star, Trophy } from "lucide-react";
+import { toast } from "sonner";
+import { PlayPageShell, Panel, Field, inputClass } from "@/components/PlayUI";
+import { PlayerPhoto, RatingBadge, ApprovedBadge, StarRow } from "@/components/PlayerUI";
+import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/hooks/useSession";
+import {
+  DAYS,
+  averageRating,
+  fetchPlayerById,
+  fetchPlayerReviews,
+  slotLabel,
+} from "@/lib/marketplace";
 
 export const Route = createFileRoute("/rapid-earn/players/$playerId")({
-  loader: ({ params }) => {
-    const player = getPlayer(params.playerId);
-    if (!player) throw notFound();
-    return { player };
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Player not found — RapidPadel" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const p = loaderData.player;
-    const title = `${p.name} — ${p.level} padel player in ${p.location} | RapidPadel`;
-    const description = `Book ${p.name} (${p.rapidId}) for a padel game in ${p.location}. ${p.level} · ${p.style} · R${p.price} per game.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "profile" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
-  },
+  head: () => ({
+    meta: [
+      { title: "Player Profile — RapidPadel Player Network" },
+      {
+        name: "description",
+        content:
+          "See a RapidPadel player's skill level, playing style, courts, availability, rate, completed games and reviews — then book your game.",
+      },
+      { property: "og:title", content: "Player Profile — RapidPadel Player Network" },
+      {
+        property: "og:description",
+        content: "Skill level, style, availability, rate and reviews — book this player.",
+      },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: PlayerProfilePage,
-  notFoundComponent: PlayerNotFound,
 });
 
-function PlayerNotFound() {
-  return (
-    <PlayPageShell eyebrow="Player" title={<>Player not found</>} intro="This Rapid Earner profile is unavailable.">
-      <Link to="/rapid-earn/players" className="text-eyebrow inline-flex items-center gap-2 text-accent">
-        <ArrowLeft className="h-4 w-4" /> Back to all players
-      </Link>
-    </PlayPageShell>
-  );
-}
-
-const STEP_LABELS = ["Date", "Time", "Court", "Confirm", "Payment", "Done"];
-
 function PlayerProfilePage() {
-  const { player } = Route.useLoaderData();
-  const [step, setStep] = useState(0);
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState(player.availability[0] ?? "");
-  const [court, setCourt] = useState("Rapid Padel Club — Bryanston");
+  const { playerId } = Route.useParams();
+  const { user } = useSession();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  const winRate = player.games ? Math.round((player.wins / player.games) * 100) : 0;
+  const { data: player, isLoading } = useQuery({
+    queryKey: ["player", playerId],
+    queryFn: () => fetchPlayerById(playerId),
+  });
+  const { data: reviews = [] } = useQuery({
+    queryKey: ["player-reviews", playerId],
+    queryFn: () => fetchPlayerReviews(playerId),
+  });
+  const { data: myBookings = [] } = useQuery({
+    queryKey: ["my-bookings", playerId, user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("bookings")
+        .select("id, play_date, hour, status")
+        .eq("player_id", playerId)
+        .eq("customer_id", user!.id)
+        .order("play_date", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const [date, setDate] = useState("");
+  const [hour, setHour] = useState("");
+  const [areaId, setAreaId] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState("");
+
+  const slotsForDate = useMemo(() => {
+    if (!player || !date) return [];
+    const weekday = new Date(`${date}T00:00:00`).getDay();
+    return player.player_availability
+      .filter((s) => s.weekday === weekday)
+      .map((s) => s.hour)
+      .sort((a, b) => a - b);
+  }, [player, date]);
+
+  const completed = myBookings.find((b) => b.status === "completed");
+  const alreadyReviewed = reviews.some(() => false);
+
+  if (isLoading) {
+    return (
+      <PlayPageShell eyebrow="Player profile" title={<>Loading player…</>} intro="One moment.">
+        <div className="h-64 animate-pulse rounded-2xl border border-border bg-card" />
+      </PlayPageShell>
+    );
+  }
+
+  if (!player || player.status !== "approved") {
+    return (
+      <PlayPageShell
+        eyebrow="Player profile"
+        title={<>Player not available</>}
+        intro="This player isn't approved or no longer listed."
+      >
+        <Link to="/rapid-earn/players" className="text-eyebrow text-accent">
+          ← Back to Browse Players
+        </Link>
+      </PlayPageShell>
+    );
+  }
+
+  const rating = averageRating(player);
+  const areas = player.player_areas.map((a) => a.areas).filter(Boolean) as {
+    id: string;
+    name: string;
+  }[];
+
+  async function book() {
+    if (!player) return;
+    if (!user) {
+      navigate({ to: "/auth", search: { redirect: `/rapid-earn/players/${player.id}` } });
+      return;
+    }
+    if (!date || !hour) return toast.error("Choose a date and an available time slot.");
+    setBusy(true);
+    try {
+      const { error } = await supabase.from("bookings").insert({
+        player_id: player.id,
+        customer_id: user.id,
+        area_id: areaId || null,
+        play_date: date,
+        hour: Number(hour),
+        rate: player.rate,
+        message: message.trim() || null,
+      });
+      if (error) throw error;
+      toast.success("Booking request sent. The player will confirm your game shortly.");
+      setMessage("");
+      await queryClient.invalidateQueries({ queryKey: ["my-bookings"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not send that booking.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitReview() {
+    if (!user || !completed || !player) return;
+    setBusy(true);
+    try {
+      const { error } = await supabase.from("reviews").insert({
+        booking_id: completed.id,
+        player_id: player.id,
+        author_id: user.id,
+        author_name: (user.user_metadata?.["full_name"] as string) ?? "Rapid player",
+        rating: reviewRating,
+        comment: reviewComment.trim() || null,
+      });
+      if (error) throw error;
+      setReviewComment("");
+      toast.success("Thanks — your review is live on this player's profile.");
+      await queryClient.invalidateQueries({ queryKey: ["player-reviews", player.id] });
+      await queryClient.invalidateQueries({ queryKey: ["player", player.id] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not save that review.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <PlayPageShell
-      eyebrow={`Rapid ID: ${player.rapidId}`}
-      title={<>{player.name}</>}
-      intro={`${player.level} · ${player.style} · ${player.location}`}
+      eyebrow="Player profile"
+      title={<>{player.full_name}</>}
+      intro={player.bio ?? "Rapid Padel Player Network member."}
     >
-      <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-        <div className="grid gap-6">
-          <section className="rounded-3xl border border-border bg-card p-7">
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-8">
+          <Panel title="About this player">
             <div className="flex flex-wrap items-start gap-5">
-              <Avatar initials={player.initials} size="lg" />
-              <div className="min-w-0">
-                <p className="font-display text-3xl font-extrabold uppercase leading-none">{player.name}</p>
-                <p className="mt-2 text-xs text-muted-foreground">Rapid ID: {player.rapidId}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <RatingBadge rating={player.rating} />
-                  <VerifiedBadge verified={player.verified} />
+              <PlayerPhoto path={player.photo_url} name={player.full_name} size="lg" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap gap-2">
+                  <RatingBadge rating={rating} count={reviews.length} />
+                  <ApprovedBadge />
                 </div>
-                <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4 text-accent" /> {player.location} · {player.distanceKm} km away
-                </p>
+                <dl className="mt-4 grid gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4 text-accent" /> {player.skill_level} ·{" "}
+                    {player.playing_style}
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>
+                      {player.provinces?.name}
+                      {areas.length ? ` · ${areas.map((a) => a.name).join(", ")}` : ""}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Trophy className="h-4 w-4 text-accent" /> {player.games_completed} game
+                    {player.games_completed === 1 ? "" : "s"} completed
+                  </div>
+                </dl>
+                {player.bio ? <p className="mt-4 text-sm">{player.bio}</p> : null}
               </div>
             </div>
+          </Panel>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-4">
-              {[
-                { label: "Skill level", value: player.level },
-                { label: "Games played", value: String(player.games) },
-                { label: "Win rate", value: `${winRate}%` },
-                { label: "Reviews", value: String(player.reviews) },
-              ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-border bg-background p-4">
-                  <p className="text-eyebrow text-muted-foreground">{s.label}</p>
-                  <p className="mt-2 font-display text-2xl font-extrabold leading-none">{s.value}</p>
-                </div>
-              ))}
+          <Panel title="Availability">
+            <div className="grid gap-3">
+              {DAYS.map((d) => {
+                const hours = player.player_availability
+                  .filter((s) => s.weekday === d.weekday)
+                  .map((s) => s.hour)
+                  .sort((a, b) => a - b);
+                if (!hours.length) return null;
+                return (
+                  <div key={d.weekday} className="flex flex-wrap items-center gap-2">
+                    <span className="w-24 shrink-0 font-display text-xs font-extrabold uppercase tracking-widest text-accent">
+                      {d.label}
+                    </span>
+                    {hours.map((h) => (
+                      <span key={h} className="border border-border px-3 py-1 text-xs text-muted-foreground">
+                        {slotLabel(h)}
+                      </span>
+                    ))}
+                  </div>
+                );
+              })}
+              {player.player_availability.length === 0 && (
+                <p className="text-sm text-muted-foreground">No availability listed yet.</p>
+              )}
             </div>
-          </section>
+          </Panel>
 
-          <section className="rounded-3xl border border-border bg-card p-7">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">About me</h2>
-            <p className="mt-3 text-sm text-muted-foreground">{player.about}</p>
-            <p className="mt-4 flex items-center gap-2 text-sm">
-              <Star className="h-4 w-4 text-accent" /> Playing style: {player.style}
-            </p>
-          </section>
+          <Panel title={`Player reviews (${reviews.length})`}>
+            {reviews.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No reviews yet — reviews appear here once a booked game has been completed.
+              </p>
+            ) : (
+              <ul className="grid gap-4">
+                {reviews.map((r) => (
+                  <li key={r.id} className="border border-border p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <StarRow rating={r.rating} />
+                      <span className="text-xs text-muted-foreground">
+                        {r.author_name ?? "Rapid player"} ·{" "}
+                        {new Date(r.created_at).toLocaleDateString("en-ZA")}
+                      </span>
+                    </div>
+                    {r.comment ? <p className="mt-2 text-sm">{r.comment}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
 
-          <section className="rounded-3xl border border-border bg-card p-7">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">Availability</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {player.availability.map((a) => (
-                <div key={a} className="rounded-2xl border border-accent/40 bg-accent/5 px-4 py-3 text-sm">
-                  {a}
+            {completed && !alreadyReviewed ? (
+              <div className="mt-6 border-t border-border pt-5">
+                <p className="font-display text-sm font-extrabold uppercase">Rate your game</p>
+                <div className="mt-3 flex items-center gap-2">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      aria-label={`${n} star${n === 1 ? "" : "s"}`}
+                      onClick={() => setReviewRating(n)}
+                      className="text-accent"
+                    >
+                      <Star className={`h-6 w-6 ${n <= reviewRating ? "fill-current" : "opacity-30"}`} />
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="rounded-3xl border border-border bg-card p-7">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">Recent games</h2>
-            <ul className="mt-4 grid gap-3">
-              {player.recent.map((g) => (
-                <li
-                  key={`${g.opponent}-${g.when}`}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border px-4 py-3 text-sm"
+                <textarea
+                  className={`${inputClass} mt-3`}
+                  rows={3}
+                  maxLength={600}
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  placeholder="How was the game?"
+                />
+                <button
+                  onClick={submitReview}
+                  disabled={busy}
+                  className="mt-3 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground disabled:opacity-60"
                 >
-                  <span className="flex items-center gap-2">
-                    <Trophy className="h-4 w-4 text-accent" /> vs {g.opponent}
-                  </span>
-                  <span className="text-muted-foreground">{g.when}</span>
-                  <span>{g.result}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="rounded-3xl border border-border bg-card p-7">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide">Player reviews</h2>
-            <ul className="mt-4 grid gap-3 text-sm">
-              {[
-                { by: "Sarah L.", text: "Punctual, friendly and pushed my game. Would book again." },
-                { by: "Marius B.", text: "Great communication and a really competitive hit." },
-              ].map((r) => (
-                <li key={r.by} className="rounded-2xl border border-border p-4">
-                  <p className="text-eyebrow text-accent">{r.by}</p>
-                  <p className="mt-2 text-muted-foreground">{r.text}</p>
-                </li>
-              ))}
-            </ul>
-            <button className="text-eyebrow mt-5 inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-accent">
-              <Flag className="h-3.5 w-3.5" /> Report player
-            </button>
-          </section>
+                  Post review
+                </button>
+              </div>
+            ) : null}
+          </Panel>
         </div>
 
-        {/* BOOKING FLOW */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <section className="rounded-3xl border border-accent/30 bg-background p-7 shadow-glow">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-display text-3xl font-extrabold leading-none">
-                R{player.price} <span className="text-sm font-normal text-muted-foreground">/ game</span>
-              </p>
-              <span className="text-eyebrow text-accent">
-                Step {Math.min(step + 1, STEP_LABELS.length)} / {STEP_LABELS.length}
-              </span>
-            </div>
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <Panel title="Book this player">
+            <p className="font-display text-3xl font-extrabold leading-none">R{player.rate}</p>
+            <p className="mt-1 text-xs text-muted-foreground">per game</p>
 
-            <div className="mt-4 flex gap-1">
-              {STEP_LABELS.map((l, i) => (
-                <span
-                  key={l}
-                  className={`h-1 flex-1 rounded-full ${i <= step ? "bg-accent" : "bg-border"}`}
-                  aria-label={l}
+            <div className="mt-5 grid gap-4">
+              <Field label="Date">
+                <input
+                  className={inputClass}
+                  type="date"
+                  value={date}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    setHour("");
+                  }}
                 />
-              ))}
-            </div>
-
-            <div className="mt-6 grid gap-4">
-              {step === 0 && (
-                <Field label="Select date">
-                  <input className={inputClass} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-                </Field>
-              )}
-              {step === 1 && (
-                <Field label="Select available time">
-                  <select className={inputClass} value={time} onChange={(e) => setTime(e.target.value)}>
-                    {player.availability.map((a) => (
-                      <option key={a}>{a}</option>
+              </Field>
+              <Field label="Time slot">
+                <select
+                  className={inputClass}
+                  value={hour}
+                  onChange={(e) => setHour(e.target.value)}
+                  disabled={!date}
+                >
+                  <option value="">{date ? "Choose a slot" : "Pick a date first"}</option>
+                  {slotsForDate.map((h) => (
+                    <option key={h} value={h}>
+                      {slotLabel(h)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              {date && slotsForDate.length === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  This player isn't available on that day — try another date.
+                </p>
+              ) : null}
+              {areas.length ? (
+                <Field label="Court / area">
+                  <select className={inputClass} value={areaId} onChange={(e) => setAreaId(e.target.value)}>
+                    <option value="">Any of their courts</option>
+                    {areas.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.name}
+                      </option>
                     ))}
                   </select>
                 </Field>
-              )}
-              {step === 2 && (
-                <Field label="Select court / location">
-                  <select className={inputClass} value={court} onChange={(e) => setCourt(e.target.value)}>
-                    {[
-                      "Rapid Padel Club — Bryanston",
-                      "Padel Park — Sandton",
-                      "The Court — Sea Point",
-                      "Umhlanga Padel Centre",
-                    ].map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </Field>
-              )}
-              {step === 3 && (
-                <div className="grid gap-2 rounded-2xl border border-border p-4 text-sm">
-                  <SummaryRow label="Player" value={player.name} />
-                  <SummaryRow label="Date" value={date || "Not selected"} />
-                  <SummaryRow label="Time" value={time} />
-                  <SummaryRow label="Court" value={court} />
-                  <SummaryRow label="Total" value={`R${player.price}`} />
-                </div>
-              )}
-              {step === 4 && (
-                <div className="grid gap-4">
-                  <Field label="Card number">
-                    <input className={inputClass} inputMode="numeric" placeholder="•••• •••• •••• ••••" />
-                  </Field>
-                  <div className="grid grid-cols-2 gap-4">
-                    <Field label="Expiry">
-                      <input className={inputClass} placeholder="MM/YY" />
-                    </Field>
-                    <Field label="CVC">
-                      <input className={inputClass} placeholder="123" />
-                    </Field>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Payments are held securely and released to the player after the game is confirmed.
-                  </p>
-                </div>
-              )}
-              {step === 5 && (
-                <div className="grid gap-3 rounded-2xl border border-accent/50 bg-accent/5 p-5">
-                  <CheckCircle2 className="h-7 w-7 text-accent" />
-                  <p className="font-display text-2xl font-extrabold uppercase leading-none">Booking confirmed</p>
-                  <p className="text-sm text-muted-foreground">
-                    {player.name} · {date || "Date TBC"} · {time} · {court}
-                  </p>
-                </div>
-              )}
+              ) : null}
+              <Field label="Message (optional)">
+                <textarea
+                  className={inputClass}
+                  rows={3}
+                  maxLength={400}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Anything the player should know?"
+                />
+              </Field>
+              <button
+                onClick={book}
+                disabled={busy}
+                className="w-full bg-accent px-6 py-4 font-display text-sm font-extrabold uppercase tracking-widest text-accent-foreground disabled:opacity-60"
+              >
+                Book this player
+              </button>
+              {!user ? (
+                <p className="text-xs text-muted-foreground">
+                  You'll be asked to sign in first — it takes a few seconds.
+                </p>
+              ) : null}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              {step > 0 && step < 5 && (
-                <button
-                  onClick={() => setStep((s) => s - 1)}
-                  className="rounded-full border border-foreground/40 px-5 py-3 font-display text-xs font-extrabold uppercase tracking-widest"
-                >
-                  Back
-                </button>
-              )}
-              {step < 5 ? (
-                <button
-                  onClick={() => setStep((s) => s + 1)}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
-                >
-                  {step === 0
-                    ? "Book this player"
-                    : step === 3
-                      ? "Confirm booking"
-                      : step === 4
-                        ? "Pay now"
-                        : "Continue"}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <Link
-                  to="/rapid-earn/players"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
-                >
-                  Browse more players
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
-
-            <ComingSoonNote>
-              Bookings and payments are a preview — they go live with the Rapid Earn backend.
-            </ComingSoonNote>
-          </section>
-        </aside>
+            {myBookings.length ? (
+              <div className="mt-6 border-t border-border pt-4">
+                <p className="text-eyebrow text-muted-foreground">Your bookings with this player</p>
+                <ul className="mt-2 grid gap-1 text-sm">
+                  {myBookings.map((b) => (
+                    <li key={b.id} className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-2 text-muted-foreground">
+                        <CalendarDays className="h-4 w-4 text-accent" />
+                        {b.play_date} · {slotLabel(b.hour)}
+                      </span>
+                      <span className="text-xs uppercase tracking-widest text-accent">{b.status}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </Panel>
+        </div>
       </div>
     </PlayPageShell>
-  );
-}
-
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-4">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="text-right">{value}</span>
-    </div>
   );
 }
