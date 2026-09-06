@@ -117,7 +117,7 @@ function AdminConsole() {
   });
 
   async function updatePlayer(id: string, patch: Record<string, unknown>) {
-    const { error } = await supabase.from("players").update(patch).eq("id", id);
+    const { error } = await supabase.from("players").update(patch as never).eq("id", id);
     if (error) {
       toast.error(error.message);
       return;
@@ -324,7 +324,7 @@ function DropAdmin({ drop }: { drop: Awaited<ReturnType<typeof fetchActiveDrop>>
 
   async function saveDrop(patch: Record<string, unknown>) {
     if (!drop) return;
-    const { error } = await supabase.from("drops").update(patch).eq("id", drop.id);
+    const { error } = await supabase.from("drops").update(patch as never).eq("id", drop.id);
     if (error) {
       toast.error(error.message);
       return;
