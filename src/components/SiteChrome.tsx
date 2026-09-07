@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Wallet } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SearchDialog } from "@/components/SearchDialog";
 import brandMark from "@/assets/rapid-padel-mark.png";
