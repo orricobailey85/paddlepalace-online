@@ -60,6 +60,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <SearchDialog />
+          <Link
+            to="/rapid-earn"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 font-display text-[0.65rem] font-extrabold uppercase tracking-widest text-accent-foreground transition-transform hover:translate-x-0.5 md:px-4"
+          >
+            <Wallet className="h-4 w-4" />
+            <span className="hidden sm:inline">Rapid WALLET</span>
+          </Link>
           <CartDrawer />
         </div>
       </div>
