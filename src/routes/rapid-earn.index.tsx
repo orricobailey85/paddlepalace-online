@@ -250,7 +250,7 @@ function EarnPage() {
       </section>
 
       {/* EARNINGS */}
-      <Section eyebrow="Player earnings" title="Your game. Your time. Your earnings.">
+      <Section eyebrow="PLAYER POTENTIAL EARNINGS" title="Your game. Your time. Your earnings.">
         <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
           You choose when you're available and what you charge per game. RapidPadel deducts a
           platform service fee from each successful booking and the rest goes to you. Earnings depend
