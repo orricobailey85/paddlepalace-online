@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star, Users, Swords, Wallet, ShoppingBag, Timer, ArrowRight } from "lucide-react";
+import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
 import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
 
@@ -116,73 +116,6 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-background">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:py-24">
-          <span className="text-eyebrow text-accent">The Rapid Padel ecosystem</span>
-          <h2 className="mt-3 text-4xl uppercase leading-[0.95] md:text-5xl">
-            Find. Play. Earn. Shop.
-          </h2>
-          <p className="mt-4 max-w-xl text-sm text-muted-foreground md:text-base">
-            Everything happens in one place — find a player near you, get on court, earn from your
-            game, and shop official gear and limited weekly drops.
-          </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              {
-                icon: Users,
-                title: "Find",
-                copy: "Browse approved players by province, court, date and level.",
-                to: "/rapid-earn/players" as const,
-                cta: "Browse players",
-              },
-              {
-                icon: Swords,
-                title: "Play",
-                copy: "Book an open slot at a court near you and get on court.",
-                to: "/rapid-earn/players" as const,
-                cta: "Book a game",
-              },
-              {
-                icon: Wallet,
-                title: "Earn",
-                copy: "Create a player profile, set your rate and get paid to play.",
-                to: "/rapid-earn/create-profile" as const,
-                cta: "Become a player",
-              },
-              {
-                icon: ShoppingBag,
-                title: "Shop",
-                copy: "Official Rapid Padel rackets, court gear and accessories.",
-                to: "/rapidpadel-products" as const,
-                cta: "Shop products",
-              },
-              {
-                icon: Timer,
-                title: "Rapid Drops",
-                copy: "A new limited release every week — here today, gone tomorrow.",
-                to: "/rapid-dropped" as const,
-                cta: "See this week's drops",
-              },
-            ].map(({ icon: Icon, title, copy, to, cta }) => (
-              <Link
-                key={title}
-                to={to}
-                className="group flex flex-col gap-3 border border-border bg-card p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow"
-              >
-                <span className="grid h-11 w-11 place-items-center border border-accent/40 bg-accent/10 text-accent">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-xl font-extrabold uppercase leading-none">{title}</h3>
-                <p className="text-sm text-muted-foreground">{copy}</p>
-                <span className="text-eyebrow mt-auto inline-flex items-center gap-2 pt-3 text-accent">
-                  {cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="relative overflow-hidden border-b border-border bg-card">
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-accent/20 bg-accent/5 blur-[2px]" />
