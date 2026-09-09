@@ -9,7 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/useSession";
 import {
   DAYS,
-  averageRating,
+  experienceLevel,
+  marketplaceRating,
   fetchPlayerById,
   fetchPlayerReviews,
   slotLabel,
@@ -69,6 +70,8 @@ function PlayerProfilePage() {
   const [hour, setHour] = useState("");
   const [areaId, setAreaId] = useState("");
   const [message, setMessage] = useState("");
+  const [offerPrice, setOfferPrice] = useState(500);
+  const [courtId, setCourtId] = useState("");
   const [busy, setBusy] = useState(false);
 
   const [reviewBookingId, setReviewBookingId] = useState<string | null>(null);
@@ -111,7 +114,8 @@ function PlayerProfilePage() {
     );
   }
 
-  const rating = averageRating(player);
+  const rating = marketplaceRating(player);
+  const preferredCourts = player.player_courts?.map((item) => item.courts).filter(Boolean) ?? [];
   const areas = player.player_areas.map((a) => a.areas).filter(Boolean) as {
     id: string;
     name: string;
@@ -188,7 +192,7 @@ function PlayerProfilePage() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap gap-2">
                   <RatingBadge rating={rating} count={reviews.length} />
-                  <ApprovedBadge />
+                  {player.verification_status === "verified" ? <ApprovedBadge /> : null}
                 </div>
                 <dl className="mt-4 grid gap-2 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
