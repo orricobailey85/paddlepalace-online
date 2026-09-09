@@ -56,14 +56,12 @@ function OwnBrandPage() {
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
-        <div className="relative mx-auto grid max-w-7xl gap-4 px-5 py-24 md:py-32">
-          <span className="text-eyebrow text-accent">Official collection</span>
-          <h1 className="max-w-3xl text-5xl leading-[0.9] uppercase text-white md:text-7xl">
-            Our gear.
-            <br />
-            <span className="text-accent">Your game.</span>
+        <div className="relative mx-auto grid max-w-7xl justify-items-center gap-5 px-5 py-24 text-center md:py-32">
+          <span className="text-eyebrow text-accent">Official RapidPadel collection</span>
+          <h1 className="max-w-4xl text-5xl leading-[1.02] uppercase text-white md:text-7xl">
+            Rapid <span className="text-accent">Padel</span>
           </h1>
-          <p className="max-w-lg text-base text-white/85">
+          <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-white/85">
             Everything here belongs to the RapidPadel brand — designed, tested and built by us for
             players who want more from every session.
           </p>
@@ -87,6 +85,7 @@ function OwnBrandPage() {
             categorize={categorizeOwn}
             emptyTitle="Coming soon"
             emptyCopy="Official Rapid Padel products are on the way. Tell us what to add and it will be listed here."
+            premiumCategories
           />
         </section>
       </main>

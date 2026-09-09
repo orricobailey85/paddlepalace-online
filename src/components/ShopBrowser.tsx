@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, CircleDot, BriefcaseBusiness, Grip, Circle, Sparkles, Shapes, Shirt, Gauge } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { EmptyState, ProductGridSkeleton } from "@/components/ProductGrid";
 import { SORT_OPTIONS, searchProducts, sortProducts, type SortKey } from "@/lib/catalog";
@@ -14,6 +14,7 @@ export function ShopBrowser<T extends string>({
   emptyTitle,
   emptyCopy,
   badgeFor,
+  premiumCategories = false,
 }: {
   products: ShopifyProduct[];
   isLoading?: boolean;
@@ -23,6 +24,7 @@ export function ShopBrowser<T extends string>({
   emptyTitle: string;
   emptyCopy: string;
   badgeFor?: (p: ShopifyProduct) => string | null;
+  premiumCategories?: boolean;
 }) {
   const [active, setActive] = useState<T | "all">("all");
   const [query, setQuery] = useState("");
@@ -47,15 +49,30 @@ export function ShopBrowser<T extends string>({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 border-b border-border pb-6">
+      <div className={premiumCategories ? "grid gap-3 border-b border-border pb-8 sm:grid-cols-2 lg:grid-cols-4" : "flex flex-wrap gap-2 border-b border-border pb-6"}>
         <CategoryChip active={active === "all"} onClick={() => setActive("all")}>
           All ({products.length})
         </CategoryChip>
-        {categories.map((c) => (
-          <CategoryChip key={c.id} active={active === c.id} onClick={() => setActive(c.id)}>
-            {c.label} ({counts.get(c.id) ?? 0})
-          </CategoryChip>
-        ))}
+        {categories.map((c) => {
+          const Icon = categoryIcon(c.id);
+          return premiumCategories ? (
+            <button
+              key={c.id}
+              onClick={() => setActive(c.id)}
+              className={`group flex min-h-28 items-end justify-between border p-5 text-left transition-[border-color,background-color,transform] hover:-translate-y-0.5 ${active === c.id ? "border-accent bg-accent/10" : "border-border bg-card hover:border-accent/60"}`}
+            >
+              <span>
+                <Icon className="mb-4 h-6 w-6 text-accent" />
+                <span className="font-display text-sm font-extrabold uppercase">{c.label}</span>
+              </span>
+              <span className="text-eyebrow text-muted-foreground">{counts.get(c.id) ?? 0}</span>
+            </button>
+          ) : (
+            <CategoryChip key={c.id} active={active === c.id} onClick={() => setActive(c.id)}>
+              {c.label} ({counts.get(c.id) ?? 0})
+            </CategoryChip>
+          );
+        })}
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -106,6 +123,17 @@ export function ShopBrowser<T extends string>({
       )}
     </div>
   );
+}
+
+function categoryIcon(id: string) {
+  if (id === "rackets") return CircleDot;
+  if (id === "bags") return BriefcaseBusiness;
+  if (id === "grips") return Grip;
+  if (id === "balls") return Circle;
+  if (id === "care") return Sparkles;
+  if (id === "apparel") return Shirt;
+  if (id === "performance") return Gauge;
+  return Shapes;
 }
 
 function CategoryChip({

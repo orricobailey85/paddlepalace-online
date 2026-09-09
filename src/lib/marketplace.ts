@@ -12,6 +12,9 @@ export const PLAYING_STYLES = [
 ] as const;
 export type PlayingStyle = (typeof PLAYING_STYLES)[number];
 
+export const PREFERRED_POSITIONS = ["Left", "Right", "Either"] as const;
+export type PreferredPosition = (typeof PREFERRED_POSITIONS)[number];
+
 export const PLAYER_STATUSES = ["draft", "submitted", "under_review", "approved", "rejected"] as const;
 export type PlayerStatus = (typeof PLAYER_STATUSES)[number];
 
@@ -46,6 +49,15 @@ export const RATE_UNLOCK_GAMES = 5;
 
 export type Province = { id: string; name: string; sort_order: number };
 export type Area = { id: string; name: string; province_id: string };
+export type City = { id: string; name: string; province_id: string; sort_order: number };
+export type Court = {
+  id: string;
+  name: string;
+  province_id: string;
+  city_id: string;
+  address: string | null;
+  sort_order: number;
+};
 
 export type PlayerAvailabilitySlot = { weekday: number; hour: number };
 
@@ -55,28 +67,57 @@ export type PlayerRecord = {
   full_name: string;
   photo_url: string | null;
   province_id: string | null;
+  city_id: string | null;
+  first_name: string | null;
+  surname: string | null;
+  date_of_birth: string | null;
+  mobile_number: string | null;
+  contact_email: string | null;
   skill_level: SkillLevel;
   playing_style: PlayingStyle;
+  preferred_position: PreferredPosition;
+  experience_years: number;
   bio: string | null;
   rate: number;
+  starting_offer: number;
+  games_played: number;
   games_completed: number;
+  verification_status: "unverified" | "pending" | "verified" | "rejected";
   status: PlayerStatus;
   admin_note: string | null;
   submitted_at: string | null;
   created_at: string;
   provinces: { name: string } | null;
+  cities: { name: string } | null;
   player_areas: { area_id: string; areas: { id: string; name: string; province_id: string } | null }[];
+  player_courts: { court_id: string; courts: Court | null }[];
   player_availability: PlayerAvailabilitySlot[];
   reviews: { rating: number }[];
 };
 
 const PLAYER_SELECT =
-  "*, provinces(name), player_areas(area_id, areas(id, name, province_id)), player_availability(weekday, hour), reviews(rating)";
+  "*, provinces(name), cities(name), player_areas(area_id, areas(id, name, province_id)), player_courts(court_id, courts(id, name, province_id, city_id, address, sort_order)), player_availability(weekday, hour), reviews(rating)";
 
 export function averageRating(player: Pick<PlayerRecord, "reviews">) {
   if (!player.reviews?.length) return null;
   const sum = player.reviews.reduce((acc, r) => acc + r.rating, 0);
   return Math.round((sum / player.reviews.length) * 10) / 10;
+}
+
+export function marketplaceRating(player: Pick<PlayerRecord, "reviews" | "games_completed">) {
+  const activity = Math.min(5, 1 + player.games_completed / 10);
+  if (!player.reviews?.length) return Math.round(activity * 10) / 10;
+  const reviewAverage = player.reviews.reduce((sum, review) => sum + review.rating, 0) / player.reviews.length;
+  return Math.round(Math.min(5, reviewAverage * 0.8 + activity * 0.2) * 10) / 10;
+}
+
+export function experienceLevel(gamesCompleted: number) {
+  if (gamesCompleted >= 100) return "Elite";
+  if (gamesCompleted >= 50) return "Expert";
+  if (gamesCompleted >= 25) return "Established";
+  if (gamesCompleted >= 10) return "Active";
+  if (gamesCompleted >= 5) return "Rising";
+  return "New";
 }
 
 export function initialsOf(name: string) {
@@ -96,6 +137,22 @@ export async function fetchProvinces(): Promise<Province[]> {
 
 export async function fetchAreas(): Promise<Area[]> {
   const { data, error } = await supabase.from("areas").select("id, name, province_id").order("name");
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function fetchCities(): Promise<City[]> {
+  const { data, error } = await supabase.from("cities").select("id, name, province_id, sort_order").order("sort_order");
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function fetchCourts(): Promise<Court[]> {
+  const { data, error } = await supabase
+    .from("courts")
+    .select("id, name, province_id, city_id, address, sort_order")
+    .eq("is_active", true)
+    .order("sort_order");
   if (error) throw error;
   return data ?? [];
 }
