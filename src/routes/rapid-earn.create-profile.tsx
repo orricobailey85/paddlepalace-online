@@ -1,598 +1,233 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Camera, Lock, X } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { PlayPageShell, Panel, Field, inputClass, ActionButton } from "@/components/PlayUI";
+import { Camera, Check, ChevronRight, Clock3, MapPin, ShieldCheck, UserRound } from "lucide-react";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { Button } from "@/components/ui/button";
+import { Field, inputClass, PlayPageShell } from "@/components/PlayUI";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/useSession";
+import { submitPlayerVerification } from "@/lib/player-profile.functions";
 import {
   DAYS,
   HOURS,
-  MAX_RATE,
   PLAYING_STYLES,
-  RATE_UNLOCK_GAMES,
+  PREFERRED_POSITIONS,
   SKILL_LEVELS,
-  STARTER_RATE,
-  STATUS_LABEL,
-  fetchAreas,
-  fetchMyPlayer,
+  fetchCities,
+  fetchCourts,
   fetchProvinces,
-  photoSignedUrl,
-  slotLabel,
+  type City,
+  type Court,
   type PlayingStyle,
+  type PreferredPosition,
+  type Province,
   type SkillLevel,
 } from "@/lib/marketplace";
 
 export const Route = createFileRoute("/rapid-earn/create-profile")({
-  head: () => ({
-    meta: [
-      { title: "Create Your Rapid Earner Profile — RapidPadel" },
-      {
-        name: "description",
-        content:
-          "Join the RapidPadel Player Network: set your province, courts, availability, playing style and booking rate, then get approved, discovered and booked by players near you.",
-      },
-      { property: "og:title", content: "Create Your Rapid Earner Profile — RapidPadel" },
-      {
-        property: "og:description",
-        content: "Build your player profile, set your rate and start earning from your padel games.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: [
+    { title: "Create Player Profile — Rapid Padel" },
+    { name: "description", content: "Apply to become a verified Rapid Padel player and earn through completed games." },
+    { property: "og:title", content: "Create Player Profile — Rapid Padel" },
+    { property: "og:description", content: "Build your verified player profile, availability and preferred courts." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ]}),
   component: CreateProfilePage,
 });
 
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+type Slot = { weekday: number; hour: number };
+const STEPS = [
+  { label: "Personal", icon: UserRound },
+  { label: "Player", icon: ShieldCheck },
+  { label: "Courts", icon: MapPin },
+  { label: "Availability", icon: Clock3 },
+];
 
 function CreateProfilePage() {
   const { user, loading } = useSession();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-
-  const { data: provinces = [] } = useQuery({ queryKey: ["provinces"], queryFn: fetchProvinces });
-  const { data: areas = [] } = useQuery({ queryKey: ["areas"], queryFn: fetchAreas });
-  const { data: player, isLoading: playerLoading } = useQuery({
-    queryKey: ["my-player", user?.id],
-    enabled: Boolean(user?.id),
-    queryFn: () => fetchMyPlayer(user!.id),
+  const submitVerification = useServerFn(submitPlayerVerification);
+  const [step, setStep] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [provinces, setProvinces] = useState<Province[]>([]);
+  const [cities, setCities] = useState<City[]>([]);
+  const [courts, setCourts] = useState<Court[]>([]);
+  const [selectedCourts, setSelectedCourts] = useState<string[]>([]);
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState("");
+  const [form, setForm] = useState({
+    firstName: "", surname: "", dateOfBirth: "", mobile: "", email: "", idNumber: "",
+    provinceId: "", cityId: "", skillLevel: "Beginner" as SkillLevel,
+    playingStyle: "Social / Fun" as PlayingStyle, preferredPosition: "Either" as PreferredPosition,
+    experienceYears: 0, gamesPlayed: 0, bio: "", startingOffer: 150,
   });
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [photoFile, setPhotoFile] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
-  const [photoError, setPhotoError] = useState<string | null>(null);
-
-  const [fullName, setFullName] = useState("");
-  const [provinceId, setProvinceId] = useState("");
-  const [areaIds, setAreaIds] = useState<string[]>([]);
-  const [skill, setSkill] = useState<SkillLevel>("Beginner");
-  const [style, setStyle] = useState<PlayingStyle>("Social / Fun");
-  const [bio, setBio] = useState("");
-  const [rate, setRate] = useState(STARTER_RATE);
-  const [slots, setSlots] = useState<Set<string>>(new Set());
-  const [openDay, setOpenDay] = useState<number>(1);
-  const [busy, setBusy] = useState(false);
-
-  const gamesCompleted = player?.games_completed ?? 0;
-  const rateLocked = gamesCompleted < RATE_UNLOCK_GAMES;
-  const status = player?.status ?? "draft";
-  const locked = status === "submitted" || status === "under_review" || status === "approved";
-
-  // hydrate form from the saved profile
   useEffect(() => {
-    if (!player) return;
-    setFullName(player.full_name);
-    setProvinceId(player.province_id ?? "");
-    setAreaIds(player.player_areas.map((a) => a.area_id));
-    setSkill(player.skill_level);
-    setStyle(player.playing_style);
-    setBio(player.bio ?? "");
-    setRate(player.rate);
-    setSlots(new Set(player.player_availability.map((s) => `${s.weekday}-${s.hour}`)));
-  }, [player]);
+    Promise.all([fetchProvinces(), fetchCities(), fetchCourts()]).then(([p, c, co]) => {
+      setProvinces(p); setCities(c); setCourts(co);
+    }).catch(() => toast.error("Location options could not be loaded."));
+  }, []);
 
   useEffect(() => {
-    if (!player?.photo_url) return;
-    let active = true;
-    photoSignedUrl(player.photo_url).then((url) => {
-      if (active && url) setPhotoPreview((prev) => prev ?? url);
-    });
-    return () => {
-      active = false;
-    };
-  }, [player?.photo_url]);
+    if (!loading && !user) navigate({ to: "/auth", search: { redirect: "/rapid-earn/create-profile" } });
+    if (!user) return;
+    setForm((value) => ({ ...value, email: value.email || user.email || "" }));
+    supabase.from("players").select("*, player_courts(court_id), player_availability(weekday, hour)").eq("user_id", user.id).maybeSingle()
+      .then(({ data }) => {
+        if (!data) return;
+        const names = data.full_name.trim().split(/\s+/);
+        setForm({
+          firstName: data.first_name ?? names[0] ?? "", surname: data.surname ?? names.slice(1).join(" "),
+          dateOfBirth: data.date_of_birth ?? "", mobile: data.mobile_number ?? "", email: data.contact_email ?? user.email ?? "", idNumber: "",
+          provinceId: data.province_id ?? "", cityId: data.city_id ?? "", skillLevel: data.skill_level,
+          playingStyle: data.playing_style, preferredPosition: data.preferred_position,
+          experienceYears: data.experience_years, gamesPlayed: data.games_played,
+          bio: data.bio ?? "", startingOffer: data.starting_offer,
+        });
+        setPhotoPreview(data.photo_url ?? "");
+        setSelectedCourts(data.player_courts?.map((item) => item.court_id) ?? []);
+        setSlots(data.player_availability ?? []);
+      });
+  }, [loading, navigate, user]);
 
-  useEffect(() => {
-    return () => {
-      if (photoPreview?.startsWith("blob:")) URL.revokeObjectURL(photoPreview);
-    };
-  }, [photoPreview]);
+  const availableCities = cities.filter((city) => city.province_id === form.provinceId);
+  const availableCourts = courts.filter((court) => court.city_id === form.cityId);
+  const groupedSlots = useMemo(() => DAYS.map((day, weekday) => ({ day, weekday, slots: slots.filter((s) => s.weekday === weekday) })), [slots]);
 
-  const provinceAreas = useMemo(
-    () => areas.filter((a) => a.province_id === provinceId),
-    [areas, provinceId],
-  );
-
-  function handleFile(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setPhotoError("Please choose an image file (JPG, PNG or WebP).");
-      return;
-    }
-    if (file.size > MAX_PHOTO_BYTES) {
-      setPhotoError("That image is larger than 5 MB. Please choose a smaller one.");
-      return;
-    }
-    setPhotoError(null);
-    setPhotoFile(file);
-    setPhotoPreview((prev) => {
-      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
-      return URL.createObjectURL(file);
-    });
+  function patch<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
+    setForm((current) => ({ ...current, [key]: value }));
   }
 
-  function clearPhoto() {
-    setPhotoFile(null);
-    setPhotoPreview((prev) => {
-      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
-      return null;
-    });
-    setPhotoError(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
+  function choosePhoto(file?: File) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return toast.error("Choose an image file.");
+    if (file.size > 5 * 1024 * 1024) return toast.error("Profile pictures must be under 5 MB.");
+    if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(file); setPhotoPreview(URL.createObjectURL(file));
+  }
+
+  function toggleCourt(id: string) {
+    setSelectedCourts((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   }
 
   function toggleSlot(weekday: number, hour: number) {
-    const key = `${weekday}-${hour}`;
-    setSlots((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    setSlots((current) => current.some((item) => item.weekday === weekday && item.hour === hour)
+      ? current.filter((item) => item.weekday !== weekday || item.hour !== hour)
+      : [...current, { weekday, hour }]);
   }
 
-  function toggleArea(id: string) {
-    setAreaIds((prev) => (prev.includes(id) ? prev.filter((a) => a !== id) : [...prev, id]));
+  function validateCurrentStep() {
+    if (step === 0 && (!form.firstName.trim() || !form.surname.trim() || !form.dateOfBirth || !form.mobile.trim() || !form.email.trim() || !/^\d{13}$/.test(form.idNumber))) {
+      toast.error("Complete all personal details, including a 13-digit ID number."); return false;
+    }
+    if (step === 1 && (!form.bio.trim() || form.bio.trim().length < 30)) { toast.error("Add a short bio of at least 30 characters."); return false; }
+    if (step === 2 && (!form.provinceId || !form.cityId || !selectedCourts.length)) { toast.error("Choose a province, city and at least one court."); return false; }
+    if (step === 3 && !slots.length) { toast.error("Choose at least one available time."); return false; }
+    return true;
   }
 
-  async function save(submit: boolean) {
-    if (!user) return;
-    if (!fullName.trim()) {
-      toast.error("Please add your full name.");
-      return;
-    }
-    if (!provinceId) {
-      toast.error("Please choose your province.");
-      return;
-    }
-    if (submit && areaIds.length === 0) {
-      toast.error("Choose at least one area or court.");
-      return;
-    }
-    if (submit && slots.size === 0) {
-      toast.error("Choose at least one available time slot.");
-      return;
-    }
-
+  async function submit() {
+    if (!user || !validateCurrentStep()) return;
     setBusy(true);
     try {
-      let photoPath = player?.photo_url ?? null;
+      let photoUrl = photoPreview && !photoPreview.startsWith("blob:") ? photoPreview : null;
       if (photoFile) {
-        const ext = photoFile.name.split(".").pop()?.toLowerCase() ?? "jpg";
-        const path = `${user.id}/profile-${Date.now()}.${ext}`;
-        const { error: upErr } = await supabase.storage
-          .from("player-photos")
-          .upload(path, photoFile, { upsert: true });
-        if (upErr) throw upErr;
-        photoPath = path;
+        const extension = photoFile.name.split(".").pop()?.toLowerCase() || "jpg";
+        const path = `${user.id}/profile-${Date.now()}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from("player-photos").upload(path, photoFile, { upsert: true, contentType: photoFile.type });
+        if (uploadError) throw uploadError;
+        const { data: signed, error: signedError } = await supabase.storage.from("player-photos").createSignedUrl(path, 60 * 60 * 24 * 365);
+        if (signedError) throw signedError;
+        photoUrl = signed.signedUrl;
       }
-
       const payload = {
-        user_id: user.id,
-        full_name: fullName.trim(),
-        photo_url: photoPath,
-        province_id: provinceId,
-        skill_level: skill,
-        playing_style: style,
-        bio: bio.trim() || null,
-        rate,
-        status: submit ? ("submitted" as const) : ("draft" as const),
+        user_id: user.id, full_name: `${form.firstName.trim()} ${form.surname.trim()}`, first_name: form.firstName.trim(), surname: form.surname.trim(),
+        date_of_birth: form.dateOfBirth, mobile_number: form.mobile.trim(), contact_email: form.email.trim().toLowerCase(), photo_url: photoUrl,
+        province_id: form.provinceId, city_id: form.cityId, skill_level: form.skillLevel, playing_style: form.playingStyle,
+        preferred_position: form.preferredPosition, experience_years: Math.max(0, form.experienceYears), bio: form.bio.trim(),
+        starting_offer: Math.min(500, Math.max(150, form.startingOffer)), rate: 150, status: "submitted" as const,
       };
-
-      const { data: saved, error } = await supabase
-        .from("players")
-        .upsert(payload, { onConflict: "user_id" })
-        .select("id, status")
-        .single();
+      const { data: player, error } = await supabase.from("players").upsert(payload, { onConflict: "user_id" }).select("id").single();
       if (error) throw error;
-
-      await supabase.from("player_areas").delete().eq("player_id", saved.id);
-      if (areaIds.length) {
-        const { error: areaErr } = await supabase
-          .from("player_areas")
-          .insert(areaIds.map((area_id) => ({ player_id: saved.id, area_id })));
-        if (areaErr) throw areaErr;
-      }
-
-      await supabase.from("player_availability").delete().eq("player_id", saved.id);
-      if (slots.size) {
-        const rows = [...slots].map((key) => {
-          const [weekday, hour] = key.split("-").map(Number);
-          return { player_id: saved.id, weekday: weekday!, hour: hour! };
-        });
-        const { error: availErr } = await supabase.from("player_availability").insert(rows);
-        if (availErr) throw availErr;
-      }
-
-      await queryClient.invalidateQueries({ queryKey: ["my-player"] });
-      setPhotoFile(null);
-
-      if (submit) {
-        toast.success(
-          "Your player profile has been submitted to Rapid Padel for review. We'll let you know within 3 days whether your profile has been approved.",
-          { duration: 9000 },
-        );
-      } else {
-        toast.success("Draft saved.");
-      }
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not save your profile.");
-    } finally {
-      setBusy(false);
-    }
+      await Promise.all([
+        supabase.from("player_courts").delete().eq("player_id", player.id),
+        supabase.from("player_availability").delete().eq("player_id", player.id),
+      ]);
+      const [courtResult, slotResult] = await Promise.all([
+        supabase.from("player_courts").insert(selectedCourts.map((courtId) => ({ player_id: player.id, court_id: courtId }))),
+        supabase.from("player_availability").insert(slots.map((slot) => ({ player_id: player.id, weekday: slot.weekday, hour: slot.hour }))),
+      ]);
+      if (courtResult.error) throw courtResult.error;
+      if (slotResult.error) throw slotResult.error;
+      await submitVerification({ data: { idNumber: form.idNumber } });
+      toast.success("Player profile submitted for review.");
+      navigate({ to: "/rapid-earn" });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Your application could not be submitted.");
+    } finally { setBusy(false); }
   }
 
-  if (loading || (user && playerLoading)) {
-    return (
-      <PlayPageShell eyebrow="Rapid Earner" title={<>Create your player profile</>} intro="Loading your profile…">
-        <p className="text-sm text-muted-foreground">One moment…</p>
-      </PlayPageShell>
-    );
-  }
+  if (loading) return <div className="min-h-screen bg-background" />;
 
-  if (!user) {
-    return (
-      <PlayPageShell
-        eyebrow="Join the Rapid Earner Network"
-        title={<>Create your player profile</>}
-        intro="Sign in or create a free Rapid Padel account to build your player profile, set your availability and start earning."
-      >
-        <Panel title="How earning works">
-          <HowItWorks />
-          <button
-            onClick={() =>
-              navigate({ to: "/auth", search: { redirect: "/rapid-earn/create-profile" } })
-            }
-            className="mt-6 inline-flex items-center gap-2 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
-          >
-            Sign in to get started <ArrowRight className="h-4 w-4" />
-          </button>
-        </Panel>
-      </PlayPageShell>
-    );
-  }
+  return <div className="min-h-screen bg-background">
+    <SiteHeader />
+    <PlayPageShell eyebrow="Rapid Earn" title="Create your player profile" description="One verified profile connects your game, courts, availability and earning offers.">
+      <div className="mb-8 grid grid-cols-4 gap-px bg-border">
+        {STEPS.map(({ label, icon: Icon }, index) => <button key={label} type="button" onClick={() => index < step && setStep(index)} className={`min-h-20 bg-card p-3 text-center ${index === step ? "text-accent" : index < step ? "text-foreground" : "text-muted-foreground"}`}>
+          <Icon className="mx-auto mb-2 h-5 w-5" /><span className="hidden text-eyebrow sm:inline">0{index + 1} · {label}</span><span className="text-eyebrow sm:hidden">0{index + 1}</span>
+        </button>)}
+      </div>
 
-  return (
-    <PlayPageShell
-      eyebrow="Join the Rapid Earner Network"
-      title={<>Create your player profile</>}
-      intro="Set up your Rapid Earner Profile in minutes. You choose the courts you'll play at, your hourly availability and your booking rate — Rapid Padel reviews your application and handles discovery and bookings."
-    >
-      <div className="grid gap-8">
-        <Panel title="How earning works">
-          <HowItWorks />
-        </Panel>
+      <div className="border border-border bg-card p-5 md:p-8">
+        {step === 0 && <div className="grid gap-5 md:grid-cols-2">
+          <h2 className="col-span-full font-display text-2xl font-extrabold uppercase">Personal details</h2>
+          <Field label="First name"><input className={inputClass} value={form.firstName} onChange={(e) => patch("firstName", e.target.value)} maxLength={60} /></Field>
+          <Field label="Surname"><input className={inputClass} value={form.surname} onChange={(e) => patch("surname", e.target.value)} maxLength={60} /></Field>
+          <Field label="Date of birth"><input className={inputClass} type="date" value={form.dateOfBirth} onChange={(e) => patch("dateOfBirth", e.target.value)} /></Field>
+          <Field label="Mobile number"><input className={inputClass} type="tel" value={form.mobile} onChange={(e) => patch("mobile", e.target.value)} maxLength={20} placeholder="082 123 4567" /></Field>
+          <Field label="Email"><input className={inputClass} type="email" value={form.email} onChange={(e) => patch("email", e.target.value)} maxLength={255} /></Field>
+          <Field label="South African ID number"><input className={inputClass} inputMode="numeric" value={form.idNumber} onChange={(e) => patch("idNumber", e.target.value.replace(/\D/g, "").slice(0, 13))} placeholder="13 digits" /><span className="mt-2 block text-xs text-muted-foreground">Encrypted for secure Rapid Padel review. Only the last four digits remain visible.</span></Field>
+          <div className="col-span-full flex items-center gap-5 border border-border p-4">
+            <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-muted">{photoPreview ? <img src={photoPreview} alt="Player preview" className="h-full w-full object-cover" /> : <Camera className="h-6 w-6 text-muted-foreground" />}</span>
+            <label className="cursor-pointer"><span className="text-eyebrow text-accent">Upload profile picture</span><input className="sr-only" type="file" accept="image/*" onChange={(e) => choosePhoto(e.target.files?.[0])} /><span className="mt-1 block text-xs text-muted-foreground">JPG, PNG or WebP · Maximum 5 MB</span></label>
+          </div>
+        </div>}
 
-        <Panel title="Application status">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label="Status" value={STATUS_LABEL[status]} />
-            <Stat label="Games completed" value={String(gamesCompleted)} />
-            <Stat label="Current rate" value={`R${player?.rate ?? STARTER_RATE} per game`} />
-          </div>
-          {status === "submitted" || status === "under_review" ? (
-            <p className="mt-4 border border-accent/40 bg-accent/10 p-4 text-sm">
-              Your player profile has been submitted to Rapid Padel for review. We'll let you know
-              within 3 days whether your profile has been approved.
-            </p>
-          ) : null}
-          {status === "approved" ? (
-            <p className="mt-4 border border-accent/40 bg-accent/10 p-4 text-sm">
-              You're approved and live in Browse Players. Update your availability or rate any time.
-            </p>
-          ) : null}
-          {status === "rejected" ? (
-            <p className="mt-4 border border-destructive/40 bg-destructive/10 p-4 text-sm">
-              Your application wasn't approved{player?.admin_note ? `: ${player.admin_note}` : "."} You
-              can update your details and submit again.
-            </p>
-          ) : null}
-        </Panel>
+        {step === 1 && <div className="grid gap-5 md:grid-cols-2">
+          <h2 className="col-span-full font-display text-2xl font-extrabold uppercase">Player information</h2>
+          <Field label="Playing level"><select className={inputClass} value={form.skillLevel} onChange={(e) => patch("skillLevel", e.target.value as SkillLevel)}>{SKILL_LEVELS.map((item) => <option key={item}>{item}</option>)}</select></Field>
+          <Field label="Playing style"><select className={inputClass} value={form.playingStyle} onChange={(e) => patch("playingStyle", e.target.value as PlayingStyle)}>{PLAYING_STYLES.map((item) => <option key={item}>{item}</option>)}</select></Field>
+          <Field label="Preferred position"><select className={inputClass} value={form.preferredPosition} onChange={(e) => patch("preferredPosition", e.target.value as PreferredPosition)}>{PREFERRED_POSITIONS.map((item) => <option key={item}>{item}</option>)}</select></Field>
+          <Field label="Years of experience"><input className={inputClass} type="number" min={0} max={60} value={form.experienceYears} onChange={(e) => patch("experienceYears", Number(e.target.value))} /></Field>
+          <Field label="Games played"><input className={inputClass} type="number" min={0} max={10000} value={form.gamesPlayed} disabled /><span className="mt-2 block text-xs text-muted-foreground">Verified completed games update this automatically.</span></Field>
+          <Field label="Starting offer"><div className="flex"><span className="grid place-items-center border border-r-0 border-border px-4 text-sm">R</span><input className={inputClass} type="number" min={150} max={500} value={form.startingOffer} onChange={(e) => patch("startingOffer", Number(e.target.value))} /></div><span className="mt-2 block text-xs text-muted-foreground">Customers may propose R150–R500. You choose whether to accept.</span></Field>
+          <div className="col-span-full"><Field label="Short player bio"><textarea className={`${inputClass} min-h-32 resize-y`} value={form.bio} onChange={(e) => patch("bio", e.target.value)} maxLength={600} placeholder="Tell players about your game, experience and ideal match." /></Field></div>
+        </div>}
 
-        <Panel title="Your details">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Full name">
-              <input
-                className={inputClass}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                maxLength={80}
-                placeholder="Your name"
-              />
-            </Field>
-            <Field label="Province">
-              <select
-                className={inputClass}
-                value={provinceId}
-                onChange={(e) => {
-                  setProvinceId(e.target.value);
-                  setAreaIds([]);
-                }}
-              >
-                <option value="">Select province</option>
-                {provinces.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
+        {step === 2 && <div className="grid gap-5 md:grid-cols-2">
+          <h2 className="col-span-full font-display text-2xl font-extrabold uppercase">Location & courts</h2>
+          <Field label="Province"><select className={inputClass} value={form.provinceId} onChange={(e) => { patch("provinceId", e.target.value); patch("cityId", ""); setSelectedCourts([]); }}><option value="">Choose province</option>{provinces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
+          <Field label="City"><select className={inputClass} value={form.cityId} disabled={!form.provinceId} onChange={(e) => { patch("cityId", e.target.value); setSelectedCourts([]); }}><option value="">Choose city</option>{availableCities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
+          <div className="col-span-full"><p className="text-eyebrow mb-3">Preferred courts</p>{!form.cityId ? <p className="border border-dashed border-border p-6 text-sm text-muted-foreground">Choose a province, then a city to see nearby courts.</p> : <div className="grid gap-2 sm:grid-cols-2">{availableCourts.map((court) => <button type="button" key={court.id} onClick={() => toggleCourt(court.id)} className={`flex min-h-14 items-center justify-between border px-4 text-left text-sm ${selectedCourts.includes(court.id) ? "border-accent bg-accent/10" : "border-border"}`}><span>{court.name}</span>{selectedCourts.includes(court.id) ? <Check className="h-4 w-4 text-accent" /> : null}</button>)}</div>}</div>
+        </div>}
 
-          <div className="mt-5">
-            <p className="text-eyebrow text-muted-foreground">Areas / courts you'll play at</p>
-            {provinceId ? (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {provinceAreas.map((a) => {
-                  const on = areaIds.includes(a.id);
-                  return (
-                    <button
-                      key={a.id}
-                      type="button"
-                      onClick={() => toggleArea(a.id)}
-                      className={`rounded-full border px-4 py-2 text-xs font-display font-extrabold uppercase tracking-widest transition-colors ${
-                        on
-                          ? "border-accent bg-accent text-accent-foreground"
-                          : "border-border text-muted-foreground hover:border-accent hover:text-accent"
-                      }`}
-                    >
-                      {a.name}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-muted-foreground">Choose a province first.</p>
-            )}
-          </div>
+        {step === 3 && <div>
+          <h2 className="font-display text-2xl font-extrabold uppercase">Availability</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Choose actual one-hour game windows for each day.</p>
+          <div className="mt-6 grid gap-5">{groupedSlots.map(({ day, weekday }) => <div key={day} className="border-b border-border pb-5"><p className="text-eyebrow mb-3">{day}</p><div className="flex flex-wrap gap-2">{HOURS.map((hour) => { const active = slots.some((item) => item.weekday === weekday && item.hour === hour); return <button type="button" key={hour} onClick={() => toggleSlot(weekday, hour)} className={`border px-3 py-2 text-xs ${active ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent"}`}>{String(hour).padStart(2, "0")}:00–{String(hour + 1).padStart(2, "0")}:00</button>; })}</div></div>)}</div>
+          <div className="mt-6 border border-accent/30 bg-accent/5 p-5 text-sm"><strong>Review process:</strong> Submit once everything is complete. Rapid Padel reviews your identity and player details within three days. Only approved players become publicly discoverable.</div>
+        </div>}
 
-          <div
-            className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-border p-5"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              handleFile(e.dataTransfer.files?.[0]);
-            }}
-          >
-            <input
-              ref={fileInputRef}
-              id="profile-photo"
-              type="file"
-              accept="image/*"
-              className="sr-only"
-              onChange={(e) => handleFile(e.target.files?.[0])}
-            />
-            {photoPreview ? (
-              <img
-                src={photoPreview}
-                alt="Profile photo preview"
-                className="h-16 w-16 rounded-full border border-accent/40 object-cover"
-              />
-            ) : (
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/10 text-accent">
-                <Camera className="h-5 w-5" />
-              </span>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-sm font-extrabold uppercase">Profile photo</p>
-              <p className="mt-1 truncate text-xs text-muted-foreground">
-                {photoError ??
-                  photoFile?.name ??
-                  "A clear, friendly photo gets you booked more often. JPG, PNG or WebP, max 5 MB."}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="profile-photo"
-                className="cursor-pointer rounded-full border border-accent/50 px-4 py-2 font-display text-xs font-extrabold uppercase tracking-widest text-accent"
-              >
-                {photoPreview ? "Change" : "Upload photo"}
-              </label>
-              {photoPreview && (
-                <button
-                  type="button"
-                  onClick={clearPhoto}
-                  aria-label="Remove photo"
-                  className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:text-accent"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-          </div>
-        </Panel>
-
-        <Panel title="Your game">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Skill level">
-              <select
-                className={inputClass}
-                value={skill}
-                onChange={(e) => setSkill(e.target.value as SkillLevel)}
-              >
-                {SKILL_LEVELS.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-            </Field>
-            <Field label="Playing style">
-              <select
-                className={inputClass}
-                value={style}
-                onChange={(e) => setStyle(e.target.value as PlayingStyle)}
-              >
-                {PLAYING_STYLES.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-            </Field>
-          </div>
-          <div className="mt-4">
-            <Field label="Short bio">
-              <textarea
-                className={inputClass}
-                rows={4}
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                maxLength={800}
-                placeholder="Tell players about your game, your style and what a session with you looks like."
-              />
-            </Field>
-          </div>
-        </Panel>
-
-        <Panel title="Availability">
-          <p className="text-sm text-muted-foreground">
-            Pick the exact hourly slots you're available on each day. Players can only book you inside
-            these slots.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {DAYS.map((d) => {
-              const count = [...slots].filter((k) => k.startsWith(`${d.weekday}-`)).length;
-              const on = openDay === d.weekday;
-              return (
-                <button
-                  key={d.weekday}
-                  type="button"
-                  onClick={() => setOpenDay(d.weekday)}
-                  className={`rounded-full border px-4 py-2 font-display text-xs font-extrabold uppercase tracking-widest transition-colors ${
-                    on ? "border-accent text-accent" : "border-border text-muted-foreground"
-                  }`}
-                >
-                  {d.short}
-                  {count > 0 ? ` · ${count}` : ""}
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {HOURS.map((h) => {
-              const on = slots.has(`${openDay}-${h}`);
-              return (
-                <button
-                  key={h}
-                  type="button"
-                  onClick={() => toggleSlot(openDay, h)}
-                  className={`border px-3 py-2 text-xs transition-colors ${
-                    on
-                      ? "border-accent bg-accent/15 text-accent"
-                      : "border-border text-muted-foreground hover:border-accent/60"
-                  }`}
-                >
-                  {slotLabel(h)}
-                </button>
-              );
-            })}
-          </div>
-        </Panel>
-
-        <Panel title="Your booking rate">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Price per game (ZAR)">
-              <input
-                className={inputClass}
-                type="number"
-                min={STARTER_RATE}
-                max={MAX_RATE}
-                value={rate}
-                disabled={rateLocked}
-                onChange={(e) =>
-                  setRate(Math.min(MAX_RATE, Math.max(STARTER_RATE, Number(e.target.value) || STARTER_RATE)))
-                }
-              />
-            </Field>
-            <div className="self-end text-sm text-muted-foreground">
-              {rateLocked ? (
-                <p className="flex items-start gap-2">
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  New players start at R{STARTER_RATE} per game for their first {RATE_UNLOCK_GAMES}{" "}
-                  games. You've completed {gamesCompleted} of {RATE_UNLOCK_GAMES} — your rate unlocks
-                  after {RATE_UNLOCK_GAMES - gamesCompleted} more.
-                </p>
-              ) : (
-                <p>
-                  Your rate is unlocked. You can charge between R{STARTER_RATE} and R
-                  {MAX_RATE.toLocaleString("en-ZA")} per game.
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => save(false)}
-              className="border border-border px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
-            >
-              Save draft
-            </button>
-            <ActionButton onClick={() => (busy ? undefined : save(true))}>
-              {locked ? "Update & resubmit" : "Submit player profile"}
-            </ActionButton>
-            <Link to="/rapid-earn/players" className="text-eyebrow inline-flex items-center gap-2 text-accent">
-              Browse players <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <p className="mt-4 text-xs text-muted-foreground">
-            Submitting sends your profile to Rapid Padel for review. Only approved players appear in
-            Browse Players and can be booked. Rapid Padel deducts a platform service fee from each
-            successful booking.
-          </p>
-        </Panel>
+        <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-border pt-6">
+          {step > 0 ? <Button variant="outline" onClick={() => setStep((value) => value - 1)}>Back</Button> : <Button variant="outline" asChild><Link to="/rapid-earn">Cancel</Link></Button>}
+          {step < 3 ? <Button onClick={() => validateCurrentStep() && setStep((value) => value + 1)}>Continue <ChevronRight className="h-4 w-4" /></Button> : <Button disabled={busy} onClick={submit}>{busy ? "Submitting…" : "Submit player profile"}</Button>}
+        </div>
       </div>
     </PlayPageShell>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border border-border p-4">
-      <p className="text-eyebrow text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-xl font-extrabold uppercase">{value}</p>
-    </div>
-  );
-}
-
-function HowItWorks() {
-  const steps = [
-    ["1. Create your profile", "Photo, province, courts, skill level, playing style and bio."],
-    ["2. Set your availability", "Choose the exact hourly slots you can play on each day."],
-    ["3. Apply to Rapid Padel", "Submit your profile — we review applications within 3 days."],
-    ["4. Get discovered", "Approved players appear in Browse Players for people near them."],
-    ["5. Get booked", "Players book an available slot at your rate."],
-    ["6. Earn & build your rating", "Complete games, collect 5-star reviews and unlock a higher rate."],
-  ];
-  return (
-    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {steps.map(([title, copy]) => (
-        <li key={title} className="border border-border p-4">
-          <p className="font-display text-sm font-extrabold uppercase text-accent">{title}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{copy}</p>
-        </li>
-      ))}
-    </ol>
-  );
+    <SiteFooter />
+  </div>;
 }
