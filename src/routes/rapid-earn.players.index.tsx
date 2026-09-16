@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Filter, Search, SlidersHorizontal } from "lucide-react";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
 import { Field, inputClass, PlayPageShell } from "@/components/PlayUI";
 import { PlayerCard } from "@/components/PlayerUI";
 import { Button } from "@/components/ui/button";
