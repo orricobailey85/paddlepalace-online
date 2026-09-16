@@ -19,7 +19,6 @@ import { Route as RapidEarnRouteImport } from './routes/rapid-earn'
 import { Route as RapidpadelProductsRouteImport } from './routes/rapidpadel-products'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as RapidEarnIndexRouteImport } from './routes/rapid-earn.index'
-import { Route as RapidEarnBookingsRouteImport } from './routes/rapid-earn.bookings'
 import { Route as RapidEarnCreateProfileRouteImport } from './routes/rapid-earn.create-profile'
 import { Route as RapidEarnPlayersIndexRouteImport } from './routes/rapid-earn.players.index'
 import { Route as RapidEarnPlayersPlayerIdRouteImport } from './routes/rapid-earn.players.$playerId'
@@ -74,11 +73,6 @@ const RapidEarnIndexRoute = RapidEarnIndexRouteImport.update({
   path: '/',
   getParentRoute: () => RapidEarnRoute,
 } as any)
-const RapidEarnBookingsRoute = RapidEarnBookingsRouteImport.update({
-  id: '/bookings',
-  path: '/bookings',
-  getParentRoute: () => RapidEarnRoute,
-} as any)
 const RapidEarnCreateProfileRoute = RapidEarnCreateProfileRouteImport.update({
   id: '/create-profile',
   path: '/create-profile',
@@ -106,7 +100,6 @@ export interface FileRoutesByFullPath {
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
-  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
@@ -121,7 +114,6 @@ export interface FileRoutesByTo {
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
-  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
@@ -138,7 +130,6 @@ export interface FileRoutesById {
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/product/$handle': typeof ProductHandleRoute
-  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
@@ -156,7 +147,6 @@ export interface FileRouteTypes {
     | '/rapid-earn'
     | '/rapidpadel-products'
     | '/product/$handle'
-    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/'
     | '/rapid-earn/players/$playerId'
@@ -171,7 +161,6 @@ export interface FileRouteTypes {
     | '/rapid-dropped'
     | '/rapidpadel-products'
     | '/product/$handle'
-    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn'
     | '/rapid-earn/players/$playerId'
@@ -187,7 +176,6 @@ export interface FileRouteTypes {
     | '/rapid-earn'
     | '/rapidpadel-products'
     | '/product/$handle'
-    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/'
     | '/rapid-earn/players/$playerId'
@@ -278,13 +266,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapidEarnIndexRouteImport
       parentRoute: typeof RapidEarnRoute
     }
-    '/rapid-earn/bookings': {
-      id: '/rapid-earn/bookings'
-      path: '/bookings'
-      fullPath: '/rapid-earn/bookings'
-      preLoaderRoute: typeof RapidEarnBookingsRouteImport
-      parentRoute: typeof RapidEarnRoute
-    }
     '/rapid-earn/create-profile': {
       id: '/rapid-earn/create-profile'
       path: '/create-profile'
@@ -310,7 +291,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface RapidEarnRouteChildren {
-  RapidEarnBookingsRoute: typeof RapidEarnBookingsRoute
   RapidEarnCreateProfileRoute: typeof RapidEarnCreateProfileRoute
   RapidEarnIndexRoute: typeof RapidEarnIndexRoute
   RapidEarnPlayersPlayerIdRoute: typeof RapidEarnPlayersPlayerIdRoute
@@ -318,7 +298,6 @@ interface RapidEarnRouteChildren {
 }
 
 const RapidEarnRouteChildren: RapidEarnRouteChildren = {
-  RapidEarnBookingsRoute: RapidEarnBookingsRoute,
   RapidEarnCreateProfileRoute: RapidEarnCreateProfileRoute,
   RapidEarnIndexRoute: RapidEarnIndexRoute,
   RapidEarnPlayersPlayerIdRoute: RapidEarnPlayersPlayerIdRoute,

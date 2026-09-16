@@ -6,8 +6,7 @@ export type OwnCategory =
   | "rackets"
   | "bags"
   | "grips"
-  | "balls"
-  | "care"
+  | "protection"
   | "performance"
   | "accessories"
   | "apparel";
@@ -15,12 +14,11 @@ export type OwnCategory =
 export const OWN_CATEGORIES: { id: OwnCategory; label: string }[] = [
   { id: "rackets", label: "Rackets" },
   { id: "bags", label: "Bags" },
-  { id: "grips", label: "Grips" },
-  { id: "balls", label: "Balls" },
-  { id: "care", label: "Cleaning & Care" },
+  { id: "grips", label: "Grips & Overgrips" },
+  { id: "protection", label: "Protection" },
+  { id: "performance", label: "Performance" },
   { id: "accessories", label: "Accessories" },
   { id: "apparel", label: "Apparel" },
-  { id: "performance", label: "Performance Gear" },
 ];
 
 export function categorizeOwn(p: ShopifyProduct): OwnCategory {
@@ -28,9 +26,8 @@ export function categorizeOwn(p: ShopifyProduct): OwnCategory {
   if (/(racket|racquet|paddle|padel bat)/.test(t)) return "rackets";
   if (/(bag|backpack|holdall|case)/.test(t)) return "bags";
   if (/(grip|overgrip)/.test(t)) return "grips";
-  if (/(ball|ball tube)/.test(t)) return "balls";
-  if (/(clean|care|wipe|protector|protection|guard|tape|repair)/.test(t)) return "care";
-  if (/(training|trainer|machine|net|performance|fitness|recovery)/.test(t)) return "performance";
+  if (/(protector|protection|guard|tape|sleeve)/.test(t)) return "protection";
+  if (/(ball|training|trainer|machine|net|performance|fitness)/.test(t)) return "performance";
   if (/(shirt|tee|t-shirt|short|hoodie|cap|sock|jacket|apparel|clothing|kit)/.test(t))
     return "apparel";
   return "accessories";

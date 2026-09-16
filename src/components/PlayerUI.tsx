@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BadgeCheck, MapPin, Star, CalendarDays, ArrowRight, Trophy } from "lucide-react";
+import { BadgeCheck, MapPin, Star, CalendarDays, ArrowRight } from "lucide-react";
 import {
-  experienceLevel,
-  marketplaceRating,
+  averageRating,
   initialsOf,
   photoSignedUrl,
   slotLabel,
@@ -67,7 +66,7 @@ export function RatingBadge({ rating, count }: { rating: number | null; count?: 
 export function ApprovedBadge() {
   return (
     <span className="text-eyebrow inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-accent-foreground">
-      <BadgeCheck className="h-3.5 w-3.5" /> Verified player
+      <BadgeCheck className="h-3.5 w-3.5" /> Approved
     </span>
   );
 }
@@ -94,9 +93,8 @@ export function availabilitySummary(player: PlayerRecord) {
 }
 
 export function PlayerCard({ player }: { player: PlayerRecord }) {
-  const rating = marketplaceRating(player);
-  const courts = player.player_courts?.map((item) => item.courts?.name).filter(Boolean) as string[];
-  const areas = player.player_areas?.map((a) => a.areas?.name).filter(Boolean) as string[];
+  const rating = averageRating(player);
+  const areas = player.player_areas.map((a) => a.areas?.name).filter(Boolean) as string[];
   const availability = availabilitySummary(player);
 
   return (
@@ -109,7 +107,7 @@ export function PlayerCard({ player }: { player: PlayerRecord }) {
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <RatingBadge rating={rating} count={player.reviews?.length} />
-            {player.verification_status === "verified" ? <ApprovedBadge /> : null}
+            <ApprovedBadge />
           </div>
         </div>
       </div>
@@ -118,15 +116,12 @@ export function PlayerCard({ player }: { player: PlayerRecord }) {
         <div className="flex items-start gap-2 text-muted-foreground">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
           <span>
-            {[player.cities?.name, player.provinces?.name].filter(Boolean).join(", ") || "South Africa"}
-            {courts.length ? ` · ${courts.slice(0, 2).join(", ")}` : areas.length ? ` · ${areas.slice(0, 2).join(", ")}` : ""}
+            {player.provinces?.name ?? "South Africa"}
+            {areas.length ? ` · ${areas.slice(0, 3).join(", ")}` : ""}
           </span>
         </div>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Star className="h-4 w-4 text-accent" /> {player.skill_level} · {player.playing_style}
-        </div>
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Trophy className="h-4 w-4 text-accent" /> {experienceLevel(player.games_completed)} · {player.games_completed} completed
         </div>
         <div className="flex items-start gap-2 text-muted-foreground">
           <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -136,7 +131,7 @@ export function PlayerCard({ player }: { player: PlayerRecord }) {
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <div>
-          <p className="font-display text-2xl font-extrabold leading-none">From R{player.starting_offer ?? player.rate}</p>
+          <p className="font-display text-2xl font-extrabold leading-none">R{player.rate}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             per game · {player.reviews?.length ?? 0} review
             {player.reviews?.length === 1 ? "" : "s"}
@@ -147,7 +142,7 @@ export function PlayerCard({ player }: { player: PlayerRecord }) {
           params={{ playerId: player.id }}
           className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground transition-transform group-hover:translate-x-0.5"
         >
-          View & offer
+          View profile
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

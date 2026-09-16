@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
-import heroRackets from "@/assets/hero-racket-approved.jpg";
+import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
 
 import { Button } from "@/components/ui/button";
@@ -40,8 +40,8 @@ function Index() {
         <div className="pointer-events-none absolute inset-0 -z-10">
           <img
             src={heroRackets}
-            alt="Approved Rapid Padel carbon fibre racket with branded wrist strap"
-            className="rp-hero-drift absolute inset-y-0 right-0 h-full w-full object-cover object-center"
+            alt="Rapid Padel carbon fibre rackets floating above a glowing green world map"
+            className="rp-hero-drift absolute inset-y-0 right-0 h-full w-full object-contain object-right lg:w-[62%]"
           />
           <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-background via-background to-transparent lg:w-[46%]" />
           <div className="absolute inset-0 bg-background/45 lg:hidden" />
@@ -117,21 +117,34 @@ function Index() {
       </section>
 
 
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-px bg-border px-5 py-16 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { icon: Award, title: "Rapid quality", copy: "Designed and tested by players." },
-            { icon: ShieldCheck, title: "Quality guaranteed", copy: "Performance you can trust." },
-            { icon: Globe, title: "Global dropshipping", copy: "Tracked gear from trusted suppliers." },
-            { icon: Truck, title: "Fast shipping", copy: "Clear delivery updates, worldwide." },
-            { icon: Lock, title: "Secure payments", copy: "Protected checkout on every order." },
-            { icon: Headphones, title: "Player support", copy: "Helpful support when you need it." },
-          ].map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="flex min-h-36 gap-4 bg-card p-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent"><Icon className="h-5 w-5" /></span>
-              <div><h3 className="font-display text-lg font-extrabold uppercase">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{copy}</p></div>
+      <section className="relative overflow-hidden border-b border-border bg-card">
+        <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-accent/20 bg-accent/5 blur-[2px]" />
+        <div className="pointer-events-none absolute -right-24 top-1/2 h-[20rem] w-[20rem] -translate-y-1/2 rounded-full border border-accent/30" />
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 md:py-24">
+          <div className="flex gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
+              <Award className="h-6 w-6" />
+            </span>
+            <div>
+              <h3 className="font-display text-2xl font-extrabold uppercase">Rapid quality</h3>
+              <p className="mt-2 max-w-md text-sm text-muted-foreground md:text-base">
+                Every Rapid Padel racket and piece of court gear is built and tested by players, for
+                players — carbon faces, honest specs and performance you can feel from the first serve.
+              </p>
             </div>
-          ))}
+          </div>
+          <div className="flex gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
+              <Globe className="h-6 w-6" />
+            </span>
+            <div>
+              <h3 className="font-display text-2xl font-extrabold uppercase">Global dropshipping</h3>
+              <p className="mt-2 max-w-md text-sm text-muted-foreground md:text-base">
+                Our worldwide supply network ships the best padel products straight to your door —
+                fast, tracked and reliable, wherever your home court is.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -164,6 +177,27 @@ function Index() {
           <Button variant="outline" size="lg" className="mt-8 rounded-none" asChild>
             <Link to="/about">Learn more</Link>
           </Button>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: ShieldCheck, title: "Quality guaranteed", copy: "Performance you can trust." },
+            { icon: Truck, title: "Fast shipping", copy: "Worldwide delivery." },
+            { icon: Lock, title: "Secure payments", copy: "Safe & encrypted checkout." },
+            { icon: Headphones, title: "Player support", copy: "We're here for you." },
+          ].map(({ icon: Icon, title, copy }) => (
+            <div key={title} className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
+                <Icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-eyebrow">{title}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{copy}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

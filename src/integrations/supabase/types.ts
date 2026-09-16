@@ -43,8 +43,6 @@ export type Database = {
       bookings: {
         Row: {
           area_id: string | null
-          completed_at: string | null
-          court_id: string | null
           created_at: string
           customer_id: string
           hour: number
@@ -52,16 +50,12 @@ export type Database = {
           message: string | null
           play_date: string
           player_id: string
-          proposed_rate: number
           rate: number
-          responded_at: string | null
           status: Database["public"]["Enums"]["booking_status"]
           updated_at: string
         }
         Insert: {
           area_id?: string | null
-          completed_at?: string | null
-          court_id?: string | null
           created_at?: string
           customer_id: string
           hour: number
@@ -69,16 +63,12 @@ export type Database = {
           message?: string | null
           play_date: string
           player_id: string
-          proposed_rate: number
           rate: number
-          responded_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           updated_at?: string
         }
         Update: {
           area_id?: string | null
-          completed_at?: string | null
-          court_id?: string | null
           created_at?: string
           customer_id?: string
           hour?: number
@@ -86,9 +76,7 @@ export type Database = {
           message?: string | null
           play_date?: string
           player_id?: string
-          proposed_rate?: number
           rate?: number
-          responded_at?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           updated_at?: string
         }
@@ -101,91 +89,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "bookings_court_id_fkey"
-            columns: ["court_id"]
-            isOneToOne: false
-            referencedRelation: "courts"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "bookings_player_id_fkey"
             columns: ["player_id"]
             isOneToOne: false
             referencedRelation: "players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      cities: {
-        Row: {
-          id: string
-          name: string
-          province_id: string
-          sort_order: number
-        }
-        Insert: {
-          id?: string
-          name: string
-          province_id: string
-          sort_order?: number
-        }
-        Update: {
-          id?: string
-          name?: string
-          province_id?: string
-          sort_order?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cities_province_id_fkey"
-            columns: ["province_id"]
-            isOneToOne: false
-            referencedRelation: "provinces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      courts: {
-        Row: {
-          address: string | null
-          city_id: string
-          id: string
-          is_active: boolean
-          name: string
-          province_id: string
-          sort_order: number
-        }
-        Insert: {
-          address?: string | null
-          city_id: string
-          id?: string
-          is_active?: boolean
-          name: string
-          province_id: string
-          sort_order?: number
-        }
-        Update: {
-          address?: string | null
-          city_id?: string
-          id?: string
-          is_active?: boolean
-          name?: string
-          province_id?: string
-          sort_order?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "courts_city_id_fkey"
-            columns: ["city_id"]
-            isOneToOne: false
-            referencedRelation: "cities"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "courts_province_id_fkey"
-            columns: ["province_id"]
-            isOneToOne: false
-            referencedRelation: "provinces"
             referencedColumns: ["id"]
           },
         ]
@@ -347,191 +254,59 @@ export type Database = {
           },
         ]
       }
-      player_courts: {
-        Row: {
-          court_id: string
-          player_id: string
-        }
-        Insert: {
-          court_id: string
-          player_id: string
-        }
-        Update: {
-          court_id?: string
-          player_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "player_courts_court_id_fkey"
-            columns: ["court_id"]
-            isOneToOne: false
-            referencedRelation: "courts"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "player_courts_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: false
-            referencedRelation: "players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      player_verifications: {
-        Row: {
-          consent_at: string
-          created_at: string
-          email_status: Database["public"]["Enums"]["verification_status"]
-          id: string
-          id_number_hash: string
-          id_number_last4: string
-          id_status: Database["public"]["Enums"]["verification_status"]
-          mobile_status: Database["public"]["Enums"]["verification_status"]
-          photo_status: Database["public"]["Enums"]["verification_status"]
-          player_id: string
-          review_note: string | null
-          reviewed_by: string | null
-          updated_at: string
-          user_id: string
-          verified_at: string | null
-        }
-        Insert: {
-          consent_at?: string
-          created_at?: string
-          email_status?: Database["public"]["Enums"]["verification_status"]
-          id?: string
-          id_number_hash: string
-          id_number_last4: string
-          id_status?: Database["public"]["Enums"]["verification_status"]
-          mobile_status?: Database["public"]["Enums"]["verification_status"]
-          photo_status?: Database["public"]["Enums"]["verification_status"]
-          player_id: string
-          review_note?: string | null
-          reviewed_by?: string | null
-          updated_at?: string
-          user_id: string
-          verified_at?: string | null
-        }
-        Update: {
-          consent_at?: string
-          created_at?: string
-          email_status?: Database["public"]["Enums"]["verification_status"]
-          id?: string
-          id_number_hash?: string
-          id_number_last4?: string
-          id_status?: Database["public"]["Enums"]["verification_status"]
-          mobile_status?: Database["public"]["Enums"]["verification_status"]
-          photo_status?: Database["public"]["Enums"]["verification_status"]
-          player_id?: string
-          review_note?: string | null
-          reviewed_by?: string | null
-          updated_at?: string
-          user_id?: string
-          verified_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "player_verifications_player_id_fkey"
-            columns: ["player_id"]
-            isOneToOne: true
-            referencedRelation: "players"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       players: {
         Row: {
           admin_note: string | null
           bio: string | null
-          city_id: string | null
-          contact_email: string | null
           created_at: string
-          date_of_birth: string | null
-          experience_years: number
-          first_name: string | null
           full_name: string
           games_completed: number
-          games_played: number
           id: string
-          mobile_number: string | null
           photo_url: string | null
           playing_style: Database["public"]["Enums"]["playing_style"]
-          preferred_position: Database["public"]["Enums"]["preferred_position"]
           province_id: string | null
           rate: number
           skill_level: Database["public"]["Enums"]["skill_level"]
-          starting_offer: number
           status: Database["public"]["Enums"]["player_status"]
           submitted_at: string | null
-          surname: string | null
           updated_at: string
           user_id: string
-          verification_status: Database["public"]["Enums"]["verification_status"]
         }
         Insert: {
           admin_note?: string | null
           bio?: string | null
-          city_id?: string | null
-          contact_email?: string | null
           created_at?: string
-          date_of_birth?: string | null
-          experience_years?: number
-          first_name?: string | null
           full_name: string
           games_completed?: number
-          games_played?: number
           id?: string
-          mobile_number?: string | null
           photo_url?: string | null
           playing_style?: Database["public"]["Enums"]["playing_style"]
-          preferred_position?: Database["public"]["Enums"]["preferred_position"]
           province_id?: string | null
           rate?: number
           skill_level?: Database["public"]["Enums"]["skill_level"]
-          starting_offer?: number
           status?: Database["public"]["Enums"]["player_status"]
           submitted_at?: string | null
-          surname?: string | null
           updated_at?: string
           user_id: string
-          verification_status?: Database["public"]["Enums"]["verification_status"]
         }
         Update: {
           admin_note?: string | null
           bio?: string | null
-          city_id?: string | null
-          contact_email?: string | null
           created_at?: string
-          date_of_birth?: string | null
-          experience_years?: number
-          first_name?: string | null
           full_name?: string
           games_completed?: number
-          games_played?: number
           id?: string
-          mobile_number?: string | null
           photo_url?: string | null
           playing_style?: Database["public"]["Enums"]["playing_style"]
-          preferred_position?: Database["public"]["Enums"]["preferred_position"]
           province_id?: string | null
           rate?: number
           skill_level?: Database["public"]["Enums"]["skill_level"]
-          starting_offer?: number
           status?: Database["public"]["Enums"]["player_status"]
           submitted_at?: string | null
-          surname?: string | null
           updated_at?: string
           user_id?: string
-          verification_status?: Database["public"]["Enums"]["verification_status"]
         }
         Relationships: [
-          {
-            foreignKeyName: "players_city_id_fkey"
-            columns: ["city_id"]
-            isOneToOne: false
-            referencedRelation: "cities"
-            referencedColumns: ["id"]
-          },
           {
             foreignKeyName: "players_province_id_fkey"
             columns: ["province_id"]
@@ -664,23 +439,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      player_experience_level: {
-        Args: { _games_completed: number }
-        Returns: string
-      }
-      player_marketplace_rating: {
-        Args: { _player_id: string }
-        Returns: number
-      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
-      booking_status:
-        | "pending"
-        | "confirmed"
-        | "completed"
-        | "cancelled"
-        | "declined"
+      booking_status: "pending" | "confirmed" | "completed" | "cancelled"
       player_status:
         | "draft"
         | "submitted"
@@ -693,9 +455,7 @@ export type Database = {
         | "Tactical"
         | "Aggressive"
         | "All-Rounder"
-      preferred_position: "Left" | "Right" | "Either"
       skill_level: "Beginner" | "Intermediate" | "Advanced"
-      verification_status: "unverified" | "pending" | "verified" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -824,13 +584,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
-      booking_status: [
-        "pending",
-        "confirmed",
-        "completed",
-        "cancelled",
-        "declined",
-      ],
+      booking_status: ["pending", "confirmed", "completed", "cancelled"],
       player_status: [
         "draft",
         "submitted",
@@ -845,9 +599,7 @@ export const Constants = {
         "Aggressive",
         "All-Rounder",
       ],
-      preferred_position: ["Left", "Right", "Either"],
       skill_level: ["Beginner", "Intermediate", "Advanced"],
-      verification_status: ["unverified", "pending", "verified", "rejected"],
     },
   },
 } as const
