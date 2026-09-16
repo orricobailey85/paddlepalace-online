@@ -9,3 +9,4 @@
 - [ ] Upgrade Browse Players, profiles, and offer workflow
 - [ ] Add incoming booking decisions for players
 - [ ] Verify desktop/mobile journeys and resolve errors
+- [ ] Restore Rapid Earn to its previous version (blocked: use project History/revert; do not hand-code an undo)
