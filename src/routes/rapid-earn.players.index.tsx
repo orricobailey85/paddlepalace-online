@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Filter, Search, SlidersHorizontal } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { Field, inputClass, PlayPageShell, PlayerCard, PlayerGridSkeleton } from "@/components/PlayerUI";
+import { Field, inputClass, PlayPageShell } from "@/components/PlayUI";
+import { PlayerCard } from "@/components/PlayerUI";
 import { Button } from "@/components/ui/button";
 import {
-  DAYS, HOURS, PLAYING_STYLES, SKILL_LEVELS, fetchCities, fetchCourts, fetchPlayers, fetchProvinces,
+  DAYS, HOURS, PLAYING_STYLES, SKILL_LEVELS, fetchCities, fetchCourts, fetchApprovedPlayers, fetchProvinces,
   marketplaceRating, type City, type Court, type PlayerRecord, type Province,
 } from "@/lib/marketplace";
 
