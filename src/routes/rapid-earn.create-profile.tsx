@@ -3,7 +3,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Camera, Check, ChevronRight, Clock3, MapPin, ShieldCheck, UserRound } from "lucide-react";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Button } from "@/components/ui/button";
 import { Field, inputClass, PlayPageShell } from "@/components/PlayUI";
 import { supabase } from "@/integrations/supabase/client";
@@ -96,7 +95,7 @@ function CreateProfilePage() {
 
   const availableCities = cities.filter((city) => city.province_id === form.provinceId);
   const availableCourts = courts.filter((court) => court.city_id === form.cityId);
-  const groupedSlots = useMemo(() => DAYS.map((day, weekday) => ({ day, weekday, slots: slots.filter((s) => s.weekday === weekday) })), [slots]);
+  const groupedSlots = useMemo(() => DAYS.map(({ label, weekday }) => ({ day: label, weekday, slots: slots.filter((s) => s.weekday === weekday) })), [slots]);
 
   function patch<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -104,8 +103,8 @@ function CreateProfilePage() {
 
   function choosePhoto(file?: File) {
     if (!file) return;
-    if (!file.type.startsWith("image/")) return toast.error("Choose an image file.");
-    if (file.size > 5 * 1024 * 1024) return toast.error("Profile pictures must be under 5 MB.");
+    if (!file.type.startsWith("image/")) { toast.error("Choose an image file."); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error("Profile pictures must be under 5 MB."); return; }
     if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview);
     setPhotoFile(file); setPhotoPreview(URL.createObjectURL(file));
   }
@@ -173,9 +172,8 @@ function CreateProfilePage() {
 
   if (loading) return <div className="min-h-screen bg-background" />;
 
-  return <div className="min-h-screen bg-background">
-    <SiteHeader />
-    <PlayPageShell eyebrow="Rapid Earn" title="Create your player profile" description="One verified profile connects your game, courts, availability and earning offers.">
+  return <>
+    <PlayPageShell eyebrow="Rapid Earn" title="Create your player profile" intro="One verified profile connects your game, courts, availability and earning offers.">
       <div className="mb-8 grid grid-cols-4 gap-px bg-border">
         {STEPS.map(({ label, icon: Icon }, index) => <button key={label} type="button" onClick={() => index < step && setStep(index)} className={`min-h-20 bg-card p-3 text-center ${index === step ? "text-accent" : index < step ? "text-foreground" : "text-muted-foreground"}`}>
           <Icon className="mx-auto mb-2 h-5 w-5" /><span className="hidden text-eyebrow sm:inline">0{index + 1} · {label}</span><span className="text-eyebrow sm:hidden">0{index + 1}</span>
@@ -228,6 +226,5 @@ function CreateProfilePage() {
         </div>
       </div>
     </PlayPageShell>
-    <SiteFooter />
-  </div>;
+  </>;
 }

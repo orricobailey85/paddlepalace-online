@@ -140,6 +140,7 @@ function PlayerProfilePage() {
         play_date: date,
         hour: Number(hour),
         rate: player.rate,
+        proposed_rate: player.rate,
         message: message.trim() || null,
       });
       if (error) throw error;
