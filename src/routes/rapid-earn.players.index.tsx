@@ -30,7 +30,7 @@ function PlayersPage() {
   const [mobileFilters, setMobileFilters] = useState(false);
   const [filters, setFilters] = useState({ search: "", province: "", city: "", court: "", skill: "", style: "", weekday: "", hour: "", maxPrice: "500", minRating: "", minGames: "" });
 
-  useEffect(() => { Promise.all([fetchPlayers(), fetchProvinces(), fetchCities(), fetchCourts()]).then(([p, pr, c, co]) => { setPlayers(p); setProvinces(pr); setCities(c); setCourts(co); }).finally(() => setLoading(false)); }, []);
+  useEffect(() => { Promise.all([fetchApprovedPlayers(), fetchProvinces(), fetchCities(), fetchCourts()]).then(([p, pr, c, co]) => { setPlayers(p); setProvinces(pr); setCities(c); setCourts(co); }).finally(() => setLoading(false)); }, []);
   const visibleCities = cities.filter((city) => !filters.province || city.province_id === filters.province);
   const visibleCourts = courts.filter((court) => !filters.city || court.city_id === filters.city);
   const filtered = useMemo(() => players.filter((player) => {
