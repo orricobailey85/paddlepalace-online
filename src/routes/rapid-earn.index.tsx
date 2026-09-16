@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Banknote, CircleCheck, Search, Trophy, UserRound } from "lucide-react";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Button } from "@/components/ui/button";
 import { PlayPageShell } from "@/components/PlayUI";
 
@@ -26,9 +25,8 @@ const STEPS = [
 ];
 
 function RapidEarnPage() {
-  return <div className="min-h-screen bg-background">
-    <SiteHeader />
-    <PlayPageShell eyebrow="Rapid Earn" title="Get booked. Get paid." description="Create your Rapid Padel Player Profile, set your availability and let other players book you to play. Turn your game into an opportunity to earn.">
+  return <>
+    <PlayPageShell eyebrow="Rapid Earn" title="Get booked. Get paid." intro="Create your Rapid Padel Player Profile, set your availability and let other players book you to play. Turn your game into an opportunity to earn.">
       <div className="grid gap-3 sm:grid-cols-3">
         <Button asChild size="lg"><Link to="/rapid-earn/create-profile">Become a Rapid Player <ArrowRight className="h-4 w-4" /></Link></Button>
         <Button asChild size="lg" variant="outline"><Link to="/rapid-earn/players">Browse players</Link></Button>
@@ -52,6 +50,5 @@ function RapidEarnPage() {
         <Button asChild className="mt-6 md:mt-0"><Link to="/rapid-earn/players">Meet the Rapid Players</Link></Button>
       </section>
     </PlayPageShell>
-    <SiteFooter />
-  </div>;
+  </>;
 }
