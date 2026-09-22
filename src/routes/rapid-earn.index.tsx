@@ -159,25 +159,8 @@ function EarnPage() {
 
       {/* PROFILE PREVIEW */}
       <section className="border-y border-border bg-card/40">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <span className="text-eyebrow text-accent">Create your player profile</span>
-            <h2 className="mt-3 text-3xl uppercase leading-[0.95] md:text-5xl">
-              Your <span className="text-accent">profile</span>
-            </h2>
-            <p className="mt-5 max-w-md text-sm text-muted-foreground md:text-base">
-              Photo, Rapid ID, location, level, Rapid Rating, playing style, availability, booking
-              price, games played, wins, reviews and verification status — everything a player needs
-              to choose you with confidence.
-            </p>
-            <Link
-              to="/rapid-earn/create-profile"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
-            >
-              Create your player profile
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+        <div className="mx-auto max-w-7xl px-5 py-16 md:py-20">
+
 
           {featured ? (
             <article className="rounded-3xl border border-accent/30 bg-background p-7 shadow-glow">
