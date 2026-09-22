@@ -163,7 +163,7 @@ function EarnPage() {
           <div>
             <span className="text-eyebrow text-accent">Create your player profile</span>
             <h2 className="mt-3 text-3xl uppercase leading-[0.95] md:text-5xl">
-              Your profile is your <span className="text-accent">shopfront</span>
+              Your <span className="text-accent">profile</span>
             </h2>
             <p className="mt-5 max-w-md text-sm text-muted-foreground md:text-base">
               Photo, Rapid ID, location, level, Rapid Rating, playing style, availability, booking
