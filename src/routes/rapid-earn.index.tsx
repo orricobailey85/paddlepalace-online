@@ -228,24 +228,7 @@ function EarnPage() {
                 </Link>
               </div>
             </article>
-          ) : (
-            <article className="rounded-3xl border border-dashed border-accent/30 bg-background p-7">
-              <p className="text-eyebrow text-accent">Rapid Earner Profile</p>
-              <p className="mt-5 font-display text-2xl font-extrabold uppercase leading-tight">
-                Be the first approved Rapid Player.
-              </p>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Create your profile, submit it for review and your card could be featured here.
-              </p>
-              <Link
-                to="/rapid-earn/create-profile"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground"
-              >
-                Start your profile
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-          )}
+          ) : null}
         </div>
       </section>
 
