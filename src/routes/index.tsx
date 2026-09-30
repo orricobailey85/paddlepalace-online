@@ -128,6 +128,7 @@ function Index() {
         </div>
       </section>
 
+      <HomeValueStrip />
 
       <section className="relative overflow-hidden border-b border-border bg-card">
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-accent/20 bg-accent/5 blur-[2px]" />
@@ -193,16 +194,16 @@ function Index() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-6 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: ShieldCheck, title: "Quality guaranteed", copy: "Performance you can trust." },
-            { icon: Truck, title: "Fast shipping", copy: "Worldwide delivery." },
-            { icon: Lock, title: "Secure payments", copy: "Safe & encrypted checkout." },
+            { icon: ShieldCheck, title: "Performance-focused gear", copy: "Built and tested by players." },
+            { icon: Truck, title: "Worldwide delivery", copy: "Fast, reliable shipping." },
+            { icon: Lock, title: "Secure checkout", copy: "Safe & encrypted payments." },
             { icon: Headphones, title: "Player support", copy: "We're here for you." },
           ].map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
-                <Icon className="h-5 w-5" />
+            <div key={title} className="group flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent transition-colors duration-300 group-hover:border-accent">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <p className="text-eyebrow">{title}</p>
