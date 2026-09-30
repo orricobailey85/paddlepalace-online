@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+# Architecture rules
+
+- Store commerce (products, cart, checkout, orders) stays in Shopify; never mirror catalog/orders into the database — one source of truth.
+- Rapid Earn (players, bookings, reviews, wallet ledger, notifications, reports, audit) lives in Lovable Cloud; booking side effects (notifications, ledger, audit) run in DB triggers so they can't be skipped by clients.
+- Wallet balances derive from `wallet_ledger` rows only; payouts stay "not set up" until a payment provider is configured.
