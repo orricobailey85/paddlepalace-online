@@ -21,6 +21,7 @@ const ACCOUNT_LINKS = [
   { label: "My bookings", to: "/rapid-earn/bookings" },
   { label: "Wallet", to: "/rapid-earn/wallet" },
   { label: "Notifications", to: "/notifications" },
+  { label: "My orders", to: "/account/orders" },
 ] as const;
 
 const LEGAL_LINKS = [

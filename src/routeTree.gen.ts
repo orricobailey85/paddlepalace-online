@@ -24,11 +24,13 @@ import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AccountOrdersRouteImport } from './routes/account.orders'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as RapidEarnIndexRouteImport } from './routes/rapid-earn.index'
 import { Route as RapidEarnBookingsRouteImport } from './routes/rapid-earn.bookings'
 import { Route as RapidEarnCreateProfileRouteImport } from './routes/rapid-earn.create-profile'
 import { Route as RapidEarnWalletRouteImport } from './routes/rapid-earn.wallet'
+import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
 import { Route as RapidEarnPlayersIndexRouteImport } from './routes/rapid-earn.players.index'
 import { Route as RapidEarnPlayersPlayerIdRouteImport } from './routes/rapid-earn.players.$playerId'
 
@@ -107,6 +109,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountOrdersRoute = AccountOrdersRouteImport.update({
+  id: '/account/orders',
+  path: '/account/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
   id: '/product/$handle',
   path: '/product/$handle',
@@ -131,6 +138,11 @@ const RapidEarnWalletRoute = RapidEarnWalletRouteImport.update({
   id: '/wallet',
   path: '/wallet',
   getParentRoute: () => RapidEarnRoute,
+} as any)
+const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
+  id: '/api/public/stripe-webhook',
+  path: '/api/public/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const RapidEarnPlayersIndexRoute = RapidEarnPlayersIndexRouteImport.update({
   id: '/players/',
@@ -160,11 +172,13 @@ export interface FileRoutesByFullPath {
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/account/orders': typeof AccountOrdersRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players/': typeof RapidEarnPlayersIndexRoute
 }
@@ -183,11 +197,13 @@ export interface FileRoutesByTo {
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/account/orders': typeof AccountOrdersRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn': typeof RapidEarnIndexRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players': typeof RapidEarnPlayersIndexRoute
 }
@@ -208,11 +224,13 @@ export interface FileRoutesById {
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/account/orders': typeof AccountOrdersRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players/': typeof RapidEarnPlayersIndexRoute
 }
@@ -234,11 +252,13 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/sitemap.xml'
     | '/terms'
+    | '/account/orders'
     | '/product/$handle'
     | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/wallet'
     | '/rapid-earn/'
+    | '/api/public/stripe-webhook'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players/'
   fileRoutesByTo: FileRoutesByTo
@@ -257,11 +277,13 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/sitemap.xml'
     | '/terms'
+    | '/account/orders'
     | '/product/$handle'
     | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/wallet'
     | '/rapid-earn'
+    | '/api/public/stripe-webhook'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players'
   id:
@@ -281,11 +303,13 @@ export interface FileRouteTypes {
     | '/shipping'
     | '/sitemap.xml'
     | '/terms'
+    | '/account/orders'
     | '/product/$handle'
     | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/wallet'
     | '/rapid-earn/'
+    | '/api/public/stripe-webhook'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players/'
   fileRoutesById: FileRoutesById
@@ -306,7 +330,9 @@ export interface RootRouteChildren {
   ShippingRoute: typeof ShippingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  AccountOrdersRoute: typeof AccountOrdersRoute
   ProductHandleRoute: typeof ProductHandleRoute
+  ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -416,6 +442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/orders': {
+      id: '/account/orders'
+      path: '/account/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof AccountOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$handle': {
       id: '/product/$handle'
       path: '/product/$handle'
@@ -450,6 +483,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/rapid-earn/wallet'
       preLoaderRoute: typeof RapidEarnWalletRouteImport
       parentRoute: typeof RapidEarnRoute
+    }
+    '/api/public/stripe-webhook': {
+      id: '/api/public/stripe-webhook'
+      path: '/api/public/stripe-webhook'
+      fullPath: '/api/public/stripe-webhook'
+      preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/rapid-earn/players/': {
       id: '/rapid-earn/players/'
@@ -506,7 +546,9 @@ const rootRouteChildren: RootRouteChildren = {
   ShippingRoute: ShippingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  AccountOrdersRoute: AccountOrdersRoute,
   ProductHandleRoute: ProductHandleRoute,
+  ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
