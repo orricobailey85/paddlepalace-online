@@ -15,16 +15,20 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MarketplaceSafetyRouteImport } from './routes/marketplace-safety'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RapidDroppedRouteImport } from './routes/rapid-dropped'
 import { Route as RapidEarnRouteImport } from './routes/rapid-earn'
 import { Route as RapidpadelProductsRouteImport } from './routes/rapidpadel-products'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as RapidEarnIndexRouteImport } from './routes/rapid-earn.index'
+import { Route as RapidEarnBookingsRouteImport } from './routes/rapid-earn.bookings'
 import { Route as RapidEarnCreateProfileRouteImport } from './routes/rapid-earn.create-profile'
+import { Route as RapidEarnWalletRouteImport } from './routes/rapid-earn.wallet'
 import { Route as RapidEarnPlayersIndexRouteImport } from './routes/rapid-earn.players.index'
 import { Route as RapidEarnPlayersPlayerIdRouteImport } from './routes/rapid-earn.players.$playerId'
 
@@ -58,6 +62,11 @@ const MarketplaceSafetyRoute = MarketplaceSafetyRouteImport.update({
   path: '/marketplace-safety',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -88,6 +97,11 @@ const ShippingRoute = ShippingRouteImport.update({
   path: '/shipping',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -103,9 +117,19 @@ const RapidEarnIndexRoute = RapidEarnIndexRouteImport.update({
   path: '/',
   getParentRoute: () => RapidEarnRoute,
 } as any)
+const RapidEarnBookingsRoute = RapidEarnBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => RapidEarnRoute,
+} as any)
 const RapidEarnCreateProfileRoute = RapidEarnCreateProfileRouteImport.update({
   id: '/create-profile',
   path: '/create-profile',
+  getParentRoute: () => RapidEarnRoute,
+} as any)
+const RapidEarnWalletRoute = RapidEarnWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
   getParentRoute: () => RapidEarnRoute,
 } as any)
 const RapidEarnPlayersIndexRoute = RapidEarnPlayersIndexRouteImport.update({
@@ -127,15 +151,19 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/notifications': typeof NotificationsRoute
   '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
+  '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players/': typeof RapidEarnPlayersIndexRoute
@@ -147,14 +175,18 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/notifications': typeof NotificationsRoute
   '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
+  '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players': typeof RapidEarnPlayersIndexRoute
@@ -167,15 +199,19 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/notifications': typeof NotificationsRoute
   '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/rapid-earn/bookings': typeof RapidEarnBookingsRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
+  '/rapid-earn/wallet': typeof RapidEarnWalletRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
   '/rapid-earn/players/$playerId': typeof RapidEarnPlayersPlayerIdRoute
   '/rapid-earn/players/': typeof RapidEarnPlayersIndexRoute
@@ -189,15 +225,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/marketplace-safety'
+    | '/notifications'
     | '/privacy'
     | '/rapid-dropped'
     | '/rapid-earn'
     | '/rapidpadel-products'
     | '/returns'
     | '/shipping'
+    | '/sitemap.xml'
     | '/terms'
     | '/product/$handle'
+    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
+    | '/rapid-earn/wallet'
     | '/rapid-earn/'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players/'
@@ -209,14 +249,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/marketplace-safety'
+    | '/notifications'
     | '/privacy'
     | '/rapid-dropped'
     | '/rapidpadel-products'
     | '/returns'
     | '/shipping'
+    | '/sitemap.xml'
     | '/terms'
     | '/product/$handle'
+    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
+    | '/rapid-earn/wallet'
     | '/rapid-earn'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players'
@@ -228,15 +272,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/marketplace-safety'
+    | '/notifications'
     | '/privacy'
     | '/rapid-dropped'
     | '/rapid-earn'
     | '/rapidpadel-products'
     | '/returns'
     | '/shipping'
+    | '/sitemap.xml'
     | '/terms'
     | '/product/$handle'
+    | '/rapid-earn/bookings'
     | '/rapid-earn/create-profile'
+    | '/rapid-earn/wallet'
     | '/rapid-earn/'
     | '/rapid-earn/players/$playerId'
     | '/rapid-earn/players/'
@@ -249,12 +297,14 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   MarketplaceSafetyRoute: typeof MarketplaceSafetyRoute
+  NotificationsRoute: typeof NotificationsRoute
   PrivacyRoute: typeof PrivacyRoute
   RapidDroppedRoute: typeof RapidDroppedRoute
   RapidEarnRoute: typeof RapidEarnRouteWithChildren
   RapidpadelProductsRoute: typeof RapidpadelProductsRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -303,6 +353,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceSafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -345,6 +402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShippingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -366,11 +430,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapidEarnIndexRouteImport
       parentRoute: typeof RapidEarnRoute
     }
+    '/rapid-earn/bookings': {
+      id: '/rapid-earn/bookings'
+      path: '/bookings'
+      fullPath: '/rapid-earn/bookings'
+      preLoaderRoute: typeof RapidEarnBookingsRouteImport
+      parentRoute: typeof RapidEarnRoute
+    }
     '/rapid-earn/create-profile': {
       id: '/rapid-earn/create-profile'
       path: '/create-profile'
       fullPath: '/rapid-earn/create-profile'
       preLoaderRoute: typeof RapidEarnCreateProfileRouteImport
+      parentRoute: typeof RapidEarnRoute
+    }
+    '/rapid-earn/wallet': {
+      id: '/rapid-earn/wallet'
+      path: '/wallet'
+      fullPath: '/rapid-earn/wallet'
+      preLoaderRoute: typeof RapidEarnWalletRouteImport
       parentRoute: typeof RapidEarnRoute
     }
     '/rapid-earn/players/': {
@@ -391,14 +469,18 @@ declare module '@tanstack/react-router' {
 }
 
 interface RapidEarnRouteChildren {
+  RapidEarnBookingsRoute: typeof RapidEarnBookingsRoute
   RapidEarnCreateProfileRoute: typeof RapidEarnCreateProfileRoute
+  RapidEarnWalletRoute: typeof RapidEarnWalletRoute
   RapidEarnIndexRoute: typeof RapidEarnIndexRoute
   RapidEarnPlayersPlayerIdRoute: typeof RapidEarnPlayersPlayerIdRoute
   RapidEarnPlayersIndexRoute: typeof RapidEarnPlayersIndexRoute
 }
 
 const RapidEarnRouteChildren: RapidEarnRouteChildren = {
+  RapidEarnBookingsRoute: RapidEarnBookingsRoute,
   RapidEarnCreateProfileRoute: RapidEarnCreateProfileRoute,
+  RapidEarnWalletRoute: RapidEarnWalletRoute,
   RapidEarnIndexRoute: RapidEarnIndexRoute,
   RapidEarnPlayersPlayerIdRoute: RapidEarnPlayersPlayerIdRoute,
   RapidEarnPlayersIndexRoute: RapidEarnPlayersIndexRoute,
@@ -415,12 +497,14 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   MarketplaceSafetyRoute: MarketplaceSafetyRoute,
+  NotificationsRoute: NotificationsRoute,
   PrivacyRoute: PrivacyRoute,
   RapidDroppedRoute: RapidDroppedRoute,
   RapidEarnRoute: RapidEarnRouteWithChildren,
   RapidpadelProductsRoute: RapidpadelProductsRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   ProductHandleRoute: ProductHandleRoute,
 }

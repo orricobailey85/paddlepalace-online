@@ -15,6 +15,22 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = [...NAV_LINKS, { label: "Contact", to: "/contact" }] as const;
 
+const ACCOUNT_LINKS = [
+  { label: "Find a player", to: "/rapid-earn/players" },
+  { label: "Become a player", to: "/rapid-earn/create-profile" },
+  { label: "My bookings", to: "/rapid-earn/bookings" },
+  { label: "Wallet", to: "/rapid-earn/wallet" },
+  { label: "Notifications", to: "/notifications" },
+] as const;
+
+const LEGAL_LINKS = [
+  { label: "Shipping", to: "/shipping" },
+  { label: "Returns & Refunds", to: "/returns" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
+  { label: "Safety & Conduct", to: "/marketplace-safety" },
+] as const;
+
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -103,17 +119,25 @@ export function SiteFooter() {
             face on and off the court.
           </p>
         </div>
-        <div>
-          <p className="text-eyebrow opacity-60">Explore</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {FOOTER_LINKS.map((item) => (
-              <li key={item.label}>
-                <Link to={item.to} className="opacity-80 transition-opacity hover:opacity-100">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          {[
+            ["Explore", FOOTER_LINKS],
+            ["Rapid Earn", ACCOUNT_LINKS],
+            ["Help", LEGAL_LINKS],
+          ].map(([title, links]) => (
+            <div key={title as string}>
+              <p className="text-eyebrow opacity-60">{title as string}</p>
+              <ul className="mt-4 space-y-2 text-sm">
+                {(links as readonly { label: string; to: string }[]).map((item) => (
+                  <li key={item.label}>
+                    <Link to={item.to as "/"} className="opacity-80 transition-opacity hover:opacity-100">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
       <div className="border-t border-white/10">
