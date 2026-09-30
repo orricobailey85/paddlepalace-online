@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
 
-import { HomeValueStrip } from "@/components/HomeValueStrip";
 import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
 
@@ -125,39 +124,6 @@ function Index() {
           <div className="hidden lg:block" aria-hidden="true" />
 
 
-        </div>
-      </section>
-
-      <HomeValueStrip />
-
-      <section className="relative overflow-hidden border-b border-border bg-card">
-        <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-accent/20 bg-accent/5 blur-[2px]" />
-        <div className="pointer-events-none absolute -right-24 top-1/2 h-[20rem] w-[20rem] -translate-y-1/2 rounded-full border border-accent/30" />
-        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 md:py-24">
-          <div className="flex gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
-              <Award className="h-6 w-6" />
-            </span>
-            <div>
-              <h3 className="font-display text-2xl font-extrabold uppercase">Rapid quality</h3>
-              <p className="mt-2 max-w-md text-sm text-muted-foreground md:text-base">
-                Every Rapid Padel racket and piece of court gear is built and tested by players, for
-                players — carbon faces, honest specs and performance you can feel from the first serve.
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
-              <Globe className="h-6 w-6" />
-            </span>
-            <div>
-              <h3 className="font-display text-2xl font-extrabold uppercase">Global dropshipping</h3>
-              <p className="mt-2 max-w-md text-sm text-muted-foreground md:text-base">
-                Our worldwide supply network ships the best padel products straight to your door —
-                fast, tracked and reliable, wherever your home court is.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
