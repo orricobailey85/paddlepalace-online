@@ -99,7 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Rapid Padel" },
-      { name: "description", content: "Padel rackets and court accessories for every level of play." },
+      {
+        name: "description",
+        content: "Padel rackets and court accessories for every level of play.",
+      },
       { property: "og:title", content: "Rapid Padel" },
       {
         property: "og:description",
@@ -152,5 +155,4 @@ function RootComponent() {
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
-
 }
