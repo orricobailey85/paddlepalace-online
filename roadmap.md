@@ -10,6 +10,7 @@ Store = Shopify (products, cart, checkout, orders). Rapid Earn = Lovable Cloud d
 - [x] Legal pages + working Contact form
 - [x] Sitemap, robots
 - [x] Hide Lovable badge
-- [ ] Shopify customer order history (needs Shopify customer accounts decision)
-- [ ] Online booking payments + payouts (needs payments provider decision)
-- [ ] Blocked: first admin email (needs user)
+- [x] Shopify order history (linked by verified login email)
+- [x] Stripe Connect payout boundary (onboarding, status, webhook)
+- [ ] Blocked: Stripe keys + webhook setup (owner)
+- [x] Admin: orricobailey85@gmail.com

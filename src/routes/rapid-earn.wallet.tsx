@@ -4,6 +4,7 @@ import { PlayPageShell, Panel } from "@/components/PlayUI";
 import { SignInGate } from "@/components/SignInGate";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchMyPlayer, formatRand } from "@/lib/marketplace";
+import { PayoutSetup } from "@/components/PayoutSetup";
 
 export const Route = createFileRoute("/rapid-earn/wallet")({
   head: () => ({
@@ -66,13 +67,7 @@ function Wallet({ userId }: { userId: string }) {
           </div>
         ))}
       </div>
-      <div className="border border-dashed border-accent/50 p-5 text-sm">
-        <p className="font-display font-extrabold uppercase text-accent">Payouts not set up yet</p>
-        <p className="mt-1 text-muted-foreground">
-          Online payouts to your bank account aren't live yet. Earnings from completed games are recorded here as pending.
-          Until payouts launch, customers pay you directly for games.
-        </p>
-      </div>
+      <PayoutSetup />
       <Panel title="History">
         {ledger.isLoading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
