@@ -6,6 +6,7 @@ import courtImage from "@/assets/about-court-green.jpg";
 
 const PILLARS = [
   {
+    index: "01",
     to: "/rapidpadel-products",
     image: ownCard,
     alt: "Rapid Padel branded racket, bag and accessories",
@@ -17,10 +18,11 @@ const PILLARS = [
       </>
     ),
     tagline: "Our gear. Your game.",
-    copy: "Our official RapidPadel collection — rackets, bags, grips, protection, performance gear, accessories and apparel.",
+    copy: "Official rackets, bags and performance gear — designed and tested by players.",
     cta: "Shop RapidPadel Products",
   },
   {
+    index: "02",
     to: "/rapid-dropped",
     image: droppedCard,
     alt: "Curated padel gear selected by Rapid Padel",
@@ -32,10 +34,11 @@ const PILLARS = [
       </>
     ),
     tagline: "You saw it. We dropped it.",
-    copy: "Discover products selected from across the market — gear, performance kit, court essentials, tech, care and gifts.",
+    copy: "Hand-picked gear from across the market, released every week.",
     cta: "Explore Rapid Dropped",
   },
   {
+    index: "03",
     to: "/rapid-earn",
     image: courtImage,
     alt: "Padel players on a floodlit court",
@@ -47,7 +50,7 @@ const PILLARS = [
       </>
     ),
     tagline: "Get booked. Get paid.",
-    copy: "Create your RapidPadel Player Profile, set your availability and let other players book you to play. Turn your game into an opportunity to earn.",
+    copy: "Turn your game into income — set your availability and get booked to play.",
     cta: "Become a Rapid Player",
   },
 ] as const;
@@ -63,27 +66,28 @@ export function BrandSplit() {
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {PILLARS.map((p) => (
           <Link
-            key={p.cta}
+            key={p.index}
             to={p.to}
-            className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden border border-border p-8 text-court-foreground transition-[box-shadow,border-color,transform] duration-500 hover:-translate-y-1 hover:border-accent hover:shadow-glow"
+            className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden border border-border bg-court p-8 text-court-foreground transition-[box-shadow,border-color,transform] duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring hover:-translate-y-1 hover:border-accent hover:shadow-glow"
           >
             <img
               src={p.image}
               alt={p.alt}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              className="absolute inset-0 h-full w-full object-cover opacity-55 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.06] group-hover:opacity-70"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/30" />
             <div className="relative">
-              <h3 className="font-display text-3xl leading-none font-extrabold uppercase md:text-4xl">
+              <span className="text-eyebrow text-accent/80">{p.index}</span>
+              <h3 className="mt-3 font-display text-3xl leading-none font-extrabold uppercase md:text-4xl">
                 {p.title}
               </h3>
               <p className="text-eyebrow mt-3 text-accent">{p.tagline}</p>
-              <p className="mt-3 max-w-xs text-sm opacity-85">{p.copy}</p>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed opacity-90">{p.copy}</p>
             </div>
-            <span className="relative mt-8 inline-flex w-fit items-center gap-2 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground">
+            <span className="relative mt-8 inline-flex w-fit items-center gap-2 bg-accent px-6 py-3 font-display text-xs font-extrabold uppercase tracking-widest text-accent-foreground transition-transform duration-300 group-hover:-translate-y-0.5">
               {p.cta}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </Link>
         ))}
