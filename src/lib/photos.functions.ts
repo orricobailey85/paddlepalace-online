@@ -2,9 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 /**
- * Returns a short-lived signed URL for a player photo.
- * Photos are private in storage: a URL is only issued when the photo belongs
- * to an approved player (public directory) or to the signed-in owner.
+ * Returns a short-lived signed URL for an approved player's photo.
+ * The player-photos bucket is private and storage reads are owner-bound,
+ * so directory photos are issued server-side only after confirming the
+ * photo belongs to an approved player. Owners read their own photo
+ * directly via the storage policy.
  */
 export const getPlayerPhotoUrl = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ path: z.string().min(1).max(500) }).parse(d))
@@ -16,21 +18,12 @@ export const getPlayerPhotoUrl = createServerFn({ method: "GET" })
 
     const { data: player } = await supabaseAdmin
       .from("players")
-      .select("user_id, status")
+      .select("id")
       .eq("photo_url", path)
+      .eq("status", "approved")
       .maybeSingle();
 
-    let allowed = player?.status === "approved";
-    if (!allowed) {
-      // Owner can always view their own photo (first path segment is their user id).
-      const { data: auth } = await supabaseAdmin.auth.getUser(
-        // no token available here; fall through to folder-owner check below
-        undefined as never,
-      ).catch(() => ({ data: null }));
-      void auth;
-    }
-
-    if (!allowed) return { url: null };
+    if (!player) return { url: null };
 
     const { data: signed } = await supabaseAdmin.storage
       .from("player-photos")
