@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Bell, Timer } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { countdownParts, fetchActiveDrop, formatRand, pad } from "@/lib/marketplace";
+import { countdownParts, fetchActiveDrop, pad } from "@/lib/marketplace";
+import { fetchCollectionProducts } from "@/lib/shopify";
+import { ProductCard } from "@/components/ProductCard";
 import { inputClass } from "@/components/PlayUI";
 
 function useCountdown(endsAt: string | undefined) {
@@ -16,7 +18,12 @@ function useCountdown(endsAt: string | undefined) {
 }
 
 export function WeeklyDrops() {
-  const { data: drop, isLoading } = useQuery({ queryKey: ["active-drop"], queryFn: fetchActiveDrop });
+  const { data: drop } = useQuery({ queryKey: ["active-drop"], queryFn: fetchActiveDrop });
+  const { data: products, isLoading: productsLoading } = useQuery({
+    queryKey: ["shopify-collection", "rapid-dropped"],
+    queryFn: () => fetchCollectionProducts("rapid-dropped", 6).catch(() => []),
+    staleTime: 60_000,
+  });
   const countdown = useCountdown(drop?.ends_at);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,48 +68,24 @@ export function WeeklyDrops() {
         ) : null}
       </div>
 
-      {isLoading ? (
-        <div className="grid gap-5 md:grid-cols-3">
+      {productsLoading ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading this week's drops">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-72 animate-pulse rounded-2xl border border-border bg-card" />
+            <div key={i} className="h-96 animate-pulse border border-border bg-card" />
           ))}
         </div>
-      ) : !drop || drop.drop_products.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-          This week's drop lands soon. Sign up below and we'll tell you the moment it goes live.
-        </p>
+      ) : !products || products.length === 0 ? (
+        <div className="border border-dashed border-border bg-card/40 p-10 text-center md:p-16">
+          <p className="text-eyebrow text-accent">Next drop incoming</p>
+          <h3 className="mt-3 text-2xl uppercase md:text-3xl">The next drop is being prepared</h3>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+            We're hand-picking this week's finds right now. Sign up below and we'll tell you the moment they go live.
+          </p>
+        </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {drop.drop_products.map((p, index) => (
-            <article
-              key={p.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow"
-            >
-              <div className="relative aspect-[4/3] bg-secondary">
-                {p.image_url ? (
-                  <img src={p.image_url} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
-                ) : (
-                  <div className="grid h-full w-full place-items-center font-display text-4xl font-extrabold uppercase text-accent/30">
-                    Rapid
-                  </div>
-                )}
-                <span className="absolute left-4 top-4 bg-accent px-3 py-1 font-display text-[0.65rem] font-extrabold uppercase tracking-widest text-accent-foreground">
-                  {drop.code.replace(/\s?\d+$/, "")} {pad(index + 1)}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col gap-2 p-5">
-                <h3 className="font-display text-lg font-extrabold uppercase leading-tight">{p.name}</h3>
-                {p.description ? (
-                  <p className="text-sm text-muted-foreground">{p.description}</p>
-                ) : null}
-                <div className="mt-auto flex items-center justify-between pt-4">
-                  <p className="font-display text-xl font-extrabold">{formatRand(Number(p.price))}</p>
-                  <span className="text-eyebrow rounded-full border border-accent/50 px-3 py-1 text-accent">
-                    {p.status}
-                  </span>
-                </div>
-              </div>
-            </article>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard key={product.node.id} product={product} showVendor />
           ))}
         </div>
       )}

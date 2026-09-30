@@ -136,6 +136,30 @@ export async function fetchProductByHandle(handle: string): Promise<ShopifyProdu
   return product ? { node: product } : null;
 }
 
+const COLLECTION_PRODUCTS_QUERY = `
+  query CollectionProducts($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      products(first: $first, sortKey: CREATED, reverse: true) {
+        edges {
+          node {
+            id title description handle productType vendor
+            priceRange { minVariantPrice { amount currencyCode } }
+            images(first: 5) { edges { node { url altText } } }
+            variants(first: 10) { edges { node { id title price { amount currencyCode } availableForSale selectedOptions { name value } } } }
+            options { name values }
+          }
+        }
+      }
+    }
+  }
+`;
+
+/** Products in a Shopify collection, newest first. Empty if the collection is missing. */
+export async function fetchCollectionProducts(handle: string, first = 6): Promise<ShopifyProduct[]> {
+  const data = await storefrontApiRequest(COLLECTION_PRODUCTS_QUERY, { handle, first });
+  return data?.data?.collection?.products?.edges ?? [];
+}
+
 export function formatMoney(amount: string | number, currencyCode: string) {
   const value = typeof amount === "string" ? parseFloat(amount) : amount;
   try {
