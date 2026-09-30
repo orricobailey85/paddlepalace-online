@@ -73,7 +73,7 @@ function BookingLists({ userId }: { userId: string }) {
 
   async function setStatus(id: string, status: "confirmed" | "declined" | "completed" | "cancelled") {
     const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Booking ${status}.`);
     await qc.invalidateQueries({ queryKey: ["bookings-customer"] });
     await qc.invalidateQueries({ queryKey: ["bookings-player"] });
@@ -132,7 +132,7 @@ function List({
   empty,
   actions,
 }: {
-  q: { data?: Booking[]; isLoading: boolean; error: unknown };
+  q: { data?: Booking[] | undefined; isLoading: boolean; error: unknown };
   empty: string;
   actions: (b: Booking) => React.ReactNode;
 }) {

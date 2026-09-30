@@ -60,11 +60,11 @@ function ContactPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = schema.safeParse(form);
-    if (!parsed.success) return toast.error(parsed.error.issues[0]!.message);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]!.message); return; }
     setBusy(true);
     const { error } = await supabase.from("contact_messages").insert(parsed.data);
     setBusy(false);
-    if (error) return toast.error("Couldn't send your message. Please email us instead.");
+    if (error) { toast.error("Couldn't send your message. Please email us instead."); return; }
     setSent(true);
   }
 

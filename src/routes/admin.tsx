@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { Panel, Field, inputClass } from "@/components/PlayUI";
+import { ReportsAdmin, MessagesAdmin } from "@/components/AdminExtras";
 import { PlayerPhoto } from "@/components/PlayerUI";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/hooks/useSession";

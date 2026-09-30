@@ -2,12 +2,14 @@
 
 Store = Shopify (products, cart, checkout, orders). Rapid Earn = Lovable Cloud database.
 
-- [ ] Rapid Earn DB: wallet ledger, notifications, reports, audit events (additive migration)
-- [ ] Bookings: accept / decline / cancel + history page
-- [ ] Report player, notifications list
-- [ ] Wallet page (pending / available / paid, payout onboarding not configured)
-- [ ] Admin: reports + reviews moderation tabs
-- [ ] Legal pages: Privacy, Terms, Shipping, Returns, Marketplace Safety; working Contact
-- [ ] Sitemap, robots, route SEO
-- [ ] Remove Lovable badge
+- [x] Rapid Earn DB: wallet ledger, notifications, reports, audit events, contact messages
+- [x] Bookings: accept / decline / complete / cancel + history page
+- [x] Report player, notifications list
+- [x] Wallet page (pending / available / paid; payouts marked not set up)
+- [x] Admin: reports + messages tabs
+- [x] Legal pages + working Contact form
+- [x] Sitemap, robots
+- [x] Hide Lovable badge
+- [ ] Shopify customer order history (needs Shopify customer accounts decision)
+- [ ] Online booking payments + payouts (needs payments provider decision)
 - [ ] Blocked: first admin email (needs user)

@@ -419,7 +419,7 @@ function PlayerProfilePage() {
   );
 }
 
-function ReportPlayer({ playerId, userId }: { playerId: string; userId?: string }) {
+function ReportPlayer({ playerId, userId }: { playerId: string; userId?: string | undefined }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("No-show");
   const [details, setDetails] = useState("");
@@ -434,7 +434,7 @@ function ReportPlayer({ playerId, userId }: { playerId: string; userId?: string 
       details: details.trim().slice(0, 2000) || null,
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Report sent. Our team will review it.");
     setOpen(false);
     setDetails("");
