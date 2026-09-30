@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
+
+import { HomeValueStrip } from "@/components/HomeValueStrip";
 import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
 
@@ -51,16 +53,21 @@ function Index() {
 
         <div className="rp-par-text relative z-10 mx-auto grid min-h-[86vh] max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
 
-          <div className="grid gap-6">
+          <div className="grid gap-5">
 
-            <h1 className="text-5xl leading-[0.88] uppercase md:text-7xl">
+            <span className="inline-flex w-fit items-center gap-3 text-eyebrow text-accent">
+              <span aria-hidden="true" className="h-px w-8 bg-accent" />
+              Performance starts here
+            </span>
+
+            <h1 className="text-5xl leading-[0.9] uppercase md:text-7xl">
               Our game.
               <br />
               <span className="text-accent">Our gear.</span>
               <br />
               Your game.
             </h1>
-            <p className="max-w-md text-sm opacity-80 md:text-base">
+            <p className="max-w-md text-sm opacity-85 md:text-base">
               Premium padel rackets and gear built by Rapid Padel.
               <br />
               Plus the best dropship products.
@@ -85,21 +92,26 @@ function Index() {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button variant="hero" size="lg" className="rounded-none" asChild>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Button
+                variant="hero"
+                size="lg"
+                className="rounded-none px-8 transition-transform duration-300 hover:-translate-y-0.5"
+                asChild
+              >
                 <Link to="/rapidpadel-products">Shop RapidPadel Products</Link>
               </Button>
               <Button
                 variant="outlineLight"
                 size="lg"
-                className="rounded-none font-display font-extrabold tracking-widest uppercase"
+                className="rounded-none border-court-foreground/30 font-display text-xs font-extrabold tracking-widest uppercase text-court-foreground/90 transition-colors duration-300 hover:border-accent hover:text-accent"
                 asChild
               >
                 <Link to="/rapid-earn">Enter Rapid Earn</Link>
               </Button>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <p className="text-eyebrow opacity-70">Trusted by players everywhere</p>
               <div className="mt-2 flex items-center gap-2 text-accent">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -116,6 +128,7 @@ function Index() {
         </div>
       </section>
 
+      <HomeValueStrip />
 
       <section className="relative overflow-hidden border-b border-border bg-card">
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-accent/20 bg-accent/5 blur-[2px]" />
@@ -181,16 +194,16 @@ function Index() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-6 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: ShieldCheck, title: "Quality guaranteed", copy: "Performance you can trust." },
-            { icon: Truck, title: "Fast shipping", copy: "Worldwide delivery." },
-            { icon: Lock, title: "Secure payments", copy: "Safe & encrypted checkout." },
+            { icon: ShieldCheck, title: "Performance-focused gear", copy: "Built and tested by players." },
+            { icon: Truck, title: "Worldwide delivery", copy: "Fast, reliable shipping." },
+            { icon: Lock, title: "Secure checkout", copy: "Safe & encrypted payments." },
             { icon: Headphones, title: "Player support", copy: "We're here for you." },
           ].map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent">
-                <Icon className="h-5 w-5" />
+            <div key={title} className="group flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent transition-colors duration-300 group-hover:border-accent">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <p className="text-eyebrow">{title}</p>
