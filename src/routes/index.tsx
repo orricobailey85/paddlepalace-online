@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Award, Globe, Headphones, Truck, Lock, Star } from "lucide-react";
+import { Award, Globe, Star } from "lucide-react";
 
 import heroRackets from "@/assets/hero-rackets-green.jpg";
 import aboutCourt from "@/assets/about-court-green.jpg";
@@ -154,31 +154,6 @@ function Index() {
           <Button variant="outline" size="lg" className="mt-8 rounded-none" asChild>
             <Link to="/about">Learn more</Link>
           </Button>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-6 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              icon: ShieldCheck,
-              title: "Performance-focused gear",
-              copy: "Built and tested by players.",
-            },
-            { icon: Truck, title: "Worldwide delivery", copy: "Fast, reliable shipping." },
-            { icon: Lock, title: "Secure checkout", copy: "Safe & encrypted payments." },
-            { icon: Headphones, title: "Player support", copy: "We're here for you." },
-          ].map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="group flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 bg-accent/10 text-accent transition-colors duration-300 group-hover:border-accent">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-eyebrow">{title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{copy}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
