@@ -147,8 +147,13 @@ export async function fetchPlayerReviews(playerId: string): Promise<ReviewRecord
 
 export async function photoSignedUrl(path: string | null) {
   if (!path) return null;
+  // Owners can sign their own photo directly (storage policy is owner-bound).
   const { data } = await supabase.storage.from("player-photos").createSignedUrl(path, 60 * 60);
-  return data?.signedUrl ?? null;
+  if (data?.signedUrl) return data.signedUrl;
+  // Everyone else gets a URL only for approved players, issued server-side.
+  const { getPlayerPhotoUrl } = await import("@/lib/photos.functions");
+  const res = await getPlayerPhotoUrl({ data: { path } });
+  return res.url;
 }
 
 export type DropProduct = {
