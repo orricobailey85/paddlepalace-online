@@ -467,6 +467,50 @@ export type Database = {
           },
         ]
       }
+      player_payout_accounts: {
+        Row: {
+          created_at: string
+          details_submitted: boolean
+          onboarding_status: Database["public"]["Enums"]["payout_onboarding_status"]
+          payouts_enabled: boolean
+          player_id: string
+          requirements_due: string[]
+          stripe_account_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          details_submitted?: boolean
+          onboarding_status?: Database["public"]["Enums"]["payout_onboarding_status"]
+          payouts_enabled?: boolean
+          player_id: string
+          requirements_due?: string[]
+          stripe_account_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          details_submitted?: boolean
+          onboarding_status?: Database["public"]["Enums"]["payout_onboarding_status"]
+          payouts_enabled?: boolean
+          player_id?: string
+          requirements_due?: string[]
+          stripe_account_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "player_payout_accounts_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: true
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       player_reports: {
         Row: {
           admin_note: string | null
@@ -762,6 +806,27 @@ export type Database = {
           },
         ]
       }
+      stripe_events: {
+        Row: {
+          account_id: string | null
+          id: string
+          processed_at: string
+          type: string
+        }
+        Insert: {
+          account_id?: string | null
+          id: string
+          processed_at?: string
+          type: string
+        }
+        Update: {
+          account_id?: string | null
+          id?: string
+          processed_at?: string
+          type?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -861,6 +926,11 @@ export type Database = {
         | "cancelled"
         | "declined"
       ledger_status: "pending" | "available" | "paid" | "reversed"
+      payout_onboarding_status:
+        | "not_started"
+        | "pending"
+        | "restricted"
+        | "enabled"
       player_status:
         | "draft"
         | "submitted"
@@ -1013,6 +1083,12 @@ export const Constants = {
         "declined",
       ],
       ledger_status: ["pending", "available", "paid", "reversed"],
+      payout_onboarding_status: [
+        "not_started",
+        "pending",
+        "restricted",
+        "enabled",
+      ],
       player_status: [
         "draft",
         "submitted",
