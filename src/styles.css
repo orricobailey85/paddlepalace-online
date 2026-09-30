@@ -147,6 +147,12 @@
 }
 
 @layer base {
+  #lovable-badge,
+  [data-lovable-badge],
+  a[href*="lovable.dev"][href*="project"] {
+    display: none !important;
+  }
+
   * {
     border-color: var(--color-border);
   }

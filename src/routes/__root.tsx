@@ -14,6 +14,24 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { useCartSync } from "@/hooks/useCartSync";
 
+const LOVABLE_BADGE_SELECTOR =
+  '#lovable-badge, [data-lovable-badge], a[href*="lovable.dev"][href*="project"]';
+
+function RemoveInjectedEditBadge() {
+  useEffect(() => {
+    const removeBadge = () => {
+      document.querySelectorAll(LOVABLE_BADGE_SELECTOR).forEach((element) => element.remove());
+    };
+
+    removeBadge();
+    const observer = new MutationObserver(removeBadge);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return null;
+}
 
 function NotFoundComponent() {
   return (
@@ -81,7 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Rapid Padel" },
-      { name: "description", content: "Padel rackets and court accessories for every level of play." },
+      {
+        name: "description",
+        content: "Padel rackets and court accessories for every level of play.",
+      },
       { property: "og:title", content: "Rapid Padel" },
       {
         property: "og:description",
@@ -128,10 +149,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <RemoveInjectedEditBadge />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
-
 }
