@@ -15,6 +15,13 @@
       "when": 1790763896273,
       "tag": "0001_stripe_connect_boundary",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790764306829,
+      "tag": "0002_tighten_public_read_policies",
+      "breakpoints": true
     }
   ]
 }
