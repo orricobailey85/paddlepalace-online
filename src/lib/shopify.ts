@@ -155,7 +155,10 @@ const COLLECTION_PRODUCTS_QUERY = `
 `;
 
 /** Products in a Shopify collection, newest first. Empty if the collection is missing. */
-export async function fetchCollectionProducts(handle: string, first = 6): Promise<ShopifyProduct[]> {
+export async function fetchCollectionProducts(
+  handle: string,
+  first = 6,
+): Promise<ShopifyProduct[]> {
   const data = await storefrontApiRequest(COLLECTION_PRODUCTS_QUERY, { handle, first });
   return data?.data?.collection?.products?.edges ?? [];
 }

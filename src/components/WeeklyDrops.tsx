@@ -50,7 +50,9 @@ export function WeeklyDrops() {
     <section id="this-weeks-drops" className="scroll-mt-24">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-5">
         <div>
-          <span className="text-eyebrow text-accent">{drop?.code ?? "Drop 001"} · Limited weekly release</span>
+          <span className="text-eyebrow text-accent">
+            {drop?.code ?? "Drop 001"} · Limited weekly release
+          </span>
           <h2 className="mt-2 text-3xl uppercase md:text-4xl">This week's drops</h2>
           {drop?.description ? (
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">{drop.description}</p>
@@ -69,7 +71,11 @@ export function WeeklyDrops() {
       </div>
 
       {productsLoading ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading this week's drops">
+        <div
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          aria-busy="true"
+          aria-label="Loading this week's drops"
+        >
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="h-96 animate-pulse border border-border bg-card" />
           ))}
@@ -79,7 +85,8 @@ export function WeeklyDrops() {
           <p className="text-eyebrow text-accent">Next drop incoming</p>
           <h3 className="mt-3 text-2xl uppercase md:text-3xl">The next drop is being prepared</h3>
           <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-            We're hand-picking this week's finds right now. Sign up below and we'll tell you the moment they go live.
+            We're hand-picking this week's finds right now. Sign up below and we'll tell you the
+            moment they go live.
           </p>
         </div>
       ) : (
