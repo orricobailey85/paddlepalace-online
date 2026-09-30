@@ -14,9 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MarketplaceSafetyRouteImport } from './routes/marketplace-safety'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RapidDroppedRouteImport } from './routes/rapid-dropped'
 import { Route as RapidEarnRouteImport } from './routes/rapid-earn'
 import { Route as RapidpadelProductsRouteImport } from './routes/rapidpadel-products'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as RapidEarnIndexRouteImport } from './routes/rapid-earn.index'
 import { Route as RapidEarnCreateProfileRouteImport } from './routes/rapid-earn.create-profile'
@@ -48,6 +53,16 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketplaceSafetyRoute = MarketplaceSafetyRouteImport.update({
+  id: '/marketplace-safety',
+  path: '/marketplace-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RapidDroppedRoute = RapidDroppedRouteImport.update({
   id: '/rapid-dropped',
   path: '/rapid-dropped',
@@ -61,6 +76,21 @@ const RapidEarnRoute = RapidEarnRouteImport.update({
 const RapidpadelProductsRoute = RapidpadelProductsRouteImport.update({
   id: '/rapidpadel-products',
   path: '/rapidpadel-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShippingRoute = ShippingRouteImport.update({
+  id: '/shipping',
+  path: '/shipping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
@@ -96,9 +126,14 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping': typeof ShippingRoute
+  '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
@@ -111,8 +146,13 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapidpadel-products': typeof RapidpadelProductsRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping': typeof ShippingRoute
+  '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn': typeof RapidEarnIndexRoute
@@ -126,9 +166,14 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/marketplace-safety': typeof MarketplaceSafetyRoute
+  '/privacy': typeof PrivacyRoute
   '/rapid-dropped': typeof RapidDroppedRoute
   '/rapid-earn': typeof RapidEarnRouteWithChildren
   '/rapidpadel-products': typeof RapidpadelProductsRoute
+  '/returns': typeof ReturnsRoute
+  '/shipping': typeof ShippingRoute
+  '/terms': typeof TermsRoute
   '/product/$handle': typeof ProductHandleRoute
   '/rapid-earn/create-profile': typeof RapidEarnCreateProfileRoute
   '/rapid-earn/': typeof RapidEarnIndexRoute
@@ -143,9 +188,14 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/contact'
+    | '/marketplace-safety'
+    | '/privacy'
     | '/rapid-dropped'
     | '/rapid-earn'
     | '/rapidpadel-products'
+    | '/returns'
+    | '/shipping'
+    | '/terms'
     | '/product/$handle'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/'
@@ -158,8 +208,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/contact'
+    | '/marketplace-safety'
+    | '/privacy'
     | '/rapid-dropped'
     | '/rapidpadel-products'
+    | '/returns'
+    | '/shipping'
+    | '/terms'
     | '/product/$handle'
     | '/rapid-earn/create-profile'
     | '/rapid-earn'
@@ -172,9 +227,14 @@ export interface FileRouteTypes {
     | '/admin'
     | '/auth'
     | '/contact'
+    | '/marketplace-safety'
+    | '/privacy'
     | '/rapid-dropped'
     | '/rapid-earn'
     | '/rapidpadel-products'
+    | '/returns'
+    | '/shipping'
+    | '/terms'
     | '/product/$handle'
     | '/rapid-earn/create-profile'
     | '/rapid-earn/'
@@ -188,9 +248,14 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  MarketplaceSafetyRoute: typeof MarketplaceSafetyRoute
+  PrivacyRoute: typeof PrivacyRoute
   RapidDroppedRoute: typeof RapidDroppedRoute
   RapidEarnRoute: typeof RapidEarnRouteWithChildren
   RapidpadelProductsRoute: typeof RapidpadelProductsRoute
+  ReturnsRoute: typeof ReturnsRoute
+  ShippingRoute: typeof ShippingRoute
+  TermsRoute: typeof TermsRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
 
@@ -231,6 +296,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marketplace-safety': {
+      id: '/marketplace-safety'
+      path: '/marketplace-safety'
+      fullPath: '/marketplace-safety'
+      preLoaderRoute: typeof MarketplaceSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rapid-dropped': {
       id: '/rapid-dropped'
       path: '/rapid-dropped'
@@ -250,6 +329,27 @@ declare module '@tanstack/react-router' {
       path: '/rapidpadel-products'
       fullPath: '/rapidpadel-products'
       preLoaderRoute: typeof RapidpadelProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping': {
+      id: '/shipping'
+      path: '/shipping'
+      fullPath: '/shipping'
+      preLoaderRoute: typeof ShippingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/$handle': {
@@ -314,9 +414,14 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  MarketplaceSafetyRoute: MarketplaceSafetyRoute,
+  PrivacyRoute: PrivacyRoute,
   RapidDroppedRoute: RapidDroppedRoute,
   RapidEarnRoute: RapidEarnRouteWithChildren,
   RapidpadelProductsRoute: RapidpadelProductsRoute,
+  ReturnsRoute: ReturnsRoute,
+  ShippingRoute: ShippingRoute,
+  TermsRoute: TermsRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
 export const routeTree = rootRouteImport
