@@ -74,7 +74,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function AdminConsole() {
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<"players" | "bookings" | "drops" | "notify">("players");
+  const [tab, setTab] = useState<"players" | "bookings" | "reports" | "messages" | "drops" | "notify">("players");
 
   const { data: players = [] } = useQuery({
     queryKey: ["admin-players"],
@@ -141,6 +141,8 @@ function AdminConsole() {
   const tabs = [
     ["players", `Player applications (${players.length})`],
     ["bookings", `Bookings (${bookings.length})`],
+    ["reports", "Reports"],
+    ["messages", "Messages"],
     ["drops", "Weekly drop"],
     ["notify", `Notify list (${subscribers.length})`],
   ] as const;
@@ -287,6 +289,10 @@ function AdminConsole() {
             ))}
 
           {tab === "drops" && <DropAdmin drop={drop ?? null} />}
+
+          {tab === "reports" && <ReportsAdmin />}
+
+          {tab === "messages" && <MessagesAdmin />}
 
           {tab === "notify" && (
             <Panel title="Drop notification sign-ups">
