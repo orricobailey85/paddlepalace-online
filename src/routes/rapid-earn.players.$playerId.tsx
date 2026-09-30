@@ -412,8 +412,51 @@ function PlayerProfilePage() {
               </div>
             ) : null}
           </Panel>
+          <ReportPlayer playerId={playerId} userId={user?.id} />
         </div>
       </div>
     </PlayPageShell>
+  );
+}
+
+function ReportPlayer({ playerId, userId }: { playerId: string; userId?: string }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("No-show");
+  const [details, setDetails] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!userId) return null;
+  async function send() {
+    setBusy(true);
+    const { error } = await supabase.from("player_reports").insert({
+      player_id: playerId,
+      reporter_id: userId!,
+      reason,
+      details: details.trim().slice(0, 2000) || null,
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Report sent. Our team will review it.");
+    setOpen(false);
+    setDetails("");
+  }
+  return (
+    <div className="mt-4 text-sm">
+      {!open ? (
+        <button onClick={() => setOpen(true)} className="text-xs uppercase tracking-widest text-muted-foreground hover:text-destructive">
+          Report player
+        </button>
+      ) : (
+        <div className="grid gap-2 border border-border p-4">
+          <select className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)}>
+            {["No-show", "Unsafe behaviour", "Harassment", "Fake profile", "Other"].map((r) => <option key={r}>{r}</option>)}
+          </select>
+          <textarea className={inputClass} rows={3} maxLength={2000} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="What happened?" />
+          <div className="flex gap-2">
+            <button disabled={busy} onClick={send} className="bg-destructive px-4 py-2 text-xs font-bold uppercase text-destructive-foreground">Send report</button>
+            <button onClick={() => setOpen(false)} className="px-4 py-2 text-xs uppercase text-muted-foreground">Cancel</button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

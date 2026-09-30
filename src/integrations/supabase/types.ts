@@ -40,6 +40,36 @@ export type Database = {
           },
         ]
       }
+      audit_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: Json | null
+          entity: string
+          entity_id: string | null
+          id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: Json | null
+          entity: string
+          entity_id?: string | null
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: Json | null
+          entity?: string
+          entity_id?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           area_id: string | null
@@ -144,6 +174,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          name: string
+          topic: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message: string
+          name: string
+          topic?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name?: string
+          topic?: string | null
+        }
+        Relationships: []
       }
       courts: {
         Row: {
@@ -291,6 +351,36 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          link: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       player_areas: {
         Row: {
           area_id: string
@@ -370,6 +460,47 @@ export type Database = {
           },
           {
             foreignKeyName: "player_courts_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      player_reports: {
+        Row: {
+          admin_note: string | null
+          created_at: string
+          details: string | null
+          id: string
+          player_id: string
+          reason: string
+          reporter_id: string
+          status: Database["public"]["Enums"]["report_status"]
+        }
+        Insert: {
+          admin_note?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          player_id: string
+          reason: string
+          reporter_id: string
+          status?: Database["public"]["Enums"]["report_status"]
+        }
+        Update: {
+          admin_note?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          player_id?: string
+          reason?: string
+          reporter_id?: string
+          status?: Database["public"]["Enums"]["report_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "player_reports_player_id_fkey"
             columns: ["player_id"]
             isOneToOne: false
             referencedRelation: "players"
@@ -652,6 +783,54 @@ export type Database = {
         }
         Relationships: []
       }
+      wallet_ledger: {
+        Row: {
+          amount: number
+          booking_id: string | null
+          created_at: string
+          description: string | null
+          id: string
+          player_id: string
+          status: Database["public"]["Enums"]["ledger_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          booking_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          player_id: string
+          status?: Database["public"]["Enums"]["ledger_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          booking_id?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          player_id?: string
+          status?: Database["public"]["Enums"]["ledger_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_ledger_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_ledger_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -681,6 +860,7 @@ export type Database = {
         | "completed"
         | "cancelled"
         | "declined"
+      ledger_status: "pending" | "available" | "paid" | "reversed"
       player_status:
         | "draft"
         | "submitted"
@@ -694,6 +874,7 @@ export type Database = {
         | "Aggressive"
         | "All-Rounder"
       preferred_position: "Left" | "Right" | "Either"
+      report_status: "open" | "reviewing" | "resolved" | "dismissed"
       skill_level: "Beginner" | "Intermediate" | "Advanced"
       verification_status: "unverified" | "pending" | "verified" | "rejected"
     }
@@ -831,6 +1012,7 @@ export const Constants = {
         "cancelled",
         "declined",
       ],
+      ledger_status: ["pending", "available", "paid", "reversed"],
       player_status: [
         "draft",
         "submitted",
@@ -846,6 +1028,7 @@ export const Constants = {
         "All-Rounder",
       ],
       preferred_position: ["Left", "Right", "Either"],
+      report_status: ["open", "reviewing", "resolved", "dismissed"],
       skill_level: ["Beginner", "Intermediate", "Advanced"],
       verification_status: ["unverified", "pending", "verified", "rejected"],
     },
