@@ -51,9 +51,7 @@ function Index() {
         <HeroDropScene />
 
         <div className="rp-par-text relative z-10 mx-auto grid min-h-[86vh] max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1fr_1.15fr]">
-
           <div className="grid gap-5">
-
             <span className="inline-flex w-fit items-center gap-3 text-eyebrow text-accent">
               <span aria-hidden="true" className="h-px w-8 bg-accent" />
               Performance starts here
@@ -116,19 +114,18 @@ function Index() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-5 w-5 fill-current" />
                 ))}
-                <span className="ml-1 font-display text-sm font-extrabold text-foreground">{"\n"}</span>
+                <span className="ml-1 font-display text-sm font-extrabold text-foreground">
+                  {"\n"}
+                </span>
               </div>
             </div>
           </div>
 
           <div className="hidden lg:block" aria-hidden="true" />
-
-
         </div>
       </section>
 
       <BrandSplit />
-
 
       <section className="relative overflow-hidden border-y border-border">
         <img
@@ -150,8 +147,9 @@ function Index() {
           </h2>
           <p className="mt-5 max-w-md text-sm text-muted-foreground md:text-base">
             Rapid Padel was created for players who live the game. We design high-performance padel
-            gear that combines innovation, style and durability. Through Rapid Dropped, we also bring
-            you the best dropship products from around the world. One mission: elevate your game.
+            gear that combines innovation, style and durability. Through Rapid Dropped, we also
+            bring you the best dropship products from around the world. One mission: elevate your
+            game.
           </p>
           <Button variant="outline" size="lg" className="mt-8 rounded-none" asChild>
             <Link to="/about">Learn more</Link>
@@ -162,7 +160,11 @@ function Index() {
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-6 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: ShieldCheck, title: "Performance-focused gear", copy: "Built and tested by players." },
+            {
+              icon: ShieldCheck,
+              title: "Performance-focused gear",
+              copy: "Built and tested by players.",
+            },
             { icon: Truck, title: "Worldwide delivery", copy: "Fast, reliable shipping." },
             { icon: Lock, title: "Secure checkout", copy: "Safe & encrypted payments." },
             { icon: Headphones, title: "Player support", copy: "We're here for you." },
