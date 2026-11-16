@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Rapid Padel mark, simplified for small sizes: the lime R over a padel racket face. -->
+  <rect width="64" height="64" rx="14" fill="#070a08"/>
+  <!-- Racket face behind the R's bowl, with its hole pattern -->
+  <circle cx="41" cy="31" r="17" fill="#e6f5cf"/>
+  <g fill="#070a08">
+    <circle cx="44" cy="19.5" r="2.1"/><circle cx="51" cy="19.5" r="2.1"/>
+    <circle cx="44" cy="26.5" r="2.1"/><circle cx="51" cy="26.5" r="2.1"/>
+    <circle cx="37" cy="33.5" r="2.1"/><circle cx="44" cy="33.5" r="2.1"/><circle cx="51" cy="33.5" r="2.1"/>
+    <circle cx="37" cy="40.5" r="2.1"/><circle cx="44" cy="40.5" r="2.1"/><circle cx="51" cy="40.5" r="2.1"/>
+  </g>
+  <!-- The R: slanted top stroke, bowl and kicked leg, outlined in the background colour to cut it out of the racket -->
+  <path fill="#97ea00" stroke="#070a08" stroke-width="3" stroke-linejoin="round" paint-order="stroke"
+        d="M4 9 H30 A13 13 0 0 1 33 34.6 L46 55 H33 L22.5 38 V55 H11 V22 Z"/>
+  <path fill="#070a08" d="M22.5 19 V28 H29 A4.5 4.5 0 0 0 29 19 Z"/>
+</svg>
